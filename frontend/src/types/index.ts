@@ -23,7 +23,38 @@ export interface PredictionItem {
 export interface CalorieInfo {
   serving: string;
   calories: number;
+  source?: string;
   disclaimer: string;
+}
+
+export interface ReliabilityInfo {
+  empirical_accuracy: number;
+  sample_size: number;
+  ci_low: number;
+  ci_high: number;
+  display_string: string;
+  bin_index?: number | null;
+}
+
+export interface UnfamiliarInfo {
+  is_unfamiliar: boolean;
+  max_logit: number;
+  max_logit_threshold: number;
+  message?: string | null;
+}
+
+export interface MatchedTaughtDish {
+  dish_id: string;
+  name: string;
+  similarity: number;
+  tau: number;
+  delta: number;
+  nearest_known_similarity: number;
+  nearest_known_class?: string | null;
+  margin: number;
+  example_count: number;
+  estimated_calories?: number | null;
+  calories_label?: string | null;
 }
 
 export interface PredictionResponse {
@@ -35,6 +66,7 @@ export interface PredictionResponse {
   is_low_confidence: boolean;
   warning?: string | null;
   top_predictions: PredictionItem[];
+  best_known_guess?: PredictionItem | null;
   calorie_info?: CalorieInfo | null;
   inference_time_ms: number;
   inference_mode: string;
@@ -51,6 +83,90 @@ export interface PredictionResponse {
     shape: number[];
     name: string;
   }> | null;
+  reliability?: ReliabilityInfo | null;
+  unfamiliar?: UnfamiliarInfo | null;
+  matched_taught_dish?: MatchedTaughtDish | null;
+}
+
+export interface ExplainResponse {
+  success: boolean;
+  layer: string;
+  target_class: string;
+  raw_class: string;
+  target_class_idx: number;
+  heatmap: number[][];
+  heatmap_size: number[];
+  explanation_text: string;
+  latency_ms: number;
+}
+
+export interface NearestDishItem {
+  class_name: string;
+  raw_class: string;
+  similarity: number;
+}
+
+export interface TaughtDishItem {
+  id: string;
+  name: string;
+  example_count: number;
+  created_at?: string | null;
+  updated_at?: string | null;
+  checkpoint_sha256: string;
+  is_active: boolean;
+  status_message: string;
+  nearest_known_dishes: NearestDishItem[];
+  risk_note?: string | null;
+  estimated_calories?: number | null;
+  calories_label?: string | null;
+}
+
+export interface TaughtDishListResponse {
+  total_dishes: number;
+  max_dishes: number;
+  max_examples_per_dish: number;
+  active_checkpoint_sha256: string;
+  dishes: TaughtDishItem[];
+}
+
+export interface TeachDishResponse {
+  success: boolean;
+  dish: TaughtDishItem;
+  message: string;
+}
+
+export interface PatchDishRequest {
+  name?: string;
+  estimated_calories?: number | null;
+}
+
+export interface DeleteDishResponse {
+  success: boolean;
+  dish_id: string;
+  message: string;
+}
+
+export interface ExportDishesResponse {
+  schema_version: string;
+  checkpoint_sha256: string;
+  exported_at: string;
+  dish_count: int_number;
+  dishes: Record<string, unknown>[];
+}
+
+type int_number = number;
+
+export interface ImportDishesResponse {
+  success: boolean;
+  imported_count: number;
+  checkpoint_sha256: string;
+}
+
+export interface FieldTestFeedback {
+  kind: 'agree' | 'disagree';
+  id: string;
+  name_snapshot: string;
+  timestamp: number;
 }
 
 export interface ModelStageInfo {
@@ -176,10 +292,15 @@ export interface HistoryItem {
   inference_mode: string;
   inference_time_ms: number;
   is_low_confidence: boolean;
+  reliability_str?: string | null;
+  unfamiliar_warning?: string | null;
+  matched_taught_dish_name?: string | null;
+  candidate_guess?: string | null;
+  feedback?: 'agree' | 'disagree' | null;
 }
 
 export type Theme = 'system' | 'light' | 'dark';
-export type NavigationTab = 'overview' | 'analyzer' | 'history' | 'insights' | 'settings';
+export type NavigationTab = 'analyzer' | 'dishes' | 'history' | 'insights' | 'settings';
 export type PipelineState = 'idle' | 'running' | 'complete' | 'low_confidence' | 'error';
 
 export function isModelInfoResponse(obj: unknown): obj is ModelInfoResponse {

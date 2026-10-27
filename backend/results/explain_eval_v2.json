@@ -3,15 +3,16 @@
     "sample_size": 500,
     "sampling_method": "Stratified random sample across 101 Food-101 classes (seed 42)",
     "masking_method": "Set normalized tensor values to 0.0 (dataset mean color)",
-    "mask_fraction": "20% of area (100x100 square or top 20% CAM cells)",
+    "mask_fraction": "20% of area (100x100 square or 20% CAM cells)",
     "centre_block": "Central 100x100 square (19.93% area)",
     "random_contiguous_baseline": "5 independent random 100x100 square draws per image",
     "random_scattered_baseline": "5 independent random 20% cell draws per image",
+    "least_influential_control": "Mask bottom 20% cells by CAM activation (least influential cells)",
     "bootstrap_resamples": 1000,
     "seed": 42,
     "csv_path": "backend\\results\\gradcam_deletion_per_image.csv",
-    "csv_timestamp": "2026-10-26T15:28:01.020244+00:00",
-    "csv_rows": 3000,
+    "csv_timestamp": "2026-10-27T03:51:57.981020+00:00",
+    "csv_rows": 4000,
     "metric_unit": "Absolute percentage points (pp) drop in target-class softmax probability",
     "statistical_methods": "Paired two-sided t-test and Wilcoxon signed-rank test (normal approximation with continuity and tie correction)"
   },
@@ -49,6 +50,38 @@
         0.274
       ],
       "flip_rate_ci_pct": "[19.8%, 27.4%]"
+    },
+    "least_features[7]": {
+      "mean_probability_drop": -0.0258,
+      "mean_probability_drop_pct": "-2.6 pp",
+      "prob_drop_bootstrap_95ci": [
+        -0.0339,
+        -0.0184
+      ],
+      "prob_drop_ci_pct": "[-3.4 pp, -1.8 pp]",
+      "top1_flip_rate": 0.028,
+      "top1_flip_rate_pct": "2.8%",
+      "flip_rate_bootstrap_95ci": [
+        0.014,
+        0.044
+      ],
+      "flip_rate_ci_pct": "[1.4%, 4.4%]"
+    },
+    "least_features[5]": {
+      "mean_probability_drop": -0.0345,
+      "mean_probability_drop_pct": "-3.5 pp",
+      "prob_drop_bootstrap_95ci": [
+        -0.0452,
+        -0.0224
+      ],
+      "prob_drop_ci_pct": "[-4.5 pp, -2.2 pp]",
+      "top1_flip_rate": 0.03,
+      "top1_flip_rate_pct": "3.0%",
+      "flip_rate_bootstrap_95ci": [
+        0.016,
+        0.046
+      ],
+      "flip_rate_ci_pct": "[1.6%, 4.6%]"
     },
     "centre_block_20pct": {
       "mean_probability_drop": 0.0507,
@@ -116,7 +149,41 @@
     }
   },
   "paired_statistical_tests": {
+    "features[7]_vs_features[5]": {
+      "diff_pp": "+3.2 pp",
+      "paired_t_stat": 3.636,
+      "paired_t_p": 0.0002770103550426195,
+      "paired_t_p_str": "p < 0.001",
+      "wilcoxon_w_pos": 67510.0,
+      "wilcoxon_z": 1.511,
+      "wilcoxon_p": 0.13075267063510956,
+      "wilcoxon_p_str": "p = 0.1308",
+      "is_significant": false,
+      "verdict": "features[7] versus features[5]: t-test p < 0.001, Wilcoxon p = 0.13, mixed evidence; features[7] kept as the default for simplicity"
+    },
     "features[7]": {
+      "vs_least_features[7]": {
+        "diff_pp": "+22.4 pp",
+        "paired_t_stat": 20.082,
+        "paired_t_p": 1.0502803537874172e-89,
+        "paired_t_p_str": "p < 0.001",
+        "wilcoxon_w_pos": 117872.0,
+        "wilcoxon_z": 17.092,
+        "wilcoxon_p": 1.7062467597683757e-65,
+        "wilcoxon_p_str": "p < 0.001",
+        "is_significant": true
+      },
+      "vs_least_features[5]": {
+        "diff_pp": "+24.2 pp",
+        "paired_t_stat": 20.991,
+        "paired_t_p": 8.007830149882372e-98,
+        "paired_t_p_str": "p < 0.001",
+        "wilcoxon_w_pos": 119480.0,
+        "wilcoxon_z": 17.589,
+        "wilcoxon_p": 2.97316502659406e-69,
+        "wilcoxon_p_str": "p < 0.001",
+        "is_significant": true
+      },
       "vs_centre_block_20pct": {
         "diff_pp": "+14.6 pp",
         "paired_t_stat": 14.333,
@@ -163,6 +230,28 @@
       }
     },
     "features[5]": {
+      "vs_least_features[7]": {
+        "diff_pp": "+19.2 pp",
+        "paired_t_stat": 19.518,
+        "paired_t_p": 7.770196674788687e-85,
+        "paired_t_p_str": "p < 0.001",
+        "wilcoxon_w_pos": 120827.0,
+        "wilcoxon_z": 18.006,
+        "wilcoxon_p": 1.7459811424371023e-72,
+        "wilcoxon_p_str": "p < 0.001",
+        "is_significant": true
+      },
+      "vs_least_features[5]": {
+        "diff_pp": "+21.0 pp",
+        "paired_t_stat": 19.466,
+        "paired_t_p": 2.1509235225036296e-84,
+        "paired_t_p_str": "p < 0.001",
+        "wilcoxon_w_pos": 120411.0,
+        "wilcoxon_z": 17.877,
+        "wilcoxon_p": 1.7699608524424171e-71,
+        "wilcoxon_p_str": "p < 0.001",
+        "is_significant": true
+      },
       "vs_centre_block_20pct": {
         "diff_pp": "+11.5 pp",
         "paired_t_stat": 11.377,
@@ -208,5 +297,23 @@
         "is_significant": true
       }
     }
-  }
+  },
+  "zero_cell_shares": {
+    "features[7]": {
+      "grid_size": "7x7 (49 cells)",
+      "mean_zero_share_pct": 58.29,
+      "min_zero_share_pct": 32.7,
+      "max_zero_share_pct": 79.6,
+      "zero_share_str": "58.3% of cells have exactly 0.0 influence (min 32.7%, max 79.6%)"
+    },
+    "features[5]": {
+      "grid_size": "14x14 (196 cells)",
+      "mean_zero_share_pct": 59.37,
+      "min_zero_share_pct": 11.7,
+      "max_zero_share_pct": 96.9,
+      "zero_share_str": "59.4% of cells have exactly 0.0 influence (min 11.7%, max 96.9%)"
+    },
+    "tie_breaking_method": "Deterministic random tie-breaking with fixed seed (seed = 42 + image_index)"
+  },
+  "layer_comparison_verdict": "features[7] versus features[5]: t-test p < 0.001, Wilcoxon p = 0.13, mixed evidence; features[7] kept as the default for simplicity"
 }

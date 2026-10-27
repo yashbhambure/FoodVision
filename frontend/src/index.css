@@ -29,7 +29,7 @@
 :root {
   --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Colour palette (dark default) — FoodVision AI: Neural Intelligence Studio */
+  /* Colour palette (dark default) — FoodVision AI: Vision Intelligence Studio */
   --color-bg:           #080B12;
   --color-surface-1:    #121A2A;
   --color-surface-2:    #182237;
@@ -115,7 +115,7 @@
 }
 
 /* -------------------------------------------------------------------------
-   LIGHT THEME OVERRIDES — Neural Intelligence Studio
+   LIGHT THEME OVERRIDES — Vision Intelligence Studio
    ------------------------------------------------------------------------- */
 .light {
   --color-bg:           #F5F7FC;
@@ -332,7 +332,7 @@ strong, b {
   box-sizing: border-box;
 }
 
-/* Docked bottom telemetry footer (32px height) */
+/* Docked bottom status footer (32px height) */
 .sci-fi-footer {
   width: 100%;
   height: 32px;
@@ -1120,69 +1120,69 @@ strong, b {
 ::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 3px; }
 
 /* -------------------------------------------------------------------------
-   CYBER-GASTRONOMY NEURAL HUD STYLING ENHANCEMENTS
+   CYBER-GASTRONOMY VISION STYLING ENHANCEMENTS
    ------------------------------------------------------------------------- */
 :root {
-  --hud-cyan: #00F0FF;
-  --hud-cyan-dim: rgba(0, 240, 255, 0.15);
-  --hud-cyan-glow: 0 0 20px rgba(0, 240, 255, 0.35);
-  --hud-purple: #9285FF;
-  --hud-purple-dim: rgba(146, 133, 255, 0.15);
-  --hud-purple-glow: 0 0 20px rgba(146, 133, 255, 0.35);
-  --hud-emerald: #10B981;
-  --hud-amber: #F59E0B;
-  --hud-ruby: #F87171;
-  --hud-card-bg: rgba(18, 26, 42, 0.72);
-  --hud-card-border: rgba(146, 133, 255, 0.18);
-  --hud-card-hover-border: rgba(0, 240, 255, 0.45);
+  --cyber-cyan: #00F0FF;
+  --cyber-cyan-dim: rgba(0, 240, 255, 0.15);
+  --cyber-cyan-glow: 0 0 20px rgba(0, 240, 255, 0.35);
+  --cyber-purple: #9285FF;
+  --cyber-purple-dim: rgba(146, 133, 255, 0.15);
+  --cyber-purple-glow: 0 0 20px rgba(146, 133, 255, 0.35);
+  --cyber-emerald: #10B981;
+  --cyber-amber: #F59E0B;
+  --cyber-ruby: #F87171;
+  --cyber-card-bg: rgba(18, 26, 42, 0.72);
+  --cyber-card-border: rgba(146, 133, 255, 0.18);
+  --cyber-card-hover-border: rgba(0, 240, 255, 0.45);
   --font-mono: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .light {
-  --hud-cyan: #0088A3;
-  --hud-cyan-dim: rgba(0, 136, 163, 0.1);
-  --hud-cyan-glow: 0 0 15px rgba(0, 136, 163, 0.2);
-  --hud-purple: #6B46C1;
-  --hud-purple-dim: rgba(107, 70, 193, 0.1);
-  --hud-purple-glow: 0 0 15px rgba(107, 70, 193, 0.2);
-  --hud-card-bg: rgba(255, 255, 255, 0.85);
-  --hud-card-border: rgba(107, 70, 193, 0.16);
-  --hud-card-hover-border: rgba(0, 136, 163, 0.4);
+  --cyber-cyan: #0088A3;
+  --cyber-cyan-dim: rgba(0, 136, 163, 0.1);
+  --cyber-cyan-glow: 0 0 15px rgba(0, 136, 163, 0.2);
+  --cyber-purple: #6B46C1;
+  --cyber-purple-dim: rgba(107, 70, 193, 0.1);
+  --cyber-purple-glow: 0 0 15px rgba(107, 70, 193, 0.2);
+  --cyber-card-bg: rgba(255, 255, 255, 0.85);
+  --cyber-card-border: rgba(107, 70, 193, 0.16);
+  --cyber-card-hover-border: rgba(0, 136, 163, 0.4);
 }
 
-.hud-panel {
-  background: var(--hud-card-bg);
+.cyber-panel {
+  background: var(--cyber-card-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--hud-card-border);
+  border: 1px solid var(--cyber-card-border);
   border-radius: var(--r-card);
   position: relative;
   overflow: hidden;
   transition: border-color var(--t-base) ease, box-shadow var(--t-base) ease;
 }
 
-.hud-panel:hover {
-  border-color: var(--hud-card-hover-border);
+.cyber-panel:hover {
+  border-color: var(--cyber-card-hover-border);
 }
 
-.hud-panel-glow {
+.cyber-panel-glow {
   box-shadow: 0 8px 32px -8px rgba(0, 240, 255, 0.12), 0 0 1px 1px rgba(146, 133, 255, 0.15);
 }
 
-.hud-corner-bracket {
+.cyber-corner-bracket {
   position: absolute;
   width: 8px;
   height: 8px;
-  border-color: var(--hud-cyan);
+  border-color: var(--cyber-cyan);
   pointer-events: none;
   opacity: 0.6;
 }
-.hud-corner-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
-.hud-corner-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
-.hud-corner-bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
-.hud-corner-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+.cyber-corner-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+.cyber-corner-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+.cyber-corner-bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+.cyber-corner-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
 
-.hud-tag {
+.cyber-tag {
   font-family: var(--font-sans);
   font-size: var(--fs-12);
   letter-spacing: 0.06em;
@@ -1194,62 +1194,62 @@ strong, b {
   gap: 5px;
 }
 
-.hud-tag-cyan {
-  background: var(--hud-cyan-dim);
-  color: var(--hud-cyan);
+.cyber-tag-cyan {
+  background: var(--cyber-cyan-dim);
+  color: var(--cyber-cyan);
   border: 1px solid rgba(0, 240, 255, 0.3);
 }
 
-.hud-tag-purple {
-  background: var(--hud-purple-dim);
-  color: var(--hud-purple);
+.cyber-tag-purple {
+  background: var(--cyber-purple-dim);
+  color: var(--cyber-purple);
   border: 1px solid rgba(146, 133, 255, 0.3);
 }
 
-.hud-mono {
+.cyber-mono {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes hud-scanline {
+@keyframes cyber-scanline {
   0% { transform: translateY(-100%); opacity: 0; }
   50% { opacity: 0.6; }
   100% { transform: translateY(1000%); opacity: 0; }
 }
 
-.hud-scan-beam {
+.cyber-scan-beam {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--hud-cyan), transparent);
-  box-shadow: 0 0 12px var(--hud-cyan);
-  animation: hud-scanline 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  background: linear-gradient(90deg, transparent, var(--cyber-cyan), transparent);
+  box-shadow: 0 0 12px var(--cyber-cyan);
+  animation: cyber-scanline 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
-@keyframes hud-pulse-glow {
+@keyframes cyber-pulse-glow {
   0%, 100% { opacity: 0.4; transform: scale(1); }
   50% { opacity: 0.85; transform: scale(1.05); }
 }
 
-.hud-pulse {
-  animation: hud-pulse-glow 2.5s ease-in-out infinite;
+.cyber-pulse {
+  animation: cyber-pulse-glow 2.5s ease-in-out infinite;
 }
 
-.hud-grid-pattern {
+.cyber-grid-pattern {
   background-image: 
     linear-gradient(to right, rgba(146, 133, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(146, 133, 255, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-.hud-radial-vignette {
+.cyber-radial-vignette {
   background: radial-gradient(circle at 50% 20%, rgba(146, 133, 255, 0.08) 0%, transparent 70%);
 }
 
-.hud-btn-primary {
+.cyber-btn-primary {
   background: linear-gradient(135deg, #7C3AED 0%, #2563EB 50%, #06B6D4 100%);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1258,17 +1258,17 @@ strong, b {
   transition: all var(--t-fast) ease;
 }
 
-.hud-btn-primary:hover {
+.cyber-btn-primary:hover {
   box-shadow: 0 6px 24px rgba(6, 182, 212, 0.5);
   transform: translateY(-1px);
 }
 
-.hud-btn-primary:active {
+.cyber-btn-primary:active {
   transform: translateY(1px);
 }
 
 /* -------------------------------------------------------------------------
-   HUD COMPREHENSIVE COMPONENT & LAYOUT STYLES
+   VISION COMPREHENSIVE COMPONENT & LAYOUT STYLES
    ------------------------------------------------------------------------- */
 
 /* Universal Layout Utilities */
@@ -1487,35 +1487,35 @@ strong, b {
   .lg\:col-span-6 { grid-column: span 6 / span 6; }
 }
 
-/* Dedicated HUD Native Layout Classes */
-.hud-layout-grid {
+/* Dedicated Vision Layout Classes */
+.cyber-layout-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
 @media (max-width: 1023px) {
-  .hud-layout-grid {
+  .cyber-layout-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.hud-preset-grid {
+.cyber-preset-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 8px;
 }
 @media (max-width: 800px) {
-  .hud-preset-grid {
+  .cyber-preset-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 @media (max-width: 480px) {
-  .hud-preset-grid {
+  .cyber-preset-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-.hud-preset-thumb-box {
+.cyber-preset-thumb-box {
   width: 48px !important;
   height: 48px !important;
   min-width: 48px !important;
@@ -1529,14 +1529,14 @@ strong, b {
   display: block;
 }
 
-.hud-preset-thumb-img {
+.cyber-preset-thumb-img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   display: block !important;
 }
 
-.hud-file-input-hidden {
+.cyber-file-input-hidden {
   display: none !important;
   visibility: hidden !important;
   position: absolute !important;
@@ -1546,7 +1546,7 @@ strong, b {
 }
 
 /* -------------------------------------------------------------------------
-   DYNAMIC INFINITELY MOVING NEURAL GRIDS (ENHANCED)
+   DYNAMIC AMBIENT VISION GRIDS (ENHANCED)
    ------------------------------------------------------------------------- */
 @keyframes infiniteGridDrift {
   0% {
@@ -1608,7 +1608,7 @@ strong, b {
   }
 }
 
-@keyframes neuralPulseSweep {
+@keyframes cyberPulseSweep {
   0% {
     top: -5%;
     opacity: 0;
@@ -1793,7 +1793,7 @@ strong, b {
   pointer-events: none;
 }
 
-/* Traveling horizontal neural laser scan line */
+/* Traveling horizontal laser scan line */
 .dynamic-grid-laser-sweep {
   position: absolute;
   left: 0;
@@ -1801,11 +1801,11 @@ strong, b {
   height: 2px;
   background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.8), rgba(146, 133, 255, 0.95), rgba(0, 240, 255, 0.8), transparent);
   box-shadow: 0 0 25px rgba(0, 240, 255, 0.8), 0 0 50px rgba(146, 133, 255, 0.5);
-  animation: neuralPulseSweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: cyberPulseSweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
-/* Traveling vertical neural pulse beam */
+/* Traveling vertical pulse beam */
 .dynamic-grid-vertical-sweep {
   position: absolute;
   top: 0;

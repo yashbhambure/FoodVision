@@ -659,7 +659,7 @@ export const ConfusionMatrixSection: React.FC = () => {
               fontSize: '13px',
             }}
           >
-            Loading confusion telemetry...
+            Loading confusion matrix...
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ height: '36px', borderRadius: '6px', backgroundColor: 'var(--color-surface-2)' }} />
@@ -776,7 +776,7 @@ export const ConfusionMatrixSection: React.FC = () => {
             }}
           >
             <RefreshCw style={{ width: 14, height: 14 }} />
-            Check Telemetry Status
+            Check Data Status
           </button>
         </div>
 
@@ -887,7 +887,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 fontWeight: 600,
               }}
             >
-              ✓ Verified Measured Telemetry
+              ✓ Verified Measured Data
             </span>
             <button
               type="button"
@@ -1255,7 +1255,7 @@ export const ConfusionMatrixSection: React.FC = () => {
             )}
           </div>
 
-          {/* Bottom HUD: Legend and Instructions */}
+          {/* Bottom Controls: Legend and Instructions */}
           <div
             style={{
               width: '100%',

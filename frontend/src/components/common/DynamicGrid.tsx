@@ -3,17 +3,15 @@
 import React, { useEffect, useState } from 'react';
 
 /**
- * DynamicInfiniteGrid
- * An atmospheric, infinitely moving neural grid backdrop featuring:
- * - Dual-layer GPU-accelerated parallax grid drift (60px primary + 180px super-grid)
+ * DynamicGrid
+ * An atmospheric ambient grid backdrop featuring:
+ * - Dual-layer GPU-accelerated parallax grid drift
  * - Luminous dot-matrix intersection nodes
- * - 3D dual perspective horizons (cyber floor + cyber ceiling)
- * - Floating bioluminescent nebula orbs (cyan, ultraviolet, and emerald)
- * - Periodic sweeping neural laser scanlines (horizontal + vertical)
+ * - 3D dual perspective horizons
+ * - Floating ambient nebula orbs
  * - Interactive pointer spotlight tracking
- * - High-contrast balanced radial vignette mask
  */
-export const DynamicInfiniteGrid: React.FC = () => {
+export const DynamicGrid: React.FC = () => {
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -34,38 +32,28 @@ export const DynamicInfiniteGrid: React.FC = () => {
 
   return (
     <div className="dynamic-grid-container" aria-hidden="true">
-      {/* Floating ambient bioluminescent nebula orbs */}
       <div className="dynamic-grid-orb-cyan" />
       <div className="dynamic-grid-orb-purple" />
       <div className="dynamic-grid-orb-emerald" />
 
-      {/* Layer 1: Primary moving grid with glowing intersection nodes (60px) */}
       <div className="dynamic-grid-layer-primary" />
-
-      {/* Layer 2: Secondary super-grid with counter drift & depth parallax (180px) */}
       <div className="dynamic-grid-layer-secondary" />
 
-      {/* Layer 3: 3D perspective cyber floor at viewport base */}
       <div className="dynamic-grid-perspective-floor" />
-
-      {/* Layer 4: 3D perspective cyber ceiling at viewport top */}
       <div className="dynamic-grid-perspective-ceiling" />
 
-      {/* Periodic traveling neural laser sweep beams (horizontal + vertical) */}
       <div className="dynamic-grid-laser-sweep" />
       <div className="dynamic-grid-vertical-sweep" />
 
-      {/* Interactive Cursor Spotlight Glow */}
       {cursorPos && (
         <div
-          className="dynamic-grid-cursor-spotlight"
+          className="dynamic-grid-spotlight"
           style={{
-            transform: `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)`,
+            transform: `translate3d(${cursorPos.x - 250}px, ${cursorPos.y - 250}px, 0)`,
           }}
         />
       )}
 
-      {/* Balanced contrast radial vignette mask */}
       <div className="dynamic-grid-vignette" />
     </div>
   );

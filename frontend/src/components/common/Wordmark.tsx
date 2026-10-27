@@ -25,7 +25,7 @@ export const KernelMark: React.FC<{ size?: number; className?: string }> = ({
       <rect x="16.5" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.3" />
 
       <rect x="2" y="9.25" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.45" />
-      {/* Central active neural kernel */}
+      {/* Central active compute kernel */}
       <rect x="9.25" y="9.25" width="5.5" height="5.5" rx="1.5" fill="var(--color-accent)" />
       <rect x="16.5" y="9.25" width="5.5" height="5.5" rx="1.5" fill="currentColor" opacity="0.45" />
 
@@ -103,7 +103,7 @@ export const Wordmark: React.FC<WordmarkProps> = ({
               marginTop: '2px',
             }}
           >
-            Neural Intelligence Studio
+            Food Intelligence Studio
           </span>
         )}
       </div>

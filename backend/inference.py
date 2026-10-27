@@ -15,19 +15,31 @@ import time
 from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageOps
+import numpy as np
 import torch
 import torch.nn as nn
 from torchvision import models, transforms
 
 from backend import config
+from backend.dish_store import dish_store, l2_norm
+from backend.explain import compute_gradcam
+from backend.reliability import (
+    CalibrationRegistry,
+    compute_file_sha256,
+    generate_reliability_string,
+)
 from backend.schemas import (
     BenchmarkItem,
     BenchmarkResponse,
     CalorieInfo,
+    ExplainResponse,
+    MatchedTaughtDish,
     ModelInfoResponse,
     ModelStageInfo,
     PredictionItem,
     PredictionResponse,
+    ReliabilityInfo,
+    UnfamiliarInfo,
 )
 
 # Apply decompression bomb threshold to prevent Denial of Service via giant dimensions
@@ -88,6 +100,8 @@ class FoodVisionEngine:
         self.parameter_count: int = 0
         self.checkpoint_file: str = ""
         self.checkpoint_size_mb: float = 0.0
+        self.checkpoint_sha256: str = ""
+        self.calibration_registry: Optional[CalibrationRegistry] = None
         self.stages: List[ModelStageInfo] = []
 
     def _discover_stages(self) -> List[ModelStageInfo]:
@@ -252,6 +266,8 @@ class FoodVisionEngine:
         self.parameter_count = sum(p.numel() for p in net.parameters())
         self.checkpoint_file = config.MODEL_PATH.name
         self.checkpoint_size_mb = round(config.MODEL_PATH.stat().st_size / (1024 * 1024), 1)
+        self.checkpoint_sha256 = compute_file_sha256(config.MODEL_PATH)
+        self.calibration_registry = CalibrationRegistry(config.MODEL_PATH)
         self.stages = self._discover_stages()
 
         # 3. Load Calories Table
@@ -332,6 +348,7 @@ class FoodVisionEngine:
                 logits_both = self.model(x_both)
                 probs_both = torch.softmax(logits_both, dim=1)
                 probs = 0.5 * (probs_both[0] + probs_both[1])
+                logits = 0.5 * (logits_both[0] + logits_both[1])
             else:
                 logits = self.model(x)
                 probs = torch.softmax(logits, dim=1)[0]
@@ -376,6 +393,66 @@ class FoodVisionEngine:
                 serving, kcal = cal_tuple
                 calorie_info = CalorieInfo(serving=serving, calories=kcal)
 
+        # 6. Reliability Lookup (43-bin calibration table via reliability.py)
+        reliability_info: Optional[ReliabilityInfo] = None
+        if self.calibration_registry:
+            rel_entry = self.calibration_registry.get_reliability_for_confidence(conf)
+            if rel_entry:
+                reliability_info = ReliabilityInfo(
+                    empirical_accuracy=rel_entry["empirical_accuracy"],
+                    sample_size=rel_entry["sample_size"],
+                    ci_low=rel_entry["wilson_ci_95"][0],
+                    ci_high=rel_entry["wilson_ci_95"][1],
+                    display_string=rel_entry["display_string"],
+                    bin_index=rel_entry.get("bin_index"),
+                )
+
+        # 7. Unfamiliar Dish Detection (max-logit OOD threshold)
+        unfamiliar_info: Optional[UnfamiliarInfo] = None
+        if self.calibration_registry:
+            ood_th = self.calibration_registry.get_max_logit_threshold()
+            if ood_th is not None:
+                max_l = float(torch.max(logits).item())
+                is_unf = max_l < ood_th
+                unfamiliar_info = UnfamiliarInfo(
+                    is_unfamiliar=is_unf,
+                    max_logit=round(max_l, 4),
+                    max_logit_threshold=round(ood_th, 4),
+                    message=(
+                        "This photo has a low model activation score and may not belong to the 101 supported food categories."
+                        if is_unf
+                        else None
+                    ),
+                )
+
+        # 8. Custom Taught-Dish Matching Rule
+        matched_dish_info: Optional[MatchedTaughtDish] = None
+        if dish_store.has_active_dishes(self.checkpoint_sha256):
+            try:
+                with torch.inference_mode():
+                    if hasattr(self.model, "features") and hasattr(self.model, "classifier"):
+                        f_map = self.model.features(x)
+                        pooled = self.model.avgpool(f_map)
+                        normed = self.model.classifier[0](pooled)
+                        emb = self.model.classifier[1](normed)[0]
+                        match_res = dish_store.match_query(emb.cpu().numpy(), conf, self.checkpoint_sha256)
+                        if match_res:
+                            matched_dish_info = MatchedTaughtDish(
+                                dish_id=match_res["dish_id"],
+                                name=match_res["name"],
+                                similarity=match_res["similarity"],
+                                tau=match_res["tau"],
+                                delta=match_res.get("delta", 0.10),
+                                nearest_known_similarity=match_res["nearest_known_similarity"],
+                                nearest_known_class=match_res.get("nearest_known_class"),
+                                margin=match_res["margin"],
+                                example_count=match_res["example_count"],
+                                estimated_calories=match_res.get("estimated_calories"),
+                                calories_label=match_res.get("calories_label"),
+                            )
+            except Exception:
+                pass
+
         inference_mode_str = "Test-Time Augmentation (TTA)" if use_tta else "Single-Pass"
         t_post_end = time.perf_counter()
         post_ms = (t_post_end - t_post_start) * 1000.0
@@ -406,6 +483,7 @@ class FoodVisionEngine:
             is_low_confidence=is_low_conf,
             warning=warning,
             top_predictions=top_predictions,
+            best_known_guess=top_predictions[0] if top_predictions else None,
             calorie_info=calorie_info,
             inference_time_ms=round(fwd_ms, 2),
             inference_mode=inference_mode_str,
@@ -413,7 +491,97 @@ class FoodVisionEngine:
             stage_timings_ms=stage_timings,
             preprocessed_preview=preprocessed_preview,
             tensor_shapes=tensor_shapes,
+            reliability=reliability_info,
+            unfamiliar=unfamiliar_info,
+            matched_taught_dish=matched_dish_info,
         )
+
+    def explain_image(
+        self,
+        image_bytes: bytes,
+        layer_name: str = "features[7]",
+        target_class_idx: Optional[int] = None,
+    ) -> ExplainResponse:
+        """
+        Computes Grad-CAM saliency explanation map using backend.explain.compute_gradcam.
+        """
+        if not self.is_loaded or self.model is None:
+            raise RuntimeError("Model is not initialized. Please call load() first.")
+
+        # 1. Inspect and validate image
+        try:
+            Image.MAX_IMAGE_PIXELS = config.MAX_IMAGE_PIXELS
+            stream = io.BytesIO(image_bytes)
+            with Image.open(stream) as raw_img:
+                raw_img.load()
+                img_transposed = ImageOps.exif_transpose(raw_img)
+                img_rgb = img_transposed.convert("RGB")
+        except Exception as e:
+            raise ValueError(f"Invalid or unreadable image stream: {e}") from e
+
+        # 2. Preprocess
+        x = self.preprocess_tf(img_rgb).unsqueeze(0).to(self.device)
+
+        # 3. Determine target class index
+        t0 = time.perf_counter()
+        if target_class_idx is None:
+            with torch.no_grad():
+                logits = self.model(x)
+                target_class_idx = int(torch.argmax(logits[0]).item())
+
+        if target_class_idx < 0 or target_class_idx >= len(self.classes):
+            raise ValueError(f"Target class index {target_class_idx} out of range [0, {len(self.classes)-1}].")
+
+        raw_name = self.classes[target_class_idx]
+        pretty_name = pretty(raw_name)
+
+        # 4. Compute Grad-CAM using single authoritative function
+        heatmap = compute_gradcam(self.model, x, target_class_idx, layer_name=layer_name)
+        latency = (time.perf_counter() - t0) * 1000.0
+
+        return ExplainResponse(
+            success=True,
+            layer=layer_name,
+            target_class=pretty_name,
+            raw_class=raw_name,
+            target_class_idx=target_class_idx,
+            heatmap=heatmap.tolist(),
+            heatmap_size=list(heatmap.shape),
+            explanation_text=(
+                "Shows the regions that most raised this dish's score. Coarse and not proof of how the model reasons."
+            ),
+            latency_ms=round(latency, 2),
+        )
+
+    def extract_embedding_from_bytes(self, image_bytes: bytes) -> np.ndarray:
+        """
+        Extracts L2-normalized 768-dim feature embedding from an image byte stream.
+        Discards image immediately without saving photo to disk.
+        """
+        if not self.is_loaded or self.model is None:
+            raise RuntimeError("Model is not initialized. Please call load() first.")
+
+        try:
+            Image.MAX_IMAGE_PIXELS = config.MAX_IMAGE_PIXELS
+            stream = io.BytesIO(image_bytes)
+            with Image.open(stream) as raw_img:
+                raw_img.load()
+                img_transposed = ImageOps.exif_transpose(raw_img)
+                img_rgb = img_transposed.convert("RGB")
+        except Exception as e:
+            raise ValueError(f"Invalid or unreadable image stream: {e}") from e
+
+        x = self.preprocess_tf(img_rgb).unsqueeze(0).to(self.device)
+        with torch.no_grad():
+            f_map = self.model.features(x)
+            pooled = self.model.avgpool(f_map)
+            normed = self.model.classifier[0](pooled)
+            emb = self.model.classifier[1](normed)[0]
+            emb_np = emb.cpu().numpy().astype(np.float32)
+            norm = np.linalg.norm(emb_np)
+            if norm > 0:
+                emb_np = emb_np / norm
+            return emb_np
 
     def _read_metrics_v2(self) -> dict:
         metrics_path = config.BACKEND_DIR / "results" / "metrics_v2.json"
