@@ -1,0 +1,44 @@
+# Python virtual environments & bytecode
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+
+# Data & large binary assets
+data/
+my_photos/
+*.pth
+extras/
+
+# Frontend build outputs & dependencies
+frontend/dist/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+dist/
+.next/
+out/
+node_modules/
+user_data/
+ood_datasets/
+backend/results/features_v2/
+_chunks*/
+_archive/
+
+# Scratch & temporary testing files
+scratch/
+*.tmp
+*.log
+
+# Tool caches & IDE directories
+.gemini/
+.vscode/
+.idea/
+.DS_Store
+
+# Local environment variables
+.env
+.env.local

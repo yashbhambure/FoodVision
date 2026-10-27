@@ -1,0 +1,1281 @@
+{
+  "metadata": {
+    "source": "Official Food-101 test split (25,250 images, 250 per class)",
+    "validation_source": "Food-101 validation split (3,787 images, seed 42, noisy training labels)",
+    "evaluated_at": "2026-10-25T16:00:00Z",
+    "device": "CPU (fp32)",
+    "n_bins": 15
+  },
+  "summary": {
+    "uncalibrated": {
+      "temperature": 1.0,
+      "top1_accuracy": 0.897624,
+      "ece_15bins": 0.098823,
+      "ece_percentage": "9.88%",
+      "nll": 0.455776,
+      "brier_score": 0.160758
+    },
+    "temperature_scaled_val": {
+      "temperature": 0.787,
+      "top1_accuracy": 0.897624,
+      "ece_15bins": 0.009953,
+      "ece_percentage": "1.00%",
+      "nll": 0.376445,
+      "brier_score": 0.14689,
+      "shipped_in_app": false,
+      "rationale": "Validation labels (from training set) are known to be noisy, distorting the fitted temperature relative to clean test ground truth."
+    },
+    "oracle_test": {
+      "temperature": 0.714,
+      "top1_accuracy": 0.897624,
+      "ece_15bins": 0.01124,
+      "ece_percentage": "1.12%",
+      "nll": 0.37105,
+      "brier_score": 0.147105,
+      "label": "analysis only, not used"
+    }
+  },
+  "reliability_diagram_bins_uncalibrated": [
+    {
+      "bin_index": 0,
+      "range": [
+        0.0,
+        0.0667
+      ],
+      "count": 1,
+      "mean_confidence": 0.0631,
+      "empirical_accuracy": 1.0,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    {
+      "bin_index": 1,
+      "range": [
+        0.0667,
+        0.1333
+      ],
+      "count": 100,
+      "mean_confidence": 0.1114,
+      "empirical_accuracy": 0.09,
+      "wilson_ci_95": [
+        0.0481,
+        0.1623
+      ]
+    },
+    {
+      "bin_index": 2,
+      "range": [
+        0.1333,
+        0.2
+      ],
+      "count": 293,
+      "mean_confidence": 0.171,
+      "empirical_accuracy": 0.3038,
+      "wilson_ci_95": [
+        0.2539,
+        0.3587
+      ]
+    },
+    {
+      "bin_index": 3,
+      "range": [
+        0.2,
+        0.2667
+      ],
+      "count": 463,
+      "mean_confidence": 0.2346,
+      "empirical_accuracy": 0.3758,
+      "wilson_ci_95": [
+        0.3329,
+        0.4208
+      ]
+    },
+    {
+      "bin_index": 4,
+      "range": [
+        0.2667,
+        0.3333
+      ],
+      "count": 563,
+      "mean_confidence": 0.2991,
+      "empirical_accuracy": 0.4352,
+      "wilson_ci_95": [
+        0.3948,
+        0.4764
+      ]
+    },
+    {
+      "bin_index": 5,
+      "range": [
+        0.3333,
+        0.4
+      ],
+      "count": 666,
+      "mean_confidence": 0.3673,
+      "empirical_accuracy": 0.5255,
+      "wilson_ci_95": [
+        0.4876,
+        0.5632
+      ]
+    },
+    {
+      "bin_index": 6,
+      "range": [
+        0.4,
+        0.4667
+      ],
+      "count": 688,
+      "mean_confidence": 0.4333,
+      "empirical_accuracy": 0.5727,
+      "wilson_ci_95": [
+        0.5354,
+        0.6091
+      ]
+    },
+    {
+      "bin_index": 7,
+      "range": [
+        0.4667,
+        0.5333
+      ],
+      "count": 776,
+      "mean_confidence": 0.5009,
+      "empirical_accuracy": 0.674,
+      "wilson_ci_95": [
+        0.6402,
+        0.706
+      ]
+    },
+    {
+      "bin_index": 8,
+      "range": [
+        0.5333,
+        0.6
+      ],
+      "count": 740,
+      "mean_confidence": 0.5667,
+      "empirical_accuracy": 0.7649,
+      "wilson_ci_95": [
+        0.733,
+        0.794
+      ]
+    },
+    {
+      "bin_index": 9,
+      "range": [
+        0.6,
+        0.6667
+      ],
+      "count": 869,
+      "mean_confidence": 0.6358,
+      "empirical_accuracy": 0.7802,
+      "wilson_ci_95": [
+        0.7515,
+        0.8065
+      ]
+    },
+    {
+      "bin_index": 10,
+      "range": [
+        0.6667,
+        0.7333
+      ],
+      "count": 1049,
+      "mean_confidence": 0.7015,
+      "empirical_accuracy": 0.8618,
+      "wilson_ci_95": [
+        0.8396,
+        0.8813
+      ]
+    },
+    {
+      "bin_index": 11,
+      "range": [
+        0.7333,
+        0.8
+      ],
+      "count": 1493,
+      "mean_confidence": 0.7687,
+      "empirical_accuracy": 0.919,
+      "wilson_ci_95": [
+        0.904,
+        0.9317
+      ]
+    },
+    {
+      "bin_index": 12,
+      "range": [
+        0.8,
+        0.8667
+      ],
+      "count": 2926,
+      "mean_confidence": 0.8387,
+      "empirical_accuracy": 0.9692,
+      "wilson_ci_95": [
+        0.9623,
+        0.9749
+      ]
+    },
+    {
+      "bin_index": 13,
+      "range": [
+        0.8667,
+        0.9333
+      ],
+      "count": 7972,
+      "mean_confidence": 0.9052,
+      "empirical_accuracy": 0.9907,
+      "wilson_ci_95": [
+        0.9884,
+        0.9926
+      ]
+    },
+    {
+      "bin_index": 14,
+      "range": [
+        0.9333,
+        1.0
+      ],
+      "count": 6651,
+      "mean_confidence": 0.959,
+      "empirical_accuracy": 0.9962,
+      "wilson_ci_95": [
+        0.9945,
+        0.9975
+      ]
+    }
+  ],
+  "reliability_diagram_bins_temperature_scaled": [
+    {
+      "bin_index": 0,
+      "range": [
+        0.0,
+        0.0667
+      ],
+      "count": 0,
+      "mean_confidence": 0.0333,
+      "empirical_accuracy": 0.0,
+      "wilson_ci_95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "bin_index": 1,
+      "range": [
+        0.0667,
+        0.1333
+      ],
+      "count": 14,
+      "mean_confidence": 0.1112,
+      "empirical_accuracy": 0.0714,
+      "wilson_ci_95": [
+        0.0127,
+        0.3147
+      ]
+    },
+    {
+      "bin_index": 2,
+      "range": [
+        0.1333,
+        0.2
+      ],
+      "count": 101,
+      "mean_confidence": 0.1672,
+      "empirical_accuracy": 0.1386,
+      "wilson_ci_95": [
+        0.0844,
+        0.2193
+      ]
+    },
+    {
+      "bin_index": 3,
+      "range": [
+        0.2,
+        0.2667
+      ],
+      "count": 212,
+      "mean_confidence": 0.2371,
+      "empirical_accuracy": 0.2925,
+      "wilson_ci_95": [
+        0.2353,
+        0.3569
+      ]
+    },
+    {
+      "bin_index": 4,
+      "range": [
+        0.2667,
+        0.3333
+      ],
+      "count": 296,
+      "mean_confidence": 0.3014,
+      "empirical_accuracy": 0.3176,
+      "wilson_ci_95": [
+        0.2672,
+        0.3726
+      ]
+    },
+    {
+      "bin_index": 5,
+      "range": [
+        0.3333,
+        0.4
+      ],
+      "count": 388,
+      "mean_confidence": 0.3654,
+      "empirical_accuracy": 0.3918,
+      "wilson_ci_95": [
+        0.3445,
+        0.4412
+      ]
+    },
+    {
+      "bin_index": 6,
+      "range": [
+        0.4,
+        0.4667
+      ],
+      "count": 473,
+      "mean_confidence": 0.4342,
+      "empirical_accuracy": 0.4397,
+      "wilson_ci_95": [
+        0.3957,
+        0.4848
+      ]
+    },
+    {
+      "bin_index": 7,
+      "range": [
+        0.4667,
+        0.5333
+      ],
+      "count": 614,
+      "mean_confidence": 0.5018,
+      "empirical_accuracy": 0.5098,
+      "wilson_ci_95": [
+        0.4703,
+        0.5491
+      ]
+    },
+    {
+      "bin_index": 8,
+      "range": [
+        0.5333,
+        0.6
+      ],
+      "count": 547,
+      "mean_confidence": 0.5674,
+      "empirical_accuracy": 0.585,
+      "wilson_ci_95": [
+        0.5433,
+        0.6256
+      ]
+    },
+    {
+      "bin_index": 9,
+      "range": [
+        0.6,
+        0.6667
+      ],
+      "count": 582,
+      "mean_confidence": 0.6326,
+      "empirical_accuracy": 0.6392,
+      "wilson_ci_95": [
+        0.5994,
+        0.6772
+      ]
+    },
+    {
+      "bin_index": 10,
+      "range": [
+        0.6667,
+        0.7333
+      ],
+      "count": 658,
+      "mean_confidence": 0.7012,
+      "empirical_accuracy": 0.7112,
+      "wilson_ci_95": [
+        0.6755,
+        0.7446
+      ]
+    },
+    {
+      "bin_index": 11,
+      "range": [
+        0.7333,
+        0.8
+      ],
+      "count": 772,
+      "mean_confidence": 0.7687,
+      "empirical_accuracy": 0.772,
+      "wilson_ci_95": [
+        0.7411,
+        0.8002
+      ]
+    },
+    {
+      "bin_index": 12,
+      "range": [
+        0.8,
+        0.8667
+      ],
+      "count": 1097,
+      "mean_confidence": 0.8351,
+      "empirical_accuracy": 0.8295,
+      "wilson_ci_95": [
+        0.8061,
+        0.8506
+      ]
+    },
+    {
+      "bin_index": 13,
+      "range": [
+        0.8667,
+        0.9333
+      ],
+      "count": 2028,
+      "mean_confidence": 0.9054,
+      "empirical_accuracy": 0.9098,
+      "wilson_ci_95": [
+        0.8965,
+        0.9215
+      ]
+    },
+    {
+      "bin_index": 14,
+      "range": [
+        0.9333,
+        1.0
+      ],
+      "count": 17468,
+      "mean_confidence": 0.9809,
+      "empirical_accuracy": 0.991,
+      "wilson_ci_95": [
+        0.9894,
+        0.9923
+      ]
+    }
+  ],
+  "in_app_confidence_lookup_table": [
+    {
+      "bin_index": 0,
+      "confidence_range": [
+        0.0,
+        0.14
+      ],
+      "sample_size": 110,
+      "empirical_accuracy": 0.1273,
+      "empirical_accuracy_pct": "12.7%",
+      "wilson_ci_95": [
+        0.0773,
+        0.2024
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 12.7% of the time (n=110, 95% CI 7.7% to 20.2%)",
+      "wilson_ci_95_pct": [
+        "7.7%",
+        "20.2%"
+      ]
+    },
+    {
+      "bin_index": 1,
+      "confidence_range": [
+        0.14,
+        0.18
+      ],
+      "sample_size": 177,
+      "empirical_accuracy": 0.2938,
+      "empirical_accuracy_pct": "29.4%",
+      "wilson_ci_95": [
+        0.2316,
+        0.3647
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 29.4% of the time (n=177, 95% CI 23.2% to 36.5%)",
+      "wilson_ci_95_pct": [
+        "23.2%",
+        "36.5%"
+      ]
+    },
+    {
+      "bin_index": 2,
+      "confidence_range": [
+        0.18,
+        0.2
+      ],
+      "sample_size": 107,
+      "empirical_accuracy": 0.3084,
+      "empirical_accuracy_pct": "30.8%",
+      "wilson_ci_95": [
+        0.2288,
+        0.4013
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 30.8% of the time (n=107, 95% CI 22.9% to 40.1%)",
+      "wilson_ci_95_pct": [
+        "22.9%",
+        "40.1%"
+      ]
+    },
+    {
+      "bin_index": 3,
+      "confidence_range": [
+        0.2,
+        0.22
+      ],
+      "sample_size": 129,
+      "empirical_accuracy": 0.3333,
+      "empirical_accuracy_pct": "33.3%",
+      "wilson_ci_95": [
+        0.2578,
+        0.4185
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 33.3% of the time (n=129, 95% CI 25.8% to 41.9%)",
+      "wilson_ci_95_pct": [
+        "25.8%",
+        "41.9%"
+      ]
+    },
+    {
+      "bin_index": 4,
+      "confidence_range": [
+        0.22,
+        0.24
+      ],
+      "sample_size": 134,
+      "empirical_accuracy": 0.3507,
+      "empirical_accuracy_pct": "35.1%",
+      "wilson_ci_95": [
+        0.2751,
+        0.4347
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 35.1% of the time (n=134, 95% CI 27.5% to 43.5%)",
+      "wilson_ci_95_pct": [
+        "27.5%",
+        "43.5%"
+      ]
+    },
+    {
+      "bin_index": 5,
+      "confidence_range": [
+        0.24,
+        0.26
+      ],
+      "sample_size": 157,
+      "empirical_accuracy": 0.414,
+      "empirical_accuracy_pct": "41.4%",
+      "wilson_ci_95": [
+        0.3399,
+        0.4922
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 41.4% of the time (n=157, 95% CI 34.0% to 49.2%)",
+      "wilson_ci_95_pct": [
+        "34.0%",
+        "49.2%"
+      ]
+    },
+    {
+      "bin_index": 6,
+      "confidence_range": [
+        0.26,
+        0.28
+      ],
+      "sample_size": 175,
+      "empirical_accuracy": 0.4114,
+      "empirical_accuracy_pct": "41.1%",
+      "wilson_ci_95": [
+        0.3412,
+        0.4855
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 41.1% of the time (n=175, 95% CI 34.1% to 48.6%)",
+      "wilson_ci_95_pct": [
+        "34.1%",
+        "48.6%"
+      ]
+    },
+    {
+      "bin_index": 7,
+      "confidence_range": [
+        0.28,
+        0.3
+      ],
+      "sample_size": 153,
+      "empirical_accuracy": 0.4902,
+      "empirical_accuracy_pct": "49.0%",
+      "wilson_ci_95": [
+        0.4122,
+        0.5687
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 49.0% of the time (n=153, 95% CI 41.2% to 56.9%)",
+      "wilson_ci_95_pct": [
+        "41.2%",
+        "56.9%"
+      ]
+    },
+    {
+      "bin_index": 8,
+      "confidence_range": [
+        0.3,
+        0.32
+      ],
+      "sample_size": 168,
+      "empirical_accuracy": 0.4226,
+      "empirical_accuracy_pct": "42.3%",
+      "wilson_ci_95": [
+        0.3505,
+        0.4982
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 42.3% of the time (n=168, 95% CI 35.1% to 49.8%)",
+      "wilson_ci_95_pct": [
+        "35.1%",
+        "49.8%"
+      ]
+    },
+    {
+      "bin_index": 9,
+      "confidence_range": [
+        0.32,
+        0.34
+      ],
+      "sample_size": 169,
+      "empirical_accuracy": 0.426,
+      "empirical_accuracy_pct": "42.6%",
+      "wilson_ci_95": [
+        0.3539,
+        0.5014
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 42.6% of the time (n=169, 95% CI 35.4% to 50.1%)",
+      "wilson_ci_95_pct": [
+        "35.4%",
+        "50.1%"
+      ]
+    },
+    {
+      "bin_index": 10,
+      "confidence_range": [
+        0.34,
+        0.36
+      ],
+      "sample_size": 195,
+      "empirical_accuracy": 0.5385,
+      "empirical_accuracy_pct": "53.9%",
+      "wilson_ci_95": [
+        0.4684,
+        0.607
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 53.9% of the time (n=195, 95% CI 46.8% to 60.7%)",
+      "wilson_ci_95_pct": [
+        "46.8%",
+        "60.7%"
+      ]
+    },
+    {
+      "bin_index": 11,
+      "confidence_range": [
+        0.36,
+        0.38
+      ],
+      "sample_size": 206,
+      "empirical_accuracy": 0.5194,
+      "empirical_accuracy_pct": "51.9%",
+      "wilson_ci_95": [
+        0.4515,
+        0.5867
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 51.9% of the time (n=206, 95% CI 45.2% to 58.7%)",
+      "wilson_ci_95_pct": [
+        "45.2%",
+        "58.7%"
+      ]
+    },
+    {
+      "bin_index": 12,
+      "confidence_range": [
+        0.38,
+        0.4
+      ],
+      "sample_size": 206,
+      "empirical_accuracy": 0.5437,
+      "empirical_accuracy_pct": "54.4%",
+      "wilson_ci_95": [
+        0.4755,
+        0.6103
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 54.4% of the time (n=206, 95% CI 47.6% to 61.0%)",
+      "wilson_ci_95_pct": [
+        "47.6%",
+        "61.0%"
+      ]
+    },
+    {
+      "bin_index": 13,
+      "confidence_range": [
+        0.4,
+        0.42
+      ],
+      "sample_size": 211,
+      "empirical_accuracy": 0.5735,
+      "empirical_accuracy_pct": "57.4%",
+      "wilson_ci_95": [
+        0.506,
+        0.6383
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 57.4% of the time (n=211, 95% CI 50.6% to 63.8%)",
+      "wilson_ci_95_pct": [
+        "50.6%",
+        "63.8%"
+      ]
+    },
+    {
+      "bin_index": 14,
+      "confidence_range": [
+        0.42,
+        0.44
+      ],
+      "sample_size": 207,
+      "empirical_accuracy": 0.5845,
+      "empirical_accuracy_pct": "58.5%",
+      "wilson_ci_95": [
+        0.5165,
+        0.6495
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 58.5% of the time (n=207, 95% CI 51.7% to 65.0%)",
+      "wilson_ci_95_pct": [
+        "51.7%",
+        "65.0%"
+      ]
+    },
+    {
+      "bin_index": 15,
+      "confidence_range": [
+        0.44,
+        0.46
+      ],
+      "sample_size": 200,
+      "empirical_accuracy": 0.55,
+      "empirical_accuracy_pct": "55.0%",
+      "wilson_ci_95": [
+        0.4808,
+        0.6174
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 55.0% of the time (n=200, 95% CI 48.1% to 61.7%)",
+      "wilson_ci_95_pct": [
+        "48.1%",
+        "61.7%"
+      ]
+    },
+    {
+      "bin_index": 16,
+      "confidence_range": [
+        0.46,
+        0.48
+      ],
+      "sample_size": 212,
+      "empirical_accuracy": 0.6557,
+      "empirical_accuracy_pct": "65.6%",
+      "wilson_ci_95": [
+        0.5894,
+        0.7163
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 65.6% of the time (n=212, 95% CI 58.9% to 71.6%)",
+      "wilson_ci_95_pct": [
+        "58.9%",
+        "71.6%"
+      ]
+    },
+    {
+      "bin_index": 17,
+      "confidence_range": [
+        0.48,
+        0.5
+      ],
+      "sample_size": 234,
+      "empirical_accuracy": 0.6752,
+      "empirical_accuracy_pct": "67.5%",
+      "wilson_ci_95": [
+        0.6128,
+        0.732
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 67.5% of the time (n=234, 95% CI 61.3% to 73.2%)",
+      "wilson_ci_95_pct": [
+        "61.3%",
+        "73.2%"
+      ]
+    },
+    {
+      "bin_index": 18,
+      "confidence_range": [
+        0.5,
+        0.52
+      ],
+      "sample_size": 232,
+      "empirical_accuracy": 0.6207,
+      "empirical_accuracy_pct": "62.1%",
+      "wilson_ci_95": [
+        0.5568,
+        0.6807
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 62.1% of the time (n=232, 95% CI 55.7% to 68.1%)",
+      "wilson_ci_95_pct": [
+        "55.7%",
+        "68.1%"
+      ]
+    },
+    {
+      "bin_index": 19,
+      "confidence_range": [
+        0.52,
+        0.54
+      ],
+      "sample_size": 243,
+      "empirical_accuracy": 0.7325,
+      "empirical_accuracy_pct": "73.3%",
+      "wilson_ci_95": [
+        0.6736,
+        0.7842
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 73.3% of the time (n=243, 95% CI 67.4% to 78.4%)",
+      "wilson_ci_95_pct": [
+        "67.4%",
+        "78.4%"
+      ]
+    },
+    {
+      "bin_index": 20,
+      "confidence_range": [
+        0.54,
+        0.56
+      ],
+      "sample_size": 222,
+      "empirical_accuracy": 0.7297,
+      "empirical_accuracy_pct": "73.0%",
+      "wilson_ci_95": [
+        0.6678,
+        0.7839
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 73.0% of the time (n=222, 95% CI 66.8% to 78.4%)",
+      "wilson_ci_95_pct": [
+        "66.8%",
+        "78.4%"
+      ]
+    },
+    {
+      "bin_index": 21,
+      "confidence_range": [
+        0.56,
+        0.58
+      ],
+      "sample_size": 219,
+      "empirical_accuracy": 0.7763,
+      "empirical_accuracy_pct": "77.6%",
+      "wilson_ci_95": [
+        0.7166,
+        0.8264
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 77.6% of the time (n=219, 95% CI 71.7% to 82.6%)",
+      "wilson_ci_95_pct": [
+        "71.7%",
+        "82.6%"
+      ]
+    },
+    {
+      "bin_index": 22,
+      "confidence_range": [
+        0.58,
+        0.6
+      ],
+      "sample_size": 224,
+      "empirical_accuracy": 0.8036,
+      "empirical_accuracy_pct": "80.4%",
+      "wilson_ci_95": [
+        0.7466,
+        0.8503
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 80.4% of the time (n=224, 95% CI 74.7% to 85.0%)",
+      "wilson_ci_95_pct": [
+        "74.7%",
+        "85.0%"
+      ]
+    },
+    {
+      "bin_index": 23,
+      "confidence_range": [
+        0.6,
+        0.62
+      ],
+      "sample_size": 222,
+      "empirical_accuracy": 0.7568,
+      "empirical_accuracy_pct": "75.7%",
+      "wilson_ci_95": [
+        0.6963,
+        0.8085
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 75.7% of the time (n=222, 95% CI 69.6% to 80.9%)",
+      "wilson_ci_95_pct": [
+        "69.6%",
+        "80.9%"
+      ]
+    },
+    {
+      "bin_index": 24,
+      "confidence_range": [
+        0.62,
+        0.64
+      ],
+      "sample_size": 248,
+      "empirical_accuracy": 0.7379,
+      "empirical_accuracy_pct": "73.8%",
+      "wilson_ci_95": [
+        0.6798,
+        0.7887
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 73.8% of the time (n=248, 95% CI 68.0% to 78.9%)",
+      "wilson_ci_95_pct": [
+        "68.0%",
+        "78.9%"
+      ]
+    },
+    {
+      "bin_index": 25,
+      "confidence_range": [
+        0.64,
+        0.66
+      ],
+      "sample_size": 297,
+      "empirical_accuracy": 0.798,
+      "empirical_accuracy_pct": "79.8%",
+      "wilson_ci_95": [
+        0.7486,
+        0.8397
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 79.8% of the time (n=297, 95% CI 74.9% to 84.0%)",
+      "wilson_ci_95_pct": [
+        "74.9%",
+        "84.0%"
+      ]
+    },
+    {
+      "bin_index": 26,
+      "confidence_range": [
+        0.66,
+        0.68
+      ],
+      "sample_size": 295,
+      "empirical_accuracy": 0.8475,
+      "empirical_accuracy_pct": "84.8%",
+      "wilson_ci_95": [
+        0.802,
+        0.884
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 84.8% of the time (n=295, 95% CI 80.2% to 88.4%)",
+      "wilson_ci_95_pct": [
+        "80.2%",
+        "88.4%"
+      ]
+    },
+    {
+      "bin_index": 27,
+      "confidence_range": [
+        0.68,
+        0.7
+      ],
+      "sample_size": 289,
+      "empirical_accuracy": 0.8547,
+      "empirical_accuracy_pct": "85.5%",
+      "wilson_ci_95": [
+        0.8094,
+        0.8907
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 85.5% of the time (n=289, 95% CI 80.9% to 89.1%)",
+      "wilson_ci_95_pct": [
+        "80.9%",
+        "89.1%"
+      ]
+    },
+    {
+      "bin_index": 28,
+      "confidence_range": [
+        0.7,
+        0.72
+      ],
+      "sample_size": 317,
+      "empirical_accuracy": 0.8707,
+      "empirical_accuracy_pct": "87.1%",
+      "wilson_ci_95": [
+        0.8292,
+        0.9032
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 87.1% of the time (n=317, 95% CI 82.9% to 90.3%)",
+      "wilson_ci_95_pct": [
+        "82.9%",
+        "90.3%"
+      ]
+    },
+    {
+      "bin_index": 29,
+      "confidence_range": [
+        0.72,
+        0.74
+      ],
+      "sample_size": 381,
+      "empirical_accuracy": 0.8976,
+      "empirical_accuracy_pct": "89.8%",
+      "wilson_ci_95": [
+        0.8631,
+        0.9242
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 89.8% of the time (n=381, 95% CI 86.3% to 92.4%)",
+      "wilson_ci_95_pct": [
+        "86.3%",
+        "92.4%"
+      ]
+    },
+    {
+      "bin_index": 30,
+      "confidence_range": [
+        0.74,
+        0.76
+      ],
+      "sample_size": 377,
+      "empirical_accuracy": 0.8966,
+      "empirical_accuracy_pct": "89.7%",
+      "wilson_ci_95": [
+        0.8617,
+        0.9234
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 89.7% of the time (n=377, 95% CI 86.2% to 92.3%)",
+      "wilson_ci_95_pct": [
+        "86.2%",
+        "92.3%"
+      ]
+    },
+    {
+      "bin_index": 31,
+      "confidence_range": [
+        0.76,
+        0.78
+      ],
+      "sample_size": 490,
+      "empirical_accuracy": 0.9265,
+      "empirical_accuracy_pct": "92.7%",
+      "wilson_ci_95": [
+        0.9,
+        0.9465
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 92.7% of the time (n=490, 95% CI 90.0% to 94.7%)",
+      "wilson_ci_95_pct": [
+        "90.0%",
+        "94.7%"
+      ]
+    },
+    {
+      "bin_index": 32,
+      "confidence_range": [
+        0.78,
+        0.8
+      ],
+      "sample_size": 495,
+      "empirical_accuracy": 0.9273,
+      "empirical_accuracy_pct": "92.7%",
+      "wilson_ci_95": [
+        0.901,
+        0.947
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 92.7% of the time (n=495, 95% CI 90.1% to 94.7%)",
+      "wilson_ci_95_pct": [
+        "90.1%",
+        "94.7%"
+      ]
+    },
+    {
+      "bin_index": 33,
+      "confidence_range": [
+        0.8,
+        0.82
+      ],
+      "sample_size": 622,
+      "empirical_accuracy": 0.9453,
+      "empirical_accuracy_pct": "94.5%",
+      "wilson_ci_95": [
+        0.9246,
+        0.9606
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 94.5% of the time (n=622, 95% CI 92.5% to 96.1%)",
+      "wilson_ci_95_pct": [
+        "92.5%",
+        "96.1%"
+      ]
+    },
+    {
+      "bin_index": 34,
+      "confidence_range": [
+        0.82,
+        0.84
+      ],
+      "sample_size": 780,
+      "empirical_accuracy": 0.9731,
+      "empirical_accuracy_pct": "97.3%",
+      "wilson_ci_95": [
+        0.9592,
+        0.9823
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 97.3% of the time (n=780, 95% CI 95.9% to 98.2%)",
+      "wilson_ci_95_pct": [
+        "95.9%",
+        "98.2%"
+      ]
+    },
+    {
+      "bin_index": 35,
+      "confidence_range": [
+        0.84,
+        0.86
+      ],
+      "sample_size": 1089,
+      "empirical_accuracy": 0.9761,
+      "empirical_accuracy_pct": "97.6%",
+      "wilson_ci_95": [
+        0.9652,
+        0.9837
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 97.6% of the time (n=1,089, 95% CI 96.5% to 98.4%)",
+      "wilson_ci_95_pct": [
+        "96.5%",
+        "98.4%"
+      ]
+    },
+    {
+      "bin_index": 36,
+      "confidence_range": [
+        0.86,
+        0.88
+      ],
+      "sample_size": 1418,
+      "empirical_accuracy": 0.981,
+      "empirical_accuracy_pct": "98.1%",
+      "wilson_ci_95": [
+        0.9724,
+        0.9869
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 98.1% of the time (n=1,418, 95% CI 97.2% to 98.7%)",
+      "wilson_ci_95_pct": [
+        "97.2%",
+        "98.7%"
+      ]
+    },
+    {
+      "bin_index": 37,
+      "confidence_range": [
+        0.88,
+        0.9
+      ],
+      "sample_size": 2022,
+      "empirical_accuracy": 0.9881,
+      "empirical_accuracy_pct": "98.8%",
+      "wilson_ci_95": [
+        0.9824,
+        0.992
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 98.8% of the time (n=2,022, 95% CI 98.2% to 99.2%)",
+      "wilson_ci_95_pct": [
+        "98.2%",
+        "99.2%"
+      ]
+    },
+    {
+      "bin_index": 38,
+      "confidence_range": [
+        0.9,
+        0.92
+      ],
+      "sample_size": 2871,
+      "empirical_accuracy": 0.9944,
+      "empirical_accuracy_pct": "99.4%",
+      "wilson_ci_95": [
+        0.991,
+        0.9966
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 99.4% of the time (n=2,871, 95% CI 99.1% to 99.7%)",
+      "wilson_ci_95_pct": [
+        "99.1%",
+        "99.7%"
+      ]
+    },
+    {
+      "bin_index": 39,
+      "confidence_range": [
+        0.92,
+        0.94
+      ],
+      "sample_size": 3106,
+      "empirical_accuracy": 0.9926,
+      "empirical_accuracy_pct": "99.3%",
+      "wilson_ci_95": [
+        0.9889,
+        0.9951
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 99.3% of the time (n=3,106, 95% CI 98.9% to 99.5%)",
+      "wilson_ci_95_pct": [
+        "98.9%",
+        "99.5%"
+      ]
+    },
+    {
+      "bin_index": 40,
+      "confidence_range": [
+        0.94,
+        0.96
+      ],
+      "sample_size": 2684,
+      "empirical_accuracy": 0.9955,
+      "empirical_accuracy_pct": "99.6%",
+      "wilson_ci_95": [
+        0.9922,
+        0.9974
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 99.6% of the time (n=2,684, 95% CI 99.2% to 99.7%)",
+      "wilson_ci_95_pct": [
+        "99.2%",
+        "99.7%"
+      ]
+    },
+    {
+      "bin_index": 41,
+      "confidence_range": [
+        0.96,
+        0.98
+      ],
+      "sample_size": 2029,
+      "empirical_accuracy": 0.998,
+      "empirical_accuracy_pct": "99.8%",
+      "wilson_ci_95": [
+        0.9949,
+        0.9992
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 99.8% of the time (n=2,029, 95% CI 99.5% to 99.9%)",
+      "wilson_ci_95_pct": [
+        "99.5%",
+        "99.9%"
+      ]
+    },
+    {
+      "bin_index": 42,
+      "confidence_range": [
+        0.98,
+        1.0
+      ],
+      "sample_size": 928,
+      "empirical_accuracy": 0.9978,
+      "empirical_accuracy_pct": "99.8%",
+      "wilson_ci_95": [
+        0.9922,
+        0.9994
+      ],
+      "display_string": "In test set, predictions at ~this confidence were correct 99.8% of the time (n=928, 95% CI 99.2% to 99.9%)",
+      "wilson_ci_95_pct": [
+        "99.2%",
+        "99.9%"
+      ]
+    }
+  ]
+}

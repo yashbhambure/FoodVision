@@ -1,0 +1,3014 @@
+{
+  "historyMeasurements": {
+    "360": {
+      "viewport": 360,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 368,
+      "innerWidth": 368,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 52,
+        "bottom": 1670,
+        "width": 360,
+        "height": 1618,
+        "display": "block"
+      },
+      "container": {
+        "left": 0,
+        "right": 360,
+        "top": 84,
+        "bottom": 1550,
+        "width": 360,
+        "height": 1466,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 1670,
+        "bottom": 1747,
+        "width": 360,
+        "height": 77,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 360,
+        "top": 1687,
+        "bottom": 1731,
+        "width": 360,
+        "height": 44,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 20,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Export history to CSV file",
+          "width": 112,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear all prediction history",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search prediction history by dish n",
+          "width": 294,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by dish class",
+          "width": 294,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by confidence criter",
+          "width": 294,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort prediction history",
+          "width": 294,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Pizza, 94.1%",
+          "width": 352,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Pizza",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Apple Pie, 88.5",
+          "width": 352,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Apple Pie",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Sushi, 32.1%",
+          "width": 352,
+          "height": 166,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Sushi",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Close details panel",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "768": {
+      "viewport": 768,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 52,
+        "bottom": 1590,
+        "width": 768,
+        "height": 1538,
+        "display": "block"
+      },
+      "container": {
+        "left": 0,
+        "right": 768,
+        "top": 84,
+        "bottom": 1470,
+        "width": 768,
+        "height": 1386,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 1590,
+        "bottom": 1639,
+        "width": 768,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 768,
+        "top": 1607,
+        "bottom": 1623,
+        "width": 768,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 20,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Export history to CSV file",
+          "width": 112,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear all prediction history",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search prediction history by dish n",
+          "width": 702,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by dish class",
+          "width": 702,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by confidence criter",
+          "width": 702,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort prediction history",
+          "width": 702,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Pizza, 94.1%",
+          "width": 736,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Pizza",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Apple Pie, 88.5",
+          "width": 736,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Apple Pie",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Sushi, 32.1%",
+          "width": 736,
+          "height": 166,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Sushi",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Close details panel",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1024": {
+      "viewport": 1024,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1019,
+      "innerWidth": 1024,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 0,
+        "bottom": 1111,
+        "width": 787,
+        "height": 1111,
+        "display": "block"
+      },
+      "container": {
+        "left": 232,
+        "right": 1019,
+        "top": 48,
+        "bottom": 1047,
+        "width": 787,
+        "height": 999,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 1111,
+        "bottom": 1160,
+        "width": 787,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 232,
+        "right": 1019,
+        "top": 1128,
+        "bottom": 1144,
+        "width": 787,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 23,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Export history to CSV file",
+          "width": 112,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear all prediction history",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search prediction history by dish n",
+          "width": 721,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by dish class",
+          "width": 721,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by confidence criter",
+          "width": 721,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort prediction history",
+          "width": 721,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Pizza, 94.1%",
+          "width": 427,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Pizza",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Apple Pie, 88.5",
+          "width": 427,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Apple Pie",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Sushi, 32.1%",
+          "width": 427,
+          "height": 166,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Sushi",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Close details panel",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1435,
+      "innerWidth": 1440,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 0,
+        "bottom": 1111,
+        "width": 1203,
+        "height": 1111,
+        "display": "block"
+      },
+      "container": {
+        "left": 234,
+        "right": 1434,
+        "top": 48,
+        "bottom": 1047,
+        "width": 1200,
+        "height": 999,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 1111,
+        "bottom": 1160,
+        "width": 1203,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 234,
+        "right": 1434,
+        "top": 1128,
+        "bottom": 1144,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 23,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Export history to CSV file",
+          "width": 112,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear all prediction history",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search prediction history by dish n",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by dish class",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by confidence criter",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort prediction history",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Pizza, 94.1%",
+          "width": 687,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Pizza",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Apple Pie, 88.5",
+          "width": 687,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Apple Pie",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Sushi, 32.1%",
+          "width": 687,
+          "height": 166,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Sushi",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Close details panel",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1920": {
+      "viewport": 1920,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1915,
+      "innerWidth": 1920,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 0,
+        "bottom": 1111,
+        "width": 1683,
+        "height": 1111,
+        "display": "block"
+      },
+      "container": {
+        "left": 474,
+        "right": 1674,
+        "top": 48,
+        "bottom": 1047,
+        "width": 1200,
+        "height": 999,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 1111,
+        "bottom": 1160,
+        "width": 1683,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 474,
+        "right": 1674,
+        "top": 1128,
+        "bottom": 1144,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 23,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Export history to CSV file",
+          "width": 112,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear all prediction history",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search prediction history by dish n",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by dish class",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Filter history by confidence criter",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort prediction history",
+          "width": 1166,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Pizza, 94.1%",
+          "width": 687,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Pizza",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Apple Pie, 88.5",
+          "width": 687,
+          "height": 191,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Apple Pie",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "div",
+          "name": "Inspect prediction: Sushi, 32.1%",
+          "width": 687,
+          "height": 166,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Delete prediction for Sushi",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Close details panel",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    }
+  },
+  "insightsMeasurements": {
+    "360": {
+      "viewport": 360,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 524,
+      "innerWidth": 524,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 52,
+        "bottom": 5510,
+        "width": 360,
+        "height": 5458,
+        "display": "block"
+      },
+      "container": {
+        "left": 0,
+        "right": 360,
+        "top": 84,
+        "bottom": 5390,
+        "width": 360,
+        "height": 5306,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 5510,
+        "bottom": 5587,
+        "width": 360,
+        "height": 77,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 360,
+        "top": 5527,
+        "bottom": 5571,
+        "width": 360,
+        "height": 44,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 17,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Performance",
+          "width": 120,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Training",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Classes",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Errors",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Confidence",
+          "width": 105,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Data and limits",
+          "width": 127,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "View as table",
+          "width": 119,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search benchmark classes",
+          "width": 194,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort benchmark classes",
+          "width": 171,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 105,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 105,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 105,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 105,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 105,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "768": {
+      "viewport": 768,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 52,
+        "bottom": 4240,
+        "width": 768,
+        "height": 4188,
+        "display": "block"
+      },
+      "container": {
+        "left": 0,
+        "right": 768,
+        "top": 84,
+        "bottom": 4120,
+        "width": 768,
+        "height": 4036,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 4240,
+        "bottom": 4289,
+        "width": 768,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 768,
+        "top": 4257,
+        "bottom": 4273,
+        "width": 768,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 17,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Performance",
+          "width": 120,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Training",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Classes",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Errors",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Confidence",
+          "width": 105,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Data and limits",
+          "width": 127,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "View as table",
+          "width": 119,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search benchmark classes",
+          "width": 194,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort benchmark classes",
+          "width": 171,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1024": {
+      "viewport": 1024,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1019,
+      "innerWidth": 1024,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 0,
+        "bottom": 4148,
+        "width": 787,
+        "height": 4148,
+        "display": "block"
+      },
+      "container": {
+        "left": 232,
+        "right": 1019,
+        "top": 48,
+        "bottom": 4084,
+        "width": 787,
+        "height": 4036,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 4148,
+        "bottom": 4197,
+        "width": 787,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 232,
+        "right": 1019,
+        "top": 4165,
+        "bottom": 4181,
+        "width": 787,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 20,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Performance",
+          "width": 120,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Training",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Classes",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Errors",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Confidence",
+          "width": 105,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Data and limits",
+          "width": 127,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "View as table",
+          "width": 119,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search benchmark classes",
+          "width": 194,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort benchmark classes",
+          "width": 171,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1435,
+      "innerWidth": 1440,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 0,
+        "bottom": 3880,
+        "width": 1203,
+        "height": 3880,
+        "display": "block"
+      },
+      "container": {
+        "left": 234,
+        "right": 1434,
+        "top": 48,
+        "bottom": 3816,
+        "width": 1200,
+        "height": 3768,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 3880,
+        "bottom": 3929,
+        "width": 1203,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 234,
+        "right": 1434,
+        "top": 3897,
+        "bottom": 3913,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 20,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Performance",
+          "width": 120,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Training",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Classes",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Errors",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Confidence",
+          "width": 105,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Data and limits",
+          "width": 127,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "View as table",
+          "width": 119,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search benchmark classes",
+          "width": 194,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort benchmark classes",
+          "width": 171,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1920": {
+      "viewport": 1920,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1915,
+      "innerWidth": 1920,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 0,
+        "bottom": 3880,
+        "width": 1683,
+        "height": 3880,
+        "display": "block"
+      },
+      "container": {
+        "left": 474,
+        "right": 1674,
+        "top": 48,
+        "bottom": 3816,
+        "width": 1200,
+        "height": 3768,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 3880,
+        "bottom": 3929,
+        "width": 1683,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 474,
+        "right": 1674,
+        "top": 3897,
+        "bottom": 3913,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 20,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Performance",
+          "width": 120,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Training",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Classes",
+          "width": 84,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Errors",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Confidence",
+          "width": 105,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model",
+          "width": 72,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Data and limits",
+          "width": 127,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "View as table",
+          "width": 119,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "input",
+          "name": "Search benchmark classes",
+          "width": 194,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "select",
+          "name": "Sort benchmark classes",
+          "width": 171,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    }
+  },
+  "settingsMeasurements": {
+    "360": {
+      "viewport": 360,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 52,
+        "bottom": 2047,
+        "width": 360,
+        "height": 1995,
+        "display": "block"
+      },
+      "container": {
+        "left": 0,
+        "right": 360,
+        "top": 84,
+        "bottom": 1927,
+        "width": 360,
+        "height": 1843,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 2047,
+        "bottom": 2124,
+        "width": 360,
+        "height": 77,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 360,
+        "top": 2064,
+        "bottom": 2108,
+        "width": 360,
+        "height": 44,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 14,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light",
+          "width": 64,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System",
+          "width": 78,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark",
+          "width": 63,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Normal motion",
+          "width": 128,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Re-check backend health",
+          "width": 74,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "TTA off (default single-pass)",
+          "width": 197,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear history",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "768": {
+      "viewport": 768,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 52,
+        "bottom": 1695,
+        "width": 768,
+        "height": 1643,
+        "display": "block"
+      },
+      "container": {
+        "left": 0,
+        "right": 768,
+        "top": 84,
+        "bottom": 1575,
+        "width": 768,
+        "height": 1491,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 1695,
+        "bottom": 1744,
+        "width": 768,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 768,
+        "top": 1712,
+        "bottom": 1728,
+        "width": 768,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 14,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light",
+          "width": 64,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System",
+          "width": 78,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark",
+          "width": 63,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Normal motion",
+          "width": 128,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Re-check backend health",
+          "width": 74,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "TTA off (default single-pass)",
+          "width": 197,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear history",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1024": {
+      "viewport": 1024,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1019,
+      "innerWidth": 1024,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 0,
+        "bottom": 1603,
+        "width": 787,
+        "height": 1603,
+        "display": "block"
+      },
+      "container": {
+        "left": 232,
+        "right": 1019,
+        "top": 48,
+        "bottom": 1539,
+        "width": 787,
+        "height": 1491,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 1603,
+        "bottom": 1652,
+        "width": 787,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 232,
+        "right": 1019,
+        "top": 1620,
+        "bottom": 1636,
+        "width": 787,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 17,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light",
+          "width": 64,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System",
+          "width": 78,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark",
+          "width": 63,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Normal motion",
+          "width": 128,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Re-check backend health",
+          "width": 74,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "TTA off (default single-pass)",
+          "width": 197,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear history",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1435,
+      "innerWidth": 1440,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 0,
+        "bottom": 1583,
+        "width": 1203,
+        "height": 1583,
+        "display": "block"
+      },
+      "container": {
+        "left": 234,
+        "right": 1434,
+        "top": 48,
+        "bottom": 1519,
+        "width": 1200,
+        "height": 1471,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 1583,
+        "bottom": 1632,
+        "width": 1203,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 234,
+        "right": 1434,
+        "top": 1600,
+        "bottom": 1616,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 17,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light",
+          "width": 64,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System",
+          "width": 78,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark",
+          "width": 63,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Normal motion",
+          "width": 128,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Re-check backend health",
+          "width": 74,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "TTA off (default single-pass)",
+          "width": 197,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear history",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1920": {
+      "viewport": 1920,
+      "hasHorizontalOverflow": false,
+      "scrollWidth": 1915,
+      "innerWidth": 1920,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 0,
+        "bottom": 1583,
+        "width": 1683,
+        "height": 1583,
+        "display": "block"
+      },
+      "container": {
+        "left": 474,
+        "right": 1674,
+        "top": 48,
+        "bottom": 1519,
+        "width": 1200,
+        "height": 1471,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 1583,
+        "bottom": 1632,
+        "width": 1683,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 474,
+        "right": 1674,
+        "top": 1600,
+        "bottom": 1616,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 17,
+      "allTouchTargetsMin44": true,
+      "touchTargets": [
+        {
+          "tag": "button",
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Light",
+          "width": 64,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "System",
+          "width": 78,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Dark",
+          "width": 63,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Normal motion",
+          "width": 128,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Re-check backend health",
+          "width": 74,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "TTA off (default single-pass)",
+          "width": 197,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "tag": "button",
+          "name": "Clear history",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "history_dark_1440px.png",
+      "mtime": "2026-10-19T12:02:40.560Z",
+      "bytes": 221540
+    },
+    {
+      "file": "history_dark_390px.png",
+      "mtime": "2026-10-19T12:02:41.199Z",
+      "bytes": 100172
+    },
+    {
+      "file": "history_light_390px.png",
+      "mtime": "2026-10-19T12:02:41.813Z",
+      "bytes": 106868
+    },
+    {
+      "file": "history_light_1440px.png",
+      "mtime": "2026-10-19T12:02:42.497Z",
+      "bytes": 241668
+    },
+    {
+      "file": "insights_dark_1440px.png",
+      "mtime": "2026-10-19T12:02:46.862Z",
+      "bytes": 266294
+    },
+    {
+      "file": "insights_dark_390px.png",
+      "mtime": "2026-10-19T12:02:47.537Z",
+      "bytes": 163789
+    },
+    {
+      "file": "insights_light_390px.png",
+      "mtime": "2026-10-19T12:02:48.155Z",
+      "bytes": 174536
+    },
+    {
+      "file": "insights_light_1440px.png",
+      "mtime": "2026-10-19T12:02:48.893Z",
+      "bytes": 299221
+    },
+    {
+      "file": "settings_dark_1440px.png",
+      "mtime": "2026-10-19T12:02:53.157Z",
+      "bytes": 168302
+    },
+    {
+      "file": "settings_dark_390px.png",
+      "mtime": "2026-10-19T12:02:53.777Z",
+      "bytes": 100322
+    },
+    {
+      "file": "settings_light_390px.png",
+      "mtime": "2026-10-19T12:02:54.394Z",
+      "bytes": 106983
+    },
+    {
+      "file": "settings_light_1440px.png",
+      "mtime": "2026-10-19T12:02:55.063Z",
+      "bytes": 182841
+    }
+  ]
+}

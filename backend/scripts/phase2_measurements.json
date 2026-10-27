@@ -1,0 +1,2311 @@
+{
+  "overviewMeasurements": {
+    "360": {
+      "viewport": 360,
+      "hasHorizontalOverflow": false,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 52,
+        "bottom": 3944,
+        "width": 360,
+        "height": 3892,
+        "display": "block"
+      },
+      "mainInner": {
+        "left": 0,
+        "right": 360,
+        "top": 84,
+        "bottom": 3824,
+        "width": 360,
+        "height": 3740,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 360,
+        "top": 3944,
+        "bottom": 4021,
+        "width": 360,
+        "height": 77,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 360,
+        "top": 3961,
+        "bottom": 4005,
+        "width": 360,
+        "height": 44,
+        "display": "flex"
+      },
+      "h1Computed": {
+        "size": "40px",
+        "weight": "500",
+        "lineHeight": "48px"
+      },
+      "heroVerticalGaps": {
+        "h1ToP": "24px",
+        "pToBtns": "32px",
+        "btnsToGuard": "24px"
+      },
+      "heroToMetricGap": "96px",
+      "cardHeights": [
+        "136px",
+        "136px",
+        "136px",
+        "136px",
+        "136px"
+      ],
+      "cardsEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px",
+        "40px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 22,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 198,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "How it works",
+          "width": 146,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 116,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model insights →",
+          "width": 123,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 72,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "768": {
+      "viewport": 768,
+      "hasHorizontalOverflow": false,
+      "rail": {
+        "left": 0,
+        "right": 0,
+        "width": 0,
+        "visible": false
+      },
+      "mainOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 52,
+        "bottom": 2900,
+        "width": 768,
+        "height": 2848,
+        "display": "block"
+      },
+      "mainInner": {
+        "left": 0,
+        "right": 768,
+        "top": 84,
+        "bottom": 2780,
+        "width": 768,
+        "height": 2696,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 0,
+        "right": 768,
+        "top": 2900,
+        "bottom": 2949,
+        "width": 768,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 768,
+        "top": 2917,
+        "bottom": 2933,
+        "width": 768,
+        "height": 16,
+        "display": "flex"
+      },
+      "h1Computed": {
+        "size": "56px",
+        "weight": "500",
+        "lineHeight": "60px"
+      },
+      "heroVerticalGaps": {
+        "h1ToP": "24px",
+        "pToBtns": "32px",
+        "btnsToGuard": "24px"
+      },
+      "heroToMetricGap": "96px",
+      "cardHeights": [
+        "136px",
+        "136px",
+        "136px",
+        "136px",
+        "136px"
+      ],
+      "cardsEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px",
+        "56px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 22,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 198,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "How it works",
+          "width": 146,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 116,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model insights →",
+          "width": 123,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1024": {
+      "viewport": 1024,
+      "hasHorizontalOverflow": false,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 0,
+        "bottom": 2253,
+        "width": 787,
+        "height": 2253,
+        "display": "block"
+      },
+      "mainInner": {
+        "left": 232,
+        "right": 1019,
+        "top": 48,
+        "bottom": 2189,
+        "width": 787,
+        "height": 2141,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1019,
+        "top": 2253,
+        "bottom": 2302,
+        "width": 787,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 232,
+        "right": 1019,
+        "top": 2270,
+        "bottom": 2286,
+        "width": 787,
+        "height": 16,
+        "display": "flex"
+      },
+      "h1Computed": {
+        "size": "56px",
+        "weight": "500",
+        "lineHeight": "60px"
+      },
+      "heroVerticalGaps": {
+        "h1ToP": "24px",
+        "pToBtns": "32px",
+        "btnsToGuard": "24px"
+      },
+      "heroToMetricGap": "96px",
+      "cardHeights": [
+        "136px",
+        "136px",
+        "136px",
+        "136px",
+        "136px"
+      ],
+      "cardsEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px",
+        "56px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 25,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 198,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "How it works",
+          "width": 146,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 116,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model insights →",
+          "width": 123,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "hasHorizontalOverflow": false,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 0,
+        "bottom": 1989,
+        "width": 1203,
+        "height": 1989,
+        "display": "block"
+      },
+      "mainInner": {
+        "left": 234,
+        "right": 1434,
+        "top": 48,
+        "bottom": 1925,
+        "width": 1200,
+        "height": 1877,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1435,
+        "top": 1989,
+        "bottom": 2038,
+        "width": 1203,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 234,
+        "right": 1434,
+        "top": 2006,
+        "bottom": 2022,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "h1Computed": {
+        "size": "56px",
+        "weight": "500",
+        "lineHeight": "60px"
+      },
+      "heroVerticalGaps": {
+        "h1ToP": "24px",
+        "pToBtns": "32px",
+        "btnsToGuard": "24px"
+      },
+      "heroToMetricGap": "96px",
+      "cardHeights": [
+        "136px",
+        "136px",
+        "136px",
+        "136px",
+        "136px"
+      ],
+      "cardsEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px",
+        "56px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 25,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 198,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "How it works",
+          "width": 146,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 116,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model insights →",
+          "width": 123,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1920": {
+      "viewport": 1920,
+      "hasHorizontalOverflow": false,
+      "rail": {
+        "left": 0,
+        "right": 232,
+        "width": 232,
+        "visible": true
+      },
+      "mainOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 0,
+        "bottom": 1989,
+        "width": 1683,
+        "height": 1989,
+        "display": "block"
+      },
+      "mainInner": {
+        "left": 474,
+        "right": 1674,
+        "top": 48,
+        "bottom": 1925,
+        "width": 1200,
+        "height": 1877,
+        "display": "block"
+      },
+      "footerOuter": {
+        "left": 232,
+        "right": 1915,
+        "top": 1989,
+        "bottom": 2038,
+        "width": 1683,
+        "height": 49,
+        "display": "block"
+      },
+      "footerInner": {
+        "left": 474,
+        "right": 1674,
+        "top": 2006,
+        "bottom": 2022,
+        "width": 1200,
+        "height": 16,
+        "display": "flex"
+      },
+      "h1Computed": {
+        "size": "56px",
+        "weight": "500",
+        "lineHeight": "60px"
+      },
+      "heroVerticalGaps": {
+        "h1ToP": "24px",
+        "pToBtns": "32px",
+        "btnsToGuard": "24px"
+      },
+      "heroToMetricGap": "96px",
+      "cardHeights": [
+        "136px",
+        "136px",
+        "136px",
+        "136px",
+        "136px"
+      ],
+      "cardsEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px",
+        "56px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 25,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 198,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "How it works",
+          "width": 146,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze a photo",
+          "width": 116,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model insights →",
+          "width": 123,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    }
+  },
+  "analyzerMeasurements": {
+    "360": {
+      "viewport": 360,
+      "hasHorizontalOverflow": false,
+      "container": {
+        "left": 0,
+        "right": 360,
+        "top": 84,
+        "bottom": 2018,
+        "width": 360,
+        "height": 1934
+      },
+      "header": {
+        "left": 16,
+        "right": 344,
+        "top": 108,
+        "bottom": 209,
+        "width": 328,
+        "height": 101
+      },
+      "workbench": {
+        "left": 16,
+        "right": 344,
+        "top": 209,
+        "bottom": 945,
+        "width": 328,
+        "height": 736
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 360,
+        "top": 2155,
+        "bottom": 2199,
+        "width": 360,
+        "height": 44
+      },
+      "leftCardHeight": "382px",
+      "rightCardHeight": "322px",
+      "rowEqualHeight": null,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 22,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Upload food photo dropzone. Cl",
+          "width": 302,
+          "height": 238,
+          "meetsMin44": true
+        },
+        {
+          "name": "Browse photo",
+          "width": 124,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze food photo with ConvNe",
+          "width": 302,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select photo",
+          "width": 117,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 74,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "768": {
+      "viewport": 768,
+      "hasHorizontalOverflow": false,
+      "container": {
+        "left": 0,
+        "right": 768,
+        "top": 84,
+        "bottom": 1548,
+        "width": 768,
+        "height": 1464
+      },
+      "header": {
+        "left": 16,
+        "right": 752,
+        "top": 108,
+        "bottom": 189,
+        "width": 736,
+        "height": 81
+      },
+      "workbench": {
+        "left": 16,
+        "right": 752,
+        "top": 189,
+        "bottom": 867,
+        "width": 736,
+        "height": 678
+      },
+      "footerInner": {
+        "left": 0,
+        "right": 768,
+        "top": 1685,
+        "bottom": 1701,
+        "width": 768,
+        "height": 16
+      },
+      "leftCardHeight": "364px",
+      "rightCardHeight": "282px",
+      "rowEqualHeight": null,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 22,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 88,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Toggle theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Upload food photo dropzone. Cl",
+          "width": 686,
+          "height": 220,
+          "meetsMin44": true
+        },
+        {
+          "name": "Browse photo",
+          "width": 124,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze food photo with ConvNe",
+          "width": 686,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select photo",
+          "width": 117,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 154,
+          "height": 55,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1024": {
+      "viewport": 1024,
+      "hasHorizontalOverflow": false,
+      "container": {
+        "left": 232,
+        "right": 1019,
+        "top": 48,
+        "bottom": 1216,
+        "width": 787,
+        "height": 1168
+      },
+      "header": {
+        "left": 248,
+        "right": 1003,
+        "top": 72,
+        "bottom": 153,
+        "width": 755,
+        "height": 81
+      },
+      "workbench": {
+        "left": 248,
+        "right": 1003,
+        "top": 153,
+        "bottom": 535,
+        "width": 755,
+        "height": 382
+      },
+      "footerInner": {
+        "left": 232,
+        "right": 1019,
+        "top": 1297,
+        "bottom": 1313,
+        "width": 787,
+        "height": 16
+      },
+      "leftCardHeight": "382px",
+      "rightCardHeight": "382px",
+      "rowEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 25,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Upload food photo dropzone. Cl",
+          "width": 246,
+          "height": 238,
+          "meetsMin44": true
+        },
+        {
+          "name": "Browse photo",
+          "width": 124,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze food photo with ConvNe",
+          "width": 246,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select photo",
+          "width": 117,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1440": {
+      "viewport": 1440,
+      "hasHorizontalOverflow": false,
+      "container": {
+        "left": 234,
+        "right": 1434,
+        "top": 48,
+        "bottom": 1106,
+        "width": 1200,
+        "height": 1058
+      },
+      "header": {
+        "left": 234,
+        "right": 1434,
+        "top": 72,
+        "bottom": 153,
+        "width": 1200,
+        "height": 81
+      },
+      "workbench": {
+        "left": 234,
+        "right": 1434,
+        "top": 153,
+        "bottom": 517,
+        "width": 1200,
+        "height": 364
+      },
+      "footerInner": {
+        "left": 234,
+        "right": 1434,
+        "top": 1187,
+        "bottom": 1203,
+        "width": 1200,
+        "height": 16
+      },
+      "leftCardHeight": "364px",
+      "rightCardHeight": "364px",
+      "rowEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 25,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Upload food photo dropzone. Cl",
+          "width": 431,
+          "height": 220,
+          "meetsMin44": true
+        },
+        {
+          "name": "Browse photo",
+          "width": 124,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze food photo with ConvNe",
+          "width": 431,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select photo",
+          "width": 117,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    },
+    "1920": {
+      "viewport": 1920,
+      "hasHorizontalOverflow": false,
+      "container": {
+        "left": 474,
+        "right": 1674,
+        "top": 48,
+        "bottom": 1106,
+        "width": 1200,
+        "height": 1058
+      },
+      "header": {
+        "left": 474,
+        "right": 1674,
+        "top": 72,
+        "bottom": 153,
+        "width": 1200,
+        "height": 81
+      },
+      "workbench": {
+        "left": 474,
+        "right": 1674,
+        "top": 153,
+        "bottom": 517,
+        "width": 1200,
+        "height": 364
+      },
+      "footerInner": {
+        "left": 474,
+        "right": 1674,
+        "top": 1187,
+        "bottom": 1203,
+        "width": 1200,
+        "height": 16
+      },
+      "leftCardHeight": "364px",
+      "rightCardHeight": "364px",
+      "rowEqualHeight": true,
+      "distinctFontSizes": [
+        "12px",
+        "14px",
+        "16px",
+        "20px",
+        "28px"
+      ],
+      "distinctFontWeights": [
+        "400",
+        "500",
+        "600"
+      ],
+      "distinctRadii": [
+        "8px",
+        "0px 2px 2px 0px",
+        "50%",
+        "12px"
+      ],
+      "offScaleFonts": [],
+      "touchTargetsCount": 25,
+      "allTouchTargetsMin44": true,
+      "touchTargetsSample": [
+        {
+          "name": "FoodVision home",
+          "width": 183,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Overview",
+          "width": 106,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Food Analyzer",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "History",
+          "width": 92,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Model Insights",
+          "width": 138,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Settings",
+          "width": 99,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Light theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "System theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Dark theme",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Pause animations",
+          "width": 76,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Upload food photo dropzone. Cl",
+          "width": 431,
+          "height": 220,
+          "meetsMin44": true
+        },
+        {
+          "name": "Browse photo",
+          "width": 124,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Analyze food photo with ConvNe",
+          "width": 431,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select photo",
+          "width": 117,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 01: Input Preproc",
+          "width": 245,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 02: Feature Extra",
+          "width": 231,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 03: Pooling & Sof",
+          "width": 189,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 04: Confidence Gu",
+          "width": 249,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Select stage 05: Nutritional E",
+          "width": 214,
+          "height": 72,
+          "meetsMin44": true
+        },
+        {
+          "name": "Previous pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Play animation",
+          "width": 115,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Next pipeline stage",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "Replay pipeline from stage 1",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "1x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        },
+        {
+          "name": "2x speed",
+          "width": 44,
+          "height": 44,
+          "meetsMin44": true
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "overview_stagerail_dark_1440px.png",
+      "mtime": "2026-10-19T09:28:19.666Z",
+      "bytes": 379100
+    },
+    {
+      "file": "overview_stagerail_dark_390px.png",
+      "mtime": "2026-10-19T09:28:20.445Z",
+      "bytes": 131514
+    },
+    {
+      "file": "overview_stagerail_light_390px.png",
+      "mtime": "2026-10-19T09:28:21.180Z",
+      "bytes": 140135
+    },
+    {
+      "file": "overview_stagerail_light_1440px.png",
+      "mtime": "2026-10-19T09:28:22.116Z",
+      "bytes": 445302
+    },
+    {
+      "file": "analyzer_idle_dark_1440px.png",
+      "mtime": "2026-10-19T09:28:27.240Z",
+      "bytes": 288269
+    },
+    {
+      "file": "analyzer_idle_dark_390px.png",
+      "mtime": "2026-10-19T09:28:27.951Z",
+      "bytes": 107609
+    },
+    {
+      "file": "analyzer_idle_light_390px.png",
+      "mtime": "2026-10-19T09:28:28.652Z",
+      "bytes": 114332
+    },
+    {
+      "file": "analyzer_idle_light_1440px.png",
+      "mtime": "2026-10-19T09:28:29.457Z",
+      "bytes": 323381
+    },
+    {
+      "file": "analyzer_running_dark_1440px.png",
+      "mtime": "2026-10-19T09:28:32.671Z",
+      "bytes": 469651
+    },
+    {
+      "file": "analyzer_running_dark_390px.png",
+      "mtime": "2026-10-19T09:28:33.398Z",
+      "bytes": 218767
+    },
+    {
+      "file": "analyzer_running_light_390px.png",
+      "mtime": "2026-10-19T09:28:34.115Z",
+      "bytes": 226105
+    },
+    {
+      "file": "analyzer_running_light_1440px.png",
+      "mtime": "2026-10-19T09:28:34.983Z",
+      "bytes": 518864
+    },
+    {
+      "file": "analyzer_success_dark_1440px.png",
+      "mtime": "2026-10-19T09:28:38.801Z",
+      "bytes": 391596
+    },
+    {
+      "file": "analyzer_success_dark_390px.png",
+      "mtime": "2026-10-19T09:28:39.534Z",
+      "bytes": 219091
+    },
+    {
+      "file": "analyzer_success_light_390px.png",
+      "mtime": "2026-10-19T09:28:40.249Z",
+      "bytes": 226511
+    },
+    {
+      "file": "analyzer_success_light_1440px.png",
+      "mtime": "2026-10-19T09:28:41.084Z",
+      "bytes": 435244
+    },
+    {
+      "file": "analyzer_low_conf_dark_1440px.png",
+      "mtime": "2026-10-19T09:28:47.857Z",
+      "bytes": 273540
+    },
+    {
+      "file": "analyzer_low_conf_dark_390px.png",
+      "mtime": "2026-10-19T09:28:48.603Z",
+      "bytes": 95493
+    },
+    {
+      "file": "analyzer_low_conf_light_390px.png",
+      "mtime": "2026-10-19T09:28:49.307Z",
+      "bytes": 103628
+    },
+    {
+      "file": "analyzer_low_conf_light_1440px.png",
+      "mtime": "2026-10-19T09:28:50.228Z",
+      "bytes": 317488
+    },
+    {
+      "file": "analyzer_error_dark_1440px.png",
+      "mtime": "2026-10-19T09:28:53.975Z",
+      "bytes": 312823
+    },
+    {
+      "file": "analyzer_error_dark_390px.png",
+      "mtime": "2026-10-19T09:28:55.054Z",
+      "bytes": 100712
+    },
+    {
+      "file": "analyzer_error_light_390px.png",
+      "mtime": "2026-10-19T09:28:55.752Z",
+      "bytes": 107338
+    },
+    {
+      "file": "analyzer_error_light_1440px.png",
+      "mtime": "2026-10-19T09:28:56.573Z",
+      "bytes": 339215
+    }
+  ]
+}

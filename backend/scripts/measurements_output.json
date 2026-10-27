@@ -1,0 +1,1598 @@
+{
+  "360": {
+    "viewport": 360,
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "rail": {
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "visible": false
+    },
+    "main": {
+      "left": 0,
+      "right": 360,
+      "width": 360
+    },
+    "footer": {
+      "left": 0,
+      "right": 360,
+      "width": 360
+    },
+    "heroVerticalGaps": {
+      "h1ToP": "24px",
+      "pToBtns": "32px",
+      "btnsToGuard": "24px"
+    },
+    "sectionGaps": [
+      "64px",
+      "64px",
+      "64px"
+    ],
+    "cardHeights": [
+      "136px",
+      "136px",
+      "136px",
+      "136px",
+      "136px"
+    ],
+    "cardsEqualHeight": true,
+    "distinctFontSizes": [
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "19px",
+      "24px",
+      "28px",
+      "32px"
+    ],
+    "distinctFontWeights": [
+      "400",
+      "500",
+      "600",
+      "700"
+    ],
+    "distinctRadii": [
+      "8px",
+      "0px 2px 2px 0px",
+      "50%",
+      "12px"
+    ],
+    "minTextSize": "12px",
+    "minTextElement": {
+      "tag": "SPAN",
+      "text": "ConvNeXt-Tiny · CPU · Ready",
+      "size": "12px"
+    },
+    "touchTargetsCount": 22,
+    "allTouchTargetsMin44": false,
+    "touchTargetsSample": [
+      {
+        "name": "FoodVision home",
+        "width": 88,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Toggle theme",
+        "width": 44,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 198,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "How it works",
+        "width": 146,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 1: Input",
+        "width": 87,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 2: Preprocessing",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 3: ConvNeXt-Tiny",
+        "width": 157,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 4: Softmax Class",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 5: Calories and ",
+        "width": 203,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Previous pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Play pipeline animation",
+        "width": 54,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Next pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Reset pipeline to stage 1",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "1×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "2×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 116,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Model insights →",
+        "width": 92,
+        "height": 14,
+        "meetsMin44": false
+      },
+      {
+        "name": "Overview",
+        "width": 72,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Food Analyzer",
+        "width": 72,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "History",
+        "width": 72,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Model Insights",
+        "width": 72,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Settings",
+        "width": 72,
+        "height": 55,
+        "meetsMin44": true
+      }
+    ],
+    "offScaleSpacingsCount": 16,
+    "offScaleSpacingsSample": [
+      {
+        "tag": "main",
+        "prop": "paddingBottom",
+        "value": 120
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      }
+    ]
+  },
+  "390": {
+    "viewport": 390,
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "rail": {
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "visible": false
+    },
+    "main": {
+      "left": 0,
+      "right": 390,
+      "width": 390
+    },
+    "footer": {
+      "left": 0,
+      "right": 390,
+      "width": 390
+    },
+    "heroVerticalGaps": {
+      "h1ToP": "24px",
+      "pToBtns": "32px",
+      "btnsToGuard": "24px"
+    },
+    "sectionGaps": [
+      "64px",
+      "64px",
+      "64px"
+    ],
+    "cardHeights": [
+      "136px",
+      "136px",
+      "136px",
+      "136px",
+      "136px"
+    ],
+    "cardsEqualHeight": true,
+    "distinctFontSizes": [
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "19px",
+      "24px",
+      "28px",
+      "32px"
+    ],
+    "distinctFontWeights": [
+      "400",
+      "500",
+      "600",
+      "700"
+    ],
+    "distinctRadii": [
+      "8px",
+      "0px 2px 2px 0px",
+      "50%",
+      "12px"
+    ],
+    "minTextSize": "12px",
+    "minTextElement": {
+      "tag": "SPAN",
+      "text": "ConvNeXt-Tiny · CPU · Ready",
+      "size": "12px"
+    },
+    "touchTargetsCount": 22,
+    "allTouchTargetsMin44": false,
+    "touchTargetsSample": [
+      {
+        "name": "FoodVision home",
+        "width": 88,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Toggle theme",
+        "width": 44,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 198,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "How it works",
+        "width": 146,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 1: Input",
+        "width": 87,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 2: Preprocessing",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 3: ConvNeXt-Tiny",
+        "width": 157,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 4: Softmax Class",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 5: Calories and ",
+        "width": 203,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Previous pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Play pipeline animation",
+        "width": 54,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Next pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Reset pipeline to stage 1",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "1×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "2×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 116,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Model insights →",
+        "width": 92,
+        "height": 14,
+        "meetsMin44": false
+      },
+      {
+        "name": "Overview",
+        "width": 78,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Food Analyzer",
+        "width": 78,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "History",
+        "width": 78,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Model Insights",
+        "width": 78,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Settings",
+        "width": 78,
+        "height": 55,
+        "meetsMin44": true
+      }
+    ],
+    "offScaleSpacingsCount": 16,
+    "offScaleSpacingsSample": [
+      {
+        "tag": "main",
+        "prop": "paddingBottom",
+        "value": 120
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      }
+    ]
+  },
+  "768": {
+    "viewport": 768,
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "rail": {
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "visible": false
+    },
+    "main": {
+      "left": 0,
+      "right": 768,
+      "width": 768
+    },
+    "footer": {
+      "left": 0,
+      "right": 768,
+      "width": 768
+    },
+    "heroVerticalGaps": {
+      "h1ToP": "24px",
+      "pToBtns": "32px",
+      "btnsToGuard": "24px"
+    },
+    "sectionGaps": [
+      "64px",
+      "64px",
+      "64px"
+    ],
+    "cardHeights": [
+      "136px",
+      "136px",
+      "136px",
+      "136px",
+      "136px"
+    ],
+    "cardsEqualHeight": true,
+    "distinctFontSizes": [
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "19px",
+      "24px",
+      "28px",
+      "32px"
+    ],
+    "distinctFontWeights": [
+      "400",
+      "500",
+      "600",
+      "700"
+    ],
+    "distinctRadii": [
+      "8px",
+      "0px 2px 2px 0px",
+      "50%",
+      "12px"
+    ],
+    "minTextSize": "12px",
+    "minTextElement": {
+      "tag": "SPAN",
+      "text": "ConvNeXt-Tiny · CPU · Ready",
+      "size": "12px"
+    },
+    "touchTargetsCount": 22,
+    "allTouchTargetsMin44": false,
+    "touchTargetsSample": [
+      {
+        "name": "FoodVision home",
+        "width": 88,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Toggle theme",
+        "width": 44,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 198,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "How it works",
+        "width": 146,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 1: Input",
+        "width": 87,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 2: Preprocessing",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 3: ConvNeXt-Tiny",
+        "width": 157,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 4: Softmax Class",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 5: Calories and ",
+        "width": 203,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Previous pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Play pipeline animation",
+        "width": 54,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Next pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Reset pipeline to stage 1",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "1×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "2×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 116,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Model insights →",
+        "width": 92,
+        "height": 14,
+        "meetsMin44": false
+      },
+      {
+        "name": "Overview",
+        "width": 154,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Food Analyzer",
+        "width": 154,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "History",
+        "width": 154,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Model Insights",
+        "width": 154,
+        "height": 55,
+        "meetsMin44": true
+      },
+      {
+        "name": "Settings",
+        "width": 154,
+        "height": 55,
+        "meetsMin44": true
+      }
+    ],
+    "offScaleSpacingsCount": 15,
+    "offScaleSpacingsSample": [
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      }
+    ]
+  },
+  "1024": {
+    "viewport": 1024,
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1019,
+    "innerWidth": 1024,
+    "rail": {
+      "left": 0,
+      "right": 232,
+      "width": 232,
+      "visible": true
+    },
+    "main": {
+      "left": 232,
+      "right": 1019,
+      "width": 787
+    },
+    "footer": {
+      "left": 232,
+      "right": 1019,
+      "width": 787
+    },
+    "heroVerticalGaps": {
+      "h1ToP": "24px",
+      "pToBtns": "32px",
+      "btnsToGuard": "24px"
+    },
+    "sectionGaps": [
+      "64px",
+      "64px",
+      "64px"
+    ],
+    "cardHeights": [
+      "136px",
+      "136px",
+      "136px",
+      "136px",
+      "136px"
+    ],
+    "cardsEqualHeight": true,
+    "distinctFontSizes": [
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "19px",
+      "24px",
+      "28px",
+      "32px"
+    ],
+    "distinctFontWeights": [
+      "400",
+      "500",
+      "600",
+      "700"
+    ],
+    "distinctRadii": [
+      "8px",
+      "0px 2px 2px 0px",
+      "50%",
+      "12px"
+    ],
+    "minTextSize": "12px",
+    "minTextElement": {
+      "tag": "SPAN",
+      "text": "ConvNeXt-Tiny · CPU · Ready",
+      "size": "12px"
+    },
+    "touchTargetsCount": 25,
+    "allTouchTargetsMin44": false,
+    "touchTargetsSample": [
+      {
+        "name": "FoodVision home",
+        "width": 183,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Overview",
+        "width": 106,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Food Analyzer",
+        "width": 138,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "History",
+        "width": 92,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Model Insights",
+        "width": 138,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Settings",
+        "width": 99,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Light theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "System theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Dark theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Pause animations",
+        "width": 76,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 198,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "How it works",
+        "width": 146,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 1: Input",
+        "width": 87,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 2: Preprocessing",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 3: ConvNeXt-Tiny",
+        "width": 157,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 4: Softmax Class",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 5: Calories and ",
+        "width": 203,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Previous pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Play pipeline animation",
+        "width": 54,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Next pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Reset pipeline to stage 1",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "1×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "2×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 116,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Model insights →",
+        "width": 92,
+        "height": 14,
+        "meetsMin44": false
+      }
+    ],
+    "offScaleSpacingsCount": 15,
+    "offScaleSpacingsSample": [
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      }
+    ]
+  },
+  "1440": {
+    "viewport": 1440,
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1435,
+    "innerWidth": 1440,
+    "rail": {
+      "left": 0,
+      "right": 232,
+      "width": 232,
+      "visible": true
+    },
+    "main": {
+      "left": 234,
+      "right": 1434,
+      "width": 1200
+    },
+    "footer": {
+      "left": 232,
+      "right": 1435,
+      "width": 1203
+    },
+    "heroVerticalGaps": {
+      "h1ToP": "24px",
+      "pToBtns": "32px",
+      "btnsToGuard": "24px"
+    },
+    "sectionGaps": [
+      "64px",
+      "64px",
+      "64px"
+    ],
+    "cardHeights": [
+      "136px",
+      "136px",
+      "136px",
+      "136px",
+      "136px"
+    ],
+    "cardsEqualHeight": true,
+    "distinctFontSizes": [
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "19px",
+      "24px",
+      "28px",
+      "32px"
+    ],
+    "distinctFontWeights": [
+      "400",
+      "500",
+      "600",
+      "700"
+    ],
+    "distinctRadii": [
+      "8px",
+      "0px 2px 2px 0px",
+      "50%",
+      "12px"
+    ],
+    "minTextSize": "12px",
+    "minTextElement": {
+      "tag": "SPAN",
+      "text": "ConvNeXt-Tiny · CPU · Ready",
+      "size": "12px"
+    },
+    "touchTargetsCount": 25,
+    "allTouchTargetsMin44": false,
+    "touchTargetsSample": [
+      {
+        "name": "FoodVision home",
+        "width": 183,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Overview",
+        "width": 106,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Food Analyzer",
+        "width": 138,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "History",
+        "width": 92,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Model Insights",
+        "width": 138,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Settings",
+        "width": 99,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Light theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "System theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Dark theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Pause animations",
+        "width": 76,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 198,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "How it works",
+        "width": 146,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 1: Input",
+        "width": 87,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 2: Preprocessing",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 3: ConvNeXt-Tiny",
+        "width": 157,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 4: Softmax Class",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 5: Calories and ",
+        "width": 203,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Previous pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Play pipeline animation",
+        "width": 54,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Next pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Reset pipeline to stage 1",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "1×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "2×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 116,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Model insights →",
+        "width": 92,
+        "height": 14,
+        "meetsMin44": false
+      }
+    ],
+    "offScaleSpacingsCount": 17,
+    "offScaleSpacingsSample": [
+      {
+        "tag": "main",
+        "prop": "marginLeft",
+        "value": 2
+      },
+      {
+        "tag": "main",
+        "prop": "marginRight",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      }
+    ]
+  },
+  "1920": {
+    "viewport": 1920,
+    "hasHorizontalOverflow": false,
+    "scrollWidth": 1915,
+    "innerWidth": 1920,
+    "rail": {
+      "left": 0,
+      "right": 232,
+      "width": 232,
+      "visible": true
+    },
+    "main": {
+      "left": 474,
+      "right": 1674,
+      "width": 1200
+    },
+    "footer": {
+      "left": 232,
+      "right": 1915,
+      "width": 1683
+    },
+    "heroVerticalGaps": {
+      "h1ToP": "24px",
+      "pToBtns": "32px",
+      "btnsToGuard": "24px"
+    },
+    "sectionGaps": [
+      "64px",
+      "64px",
+      "64px"
+    ],
+    "cardHeights": [
+      "136px",
+      "136px",
+      "136px",
+      "136px",
+      "136px"
+    ],
+    "cardsEqualHeight": true,
+    "distinctFontSizes": [
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "19px",
+      "24px",
+      "28px",
+      "32px"
+    ],
+    "distinctFontWeights": [
+      "400",
+      "500",
+      "600",
+      "700"
+    ],
+    "distinctRadii": [
+      "8px",
+      "0px 2px 2px 0px",
+      "50%",
+      "12px"
+    ],
+    "minTextSize": "12px",
+    "minTextElement": {
+      "tag": "SPAN",
+      "text": "ConvNeXt-Tiny · CPU · Ready",
+      "size": "12px"
+    },
+    "touchTargetsCount": 25,
+    "allTouchTargetsMin44": false,
+    "touchTargetsSample": [
+      {
+        "name": "FoodVision home",
+        "width": 183,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Overview",
+        "width": 106,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Food Analyzer",
+        "width": 138,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "History",
+        "width": 92,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Model Insights",
+        "width": 138,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Settings",
+        "width": 99,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Light theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "System theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Dark theme",
+        "width": 36,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Pause animations",
+        "width": 76,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 198,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "How it works",
+        "width": 146,
+        "height": 44,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 1: Input",
+        "width": 87,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 2: Preprocessing",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 3: ConvNeXt-Tiny",
+        "width": 157,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 4: Softmax Class",
+        "width": 111,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Inspect Stage 5: Calories and ",
+        "width": 203,
+        "height": 49,
+        "meetsMin44": true
+      },
+      {
+        "name": "Previous pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Play pipeline animation",
+        "width": 54,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Next pipeline stage",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "Reset pipeline to stage 1",
+        "width": 28,
+        "height": 31,
+        "meetsMin44": false
+      },
+      {
+        "name": "1×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "2×",
+        "width": 19,
+        "height": 19,
+        "meetsMin44": false
+      },
+      {
+        "name": "Analyze a photo",
+        "width": 116,
+        "height": 36,
+        "meetsMin44": false
+      },
+      {
+        "name": "Model insights →",
+        "width": 92,
+        "height": 14,
+        "meetsMin44": false
+      }
+    ],
+    "offScaleSpacingsCount": 15,
+    "offScaleSpacingsSample": [
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingTop",
+        "value": 2
+      },
+      {
+        "tag": "span",
+        "prop": "paddingBottom",
+        "value": 2
+      }
+    ]
+  }
+}

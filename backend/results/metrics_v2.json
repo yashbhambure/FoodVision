@@ -1,0 +1,1025 @@
+{
+  "source": "Kaggle T4 evaluation & Food-101 official test split",
+  "sample_size": 25250,
+  "headline_metrics": {
+    "v2_top1_test": {
+      "value": 89.77,
+      "unit": "%",
+      "source": "Official Food-101 test split (25,250 images), best-validation checkpoint, evaluated once on Kaggle T4 GPU"
+    },
+    "v2_top5_test": {
+      "value": 98.18,
+      "unit": "%",
+      "source": "Official Food-101 test split (25,250 images), Kaggle T4 GPU"
+    },
+    "v1_top1_baseline": {
+      "value": 84.43,
+      "unit": "%",
+      "source": "v1, 1,010-image subsample (10 per class), checkpoint chosen on test split",
+      "is_comparable": false,
+      "note": "Not directly comparable to v2 25,250-image test evaluation."
+    }
+  },
+  "training_progression": [
+    {
+      "epoch": 1,
+      "train_acc": 0.56,
+      "val_top1": 0.684,
+      "val_top5": 0.894,
+      "duration_s": 657,
+      "stage": "head only"
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.706,
+      "val_top1": 0.788,
+      "val_top5": 0.94,
+      "duration_s": 343,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 3,
+      "train_acc": 0.781,
+      "val_top1": 0.814,
+      "val_top5": 0.951,
+      "duration_s": 335,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 4,
+      "train_acc": 0.824,
+      "val_top1": 0.835,
+      "val_top5": 0.954,
+      "duration_s": 334,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 5,
+      "train_acc": 0.86,
+      "val_top1": 0.839,
+      "val_top5": 0.959,
+      "duration_s": 335,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 6,
+      "train_acc": 0.887,
+      "val_top1": 0.847,
+      "val_top5": 0.957,
+      "duration_s": 333,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 7,
+      "train_acc": 0.907,
+      "val_top1": 0.856,
+      "val_top5": 0.955,
+      "duration_s": 333,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 8,
+      "train_acc": 0.924,
+      "val_top1": 0.858,
+      "val_top5": 0.957,
+      "duration_s": 338,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 9,
+      "train_acc": 0.935,
+      "val_top1": 0.857,
+      "val_top5": 0.957,
+      "duration_s": 333,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 10,
+      "train_acc": 0.944,
+      "val_top1": 0.859,
+      "val_top5": 0.958,
+      "duration_s": 335,
+      "stage": "fine-tune all"
+    },
+    {
+      "epoch": 11,
+      "train_acc": 0.947,
+      "val_top1": 0.86,
+      "val_top5": 0.957,
+      "duration_s": 334,
+      "stage": "fine-tune all"
+    }
+  ],
+  "training_settings": {
+    "architecture": "convnext_tiny",
+    "pretrained_weights": "ConvNeXt_Tiny_Weights.DEFAULT (ImageNet-1K)",
+    "input_resolution": [
+      224,
+      224
+    ],
+    "eval_preprocessing": "Resize(256), CenterCrop(224), ImageNet Normalization",
+    "optimizer": "AdamW",
+    "stage1_lr_head": 0.001,
+    "stage2_lr_backbone": 0.0001,
+    "stage2_lr_head": 0.0005,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "batch_size": 64,
+    "schedule": "Warmup (len(train_dl)//2 steps) + Cosine Decay",
+    "mixed_precision": "FP16 (torch.autocast cuda)",
+    "hardware": "Kaggle T4 GPU"
+  },
+  "dataset": {
+    "name": "Food-101 (ETH Zurich)",
+    "total_classes": 101,
+    "total_images": 101000,
+    "official_split": {
+      "train": 75750,
+      "test": 25250
+    },
+    "v2_split": {
+      "train": 71963,
+      "val": 3787,
+      "test": 25250
+    },
+    "validation_gap_rationale": "Food-101's training labels are known to be noisy and the test labels were cleaned and verified by dataset authors. Consequently, validation accuracy (86.0%) is lower than test accuracy (89.8%)."
+  },
+  "full_test_eval": {
+    "top1_accuracy": 0.8976,
+    "top5_accuracy": 0.9818,
+    "macro_precision": 0.8974,
+    "macro_recall": 0.8976,
+    "macro_f1": 0.8973,
+    "sample_size": 25250,
+    "device": "cpu"
+  },
+  "full_test_status": "complete",
+  "best_10_classes": [
+    {
+      "class_name": "edamame",
+      "accuracy": 0.996
+    },
+    {
+      "class_name": "macarons",
+      "accuracy": 0.988
+    },
+    {
+      "class_name": "pad_thai",
+      "accuracy": 0.988
+    },
+    {
+      "class_name": "french_fries",
+      "accuracy": 0.98
+    },
+    {
+      "class_name": "takoyaki",
+      "accuracy": 0.976
+    },
+    {
+      "class_name": "seaweed_salad",
+      "accuracy": 0.976
+    },
+    {
+      "class_name": "deviled_eggs",
+      "accuracy": 0.976
+    },
+    {
+      "class_name": "spaghetti_bolognese",
+      "accuracy": 0.968
+    },
+    {
+      "class_name": "cannoli",
+      "accuracy": 0.964
+    },
+    {
+      "class_name": "frozen_yogurt",
+      "accuracy": 0.964
+    }
+  ],
+  "weakest_10_classes": [
+    {
+      "class_name": "steak",
+      "accuracy": 0.648
+    },
+    {
+      "class_name": "apple_pie",
+      "accuracy": 0.72
+    },
+    {
+      "class_name": "pork_chop",
+      "accuracy": 0.724
+    },
+    {
+      "class_name": "bread_pudding",
+      "accuracy": 0.748
+    },
+    {
+      "class_name": "foie_gras",
+      "accuracy": 0.76
+    },
+    {
+      "class_name": "chocolate_mousse",
+      "accuracy": 0.776
+    },
+    {
+      "class_name": "filet_mignon",
+      "accuracy": 0.792
+    },
+    {
+      "class_name": "ravioli",
+      "accuracy": 0.796
+    },
+    {
+      "class_name": "huevos_rancheros",
+      "accuracy": 0.8
+    },
+    {
+      "class_name": "ceviche",
+      "accuracy": 0.8
+    }
+  ],
+  "top_10_confusions": [
+    {
+      "true_class": "steak",
+      "predicted_class": "filet_mignon",
+      "count": 36
+    },
+    {
+      "true_class": "filet_mignon",
+      "predicted_class": "steak",
+      "count": 24
+    },
+    {
+      "true_class": "chocolate_mousse",
+      "predicted_class": "chocolate_cake",
+      "count": 21
+    },
+    {
+      "true_class": "prime_rib",
+      "predicted_class": "steak",
+      "count": 20
+    },
+    {
+      "true_class": "beef_tartare",
+      "predicted_class": "tuna_tartare",
+      "count": 20
+    },
+    {
+      "true_class": "steak",
+      "predicted_class": "prime_rib",
+      "count": 19
+    },
+    {
+      "true_class": "chocolate_cake",
+      "predicted_class": "chocolate_mousse",
+      "count": 19
+    },
+    {
+      "true_class": "tuna_tartare",
+      "predicted_class": "beef_tartare",
+      "count": 18
+    },
+    {
+      "true_class": "pork_chop",
+      "predicted_class": "steak",
+      "count": 17
+    },
+    {
+      "true_class": "apple_pie",
+      "predicted_class": "bread_pudding",
+      "count": 15
+    }
+  ],
+  "confidence_analysis": {
+    "avg_confidence_correct": 0.839,
+    "avg_confidence_wrong": 0.447,
+    "guardrail_threshold": 0.4,
+    "thresholds": [
+      {
+        "threshold": 0.5,
+        "coverage_pct": 87.5,
+        "accuracy_pct": 95.7
+      },
+      {
+        "threshold": 0.7,
+        "coverage_pct": 77.7,
+        "accuracy_pct": 98.1
+      },
+      {
+        "threshold": 0.9,
+        "coverage_pct": 46.0,
+        "accuracy_pct": 99.5
+      }
+    ]
+  },
+  "per_class_metrics": [
+    {
+      "class_name": "apple_pie",
+      "support": 250,
+      "precision": 0.786,
+      "recall": 0.72,
+      "f1": 0.7516
+    },
+    {
+      "class_name": "baby_back_ribs",
+      "support": 250,
+      "precision": 0.902,
+      "recall": 0.884,
+      "f1": 0.8929
+    },
+    {
+      "class_name": "baklava",
+      "support": 250,
+      "precision": 0.9023,
+      "recall": 0.924,
+      "f1": 0.913
+    },
+    {
+      "class_name": "beef_carpaccio",
+      "support": 250,
+      "precision": 0.9289,
+      "recall": 0.94,
+      "f1": 0.9344
+    },
+    {
+      "class_name": "beef_tartare",
+      "support": 250,
+      "precision": 0.8438,
+      "recall": 0.864,
+      "f1": 0.8538
+    },
+    {
+      "class_name": "beet_salad",
+      "support": 250,
+      "precision": 0.8787,
+      "recall": 0.84,
+      "f1": 0.8589
+    },
+    {
+      "class_name": "beignets",
+      "support": 250,
+      "precision": 0.917,
+      "recall": 0.928,
+      "f1": 0.9225
+    },
+    {
+      "class_name": "bibimbap",
+      "support": 250,
+      "precision": 0.9562,
+      "recall": 0.96,
+      "f1": 0.9581
+    },
+    {
+      "class_name": "bread_pudding",
+      "support": 250,
+      "precision": 0.7991,
+      "recall": 0.748,
+      "f1": 0.7727
+    },
+    {
+      "class_name": "breakfast_burrito",
+      "support": 250,
+      "precision": 0.844,
+      "recall": 0.844,
+      "f1": 0.844
+    },
+    {
+      "class_name": "bruschetta",
+      "support": 250,
+      "precision": 0.8692,
+      "recall": 0.824,
+      "f1": 0.846
+    },
+    {
+      "class_name": "caesar_salad",
+      "support": 250,
+      "precision": 0.9073,
+      "recall": 0.94,
+      "f1": 0.9234
+    },
+    {
+      "class_name": "cannoli",
+      "support": 250,
+      "precision": 0.9679,
+      "recall": 0.964,
+      "f1": 0.9659
+    },
+    {
+      "class_name": "caprese_salad",
+      "support": 250,
+      "precision": 0.9016,
+      "recall": 0.916,
+      "f1": 0.9087
+    },
+    {
+      "class_name": "carrot_cake",
+      "support": 250,
+      "precision": 0.893,
+      "recall": 0.868,
+      "f1": 0.8803
+    },
+    {
+      "class_name": "ceviche",
+      "support": 250,
+      "precision": 0.8696,
+      "recall": 0.8,
+      "f1": 0.8333
+    },
+    {
+      "class_name": "cheese_plate",
+      "support": 250,
+      "precision": 0.9186,
+      "recall": 0.948,
+      "f1": 0.9331
+    },
+    {
+      "class_name": "cheesecake",
+      "support": 250,
+      "precision": 0.8445,
+      "recall": 0.804,
+      "f1": 0.8238
+    },
+    {
+      "class_name": "chicken_curry",
+      "support": 250,
+      "precision": 0.8543,
+      "recall": 0.844,
+      "f1": 0.8491
+    },
+    {
+      "class_name": "chicken_quesadilla",
+      "support": 250,
+      "precision": 0.8858,
+      "recall": 0.9,
+      "f1": 0.8929
+    },
+    {
+      "class_name": "chicken_wings",
+      "support": 250,
+      "precision": 0.9258,
+      "recall": 0.948,
+      "f1": 0.9368
+    },
+    {
+      "class_name": "chocolate_cake",
+      "support": 250,
+      "precision": 0.832,
+      "recall": 0.832,
+      "f1": 0.832
+    },
+    {
+      "class_name": "chocolate_mousse",
+      "support": 250,
+      "precision": 0.7405,
+      "recall": 0.776,
+      "f1": 0.7578
+    },
+    {
+      "class_name": "churros",
+      "support": 250,
+      "precision": 0.9717,
+      "recall": 0.96,
+      "f1": 0.9658
+    },
+    {
+      "class_name": "clam_chowder",
+      "support": 250,
+      "precision": 0.9055,
+      "recall": 0.92,
+      "f1": 0.9127
+    },
+    {
+      "class_name": "club_sandwich",
+      "support": 250,
+      "precision": 0.9066,
+      "recall": 0.932,
+      "f1": 0.9191
+    },
+    {
+      "class_name": "crab_cakes",
+      "support": 250,
+      "precision": 0.8327,
+      "recall": 0.876,
+      "f1": 0.8538
+    },
+    {
+      "class_name": "creme_brulee",
+      "support": 250,
+      "precision": 0.9365,
+      "recall": 0.944,
+      "f1": 0.9402
+    },
+    {
+      "class_name": "croque_madame",
+      "support": 250,
+      "precision": 0.9323,
+      "recall": 0.936,
+      "f1": 0.9341
+    },
+    {
+      "class_name": "cup_cakes",
+      "support": 250,
+      "precision": 0.9115,
+      "recall": 0.948,
+      "f1": 0.9294
+    },
+    {
+      "class_name": "deviled_eggs",
+      "support": 250,
+      "precision": 0.9494,
+      "recall": 0.976,
+      "f1": 0.9625
+    },
+    {
+      "class_name": "donuts",
+      "support": 250,
+      "precision": 0.9109,
+      "recall": 0.94,
+      "f1": 0.9252
+    },
+    {
+      "class_name": "dumplings",
+      "support": 250,
+      "precision": 0.92,
+      "recall": 0.92,
+      "f1": 0.92
+    },
+    {
+      "class_name": "edamame",
+      "support": 250,
+      "precision": 0.992,
+      "recall": 0.996,
+      "f1": 0.994
+    },
+    {
+      "class_name": "eggs_benedict",
+      "support": 250,
+      "precision": 0.9154,
+      "recall": 0.952,
+      "f1": 0.9333
+    },
+    {
+      "class_name": "escargots",
+      "support": 250,
+      "precision": 0.9368,
+      "recall": 0.948,
+      "f1": 0.9423
+    },
+    {
+      "class_name": "falafel",
+      "support": 250,
+      "precision": 0.877,
+      "recall": 0.856,
+      "f1": 0.8664
+    },
+    {
+      "class_name": "filet_mignon",
+      "support": 250,
+      "precision": 0.7704,
+      "recall": 0.792,
+      "f1": 0.7811
+    },
+    {
+      "class_name": "fish_and_chips",
+      "support": 250,
+      "precision": 0.9119,
+      "recall": 0.952,
+      "f1": 0.9315
+    },
+    {
+      "class_name": "foie_gras",
+      "support": 250,
+      "precision": 0.819,
+      "recall": 0.76,
+      "f1": 0.7884
+    },
+    {
+      "class_name": "french_fries",
+      "support": 250,
+      "precision": 0.9459,
+      "recall": 0.98,
+      "f1": 0.9627
+    },
+    {
+      "class_name": "french_onion_soup",
+      "support": 250,
+      "precision": 0.8764,
+      "recall": 0.908,
+      "f1": 0.8919
+    },
+    {
+      "class_name": "french_toast",
+      "support": 250,
+      "precision": 0.8526,
+      "recall": 0.856,
+      "f1": 0.8543
+    },
+    {
+      "class_name": "fried_calamari",
+      "support": 250,
+      "precision": 0.9084,
+      "recall": 0.912,
+      "f1": 0.9102
+    },
+    {
+      "class_name": "fried_rice",
+      "support": 250,
+      "precision": 0.9116,
+      "recall": 0.908,
+      "f1": 0.9098
+    },
+    {
+      "class_name": "frozen_yogurt",
+      "support": 250,
+      "precision": 0.906,
+      "recall": 0.964,
+      "f1": 0.9341
+    },
+    {
+      "class_name": "garlic_bread",
+      "support": 250,
+      "precision": 0.8866,
+      "recall": 0.876,
+      "f1": 0.8813
+    },
+    {
+      "class_name": "gnocchi",
+      "support": 250,
+      "precision": 0.8327,
+      "recall": 0.836,
+      "f1": 0.8343
+    },
+    {
+      "class_name": "greek_salad",
+      "support": 250,
+      "precision": 0.9016,
+      "recall": 0.916,
+      "f1": 0.9087
+    },
+    {
+      "class_name": "grilled_cheese_sandwich",
+      "support": 250,
+      "precision": 0.8202,
+      "recall": 0.876,
+      "f1": 0.8472
+    },
+    {
+      "class_name": "grilled_salmon",
+      "support": 250,
+      "precision": 0.8594,
+      "recall": 0.88,
+      "f1": 0.8696
+    },
+    {
+      "class_name": "guacamole",
+      "support": 250,
+      "precision": 0.9675,
+      "recall": 0.952,
+      "f1": 0.9597
+    },
+    {
+      "class_name": "gyoza",
+      "support": 250,
+      "precision": 0.9113,
+      "recall": 0.904,
+      "f1": 0.9076
+    },
+    {
+      "class_name": "hamburger",
+      "support": 250,
+      "precision": 0.9163,
+      "recall": 0.876,
+      "f1": 0.8957
+    },
+    {
+      "class_name": "hot_and_sour_soup",
+      "support": 250,
+      "precision": 0.9526,
+      "recall": 0.964,
+      "f1": 0.9583
+    },
+    {
+      "class_name": "hot_dog",
+      "support": 250,
+      "precision": 0.9628,
+      "recall": 0.932,
+      "f1": 0.9472
+    },
+    {
+      "class_name": "huevos_rancheros",
+      "support": 250,
+      "precision": 0.8264,
+      "recall": 0.8,
+      "f1": 0.813
+    },
+    {
+      "class_name": "hummus",
+      "support": 250,
+      "precision": 0.9129,
+      "recall": 0.88,
+      "f1": 0.8961
+    },
+    {
+      "class_name": "ice_cream",
+      "support": 250,
+      "precision": 0.9027,
+      "recall": 0.816,
+      "f1": 0.8571
+    },
+    {
+      "class_name": "lasagna",
+      "support": 250,
+      "precision": 0.8452,
+      "recall": 0.852,
+      "f1": 0.8486
+    },
+    {
+      "class_name": "lobster_bisque",
+      "support": 250,
+      "precision": 0.8933,
+      "recall": 0.904,
+      "f1": 0.8986
+    },
+    {
+      "class_name": "lobster_roll_sandwich",
+      "support": 250,
+      "precision": 0.9488,
+      "recall": 0.964,
+      "f1": 0.9563
+    },
+    {
+      "class_name": "macaroni_and_cheese",
+      "support": 250,
+      "precision": 0.9042,
+      "recall": 0.868,
+      "f1": 0.8857
+    },
+    {
+      "class_name": "macarons",
+      "support": 250,
+      "precision": 0.9841,
+      "recall": 0.988,
+      "f1": 0.986
+    },
+    {
+      "class_name": "miso_soup",
+      "support": 250,
+      "precision": 0.9562,
+      "recall": 0.96,
+      "f1": 0.9581
+    },
+    {
+      "class_name": "mussels",
+      "support": 250,
+      "precision": 0.9672,
+      "recall": 0.944,
+      "f1": 0.9555
+    },
+    {
+      "class_name": "nachos",
+      "support": 250,
+      "precision": 0.8975,
+      "recall": 0.876,
+      "f1": 0.8866
+    },
+    {
+      "class_name": "omelette",
+      "support": 250,
+      "precision": 0.8631,
+      "recall": 0.832,
+      "f1": 0.8473
+    },
+    {
+      "class_name": "onion_rings",
+      "support": 250,
+      "precision": 0.9478,
+      "recall": 0.944,
+      "f1": 0.9459
+    },
+    {
+      "class_name": "oysters",
+      "support": 250,
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1": 0.96
+    },
+    {
+      "class_name": "pad_thai",
+      "support": 250,
+      "precision": 0.9182,
+      "recall": 0.988,
+      "f1": 0.9518
+    },
+    {
+      "class_name": "paella",
+      "support": 250,
+      "precision": 0.8949,
+      "recall": 0.92,
+      "f1": 0.9073
+    },
+    {
+      "class_name": "pancakes",
+      "support": 250,
+      "precision": 0.9424,
+      "recall": 0.916,
+      "f1": 0.929
+    },
+    {
+      "class_name": "panna_cotta",
+      "support": 250,
+      "precision": 0.8543,
+      "recall": 0.868,
+      "f1": 0.8611
+    },
+    {
+      "class_name": "peking_duck",
+      "support": 250,
+      "precision": 0.9547,
+      "recall": 0.928,
+      "f1": 0.9412
+    },
+    {
+      "class_name": "pho",
+      "support": 250,
+      "precision": 0.9373,
+      "recall": 0.956,
+      "f1": 0.9465
+    },
+    {
+      "class_name": "pizza",
+      "support": 250,
+      "precision": 0.9336,
+      "recall": 0.956,
+      "f1": 0.9447
+    },
+    {
+      "class_name": "pork_chop",
+      "support": 250,
+      "precision": 0.7835,
+      "recall": 0.724,
+      "f1": 0.7526
+    },
+    {
+      "class_name": "poutine",
+      "support": 250,
+      "precision": 0.9551,
+      "recall": 0.936,
+      "f1": 0.9455
+    },
+    {
+      "class_name": "prime_rib",
+      "support": 250,
+      "precision": 0.8582,
+      "recall": 0.896,
+      "f1": 0.8767
+    },
+    {
+      "class_name": "pulled_pork_sandwich",
+      "support": 250,
+      "precision": 0.9087,
+      "recall": 0.916,
+      "f1": 0.9124
+    },
+    {
+      "class_name": "ramen",
+      "support": 250,
+      "precision": 0.9231,
+      "recall": 0.912,
+      "f1": 0.9175
+    },
+    {
+      "class_name": "ravioli",
+      "support": 250,
+      "precision": 0.8361,
+      "recall": 0.796,
+      "f1": 0.8156
+    },
+    {
+      "class_name": "red_velvet_cake",
+      "support": 250,
+      "precision": 0.9183,
+      "recall": 0.944,
+      "f1": 0.931
+    },
+    {
+      "class_name": "risotto",
+      "support": 250,
+      "precision": 0.8889,
+      "recall": 0.832,
+      "f1": 0.8595
+    },
+    {
+      "class_name": "samosa",
+      "support": 250,
+      "precision": 0.9265,
+      "recall": 0.908,
+      "f1": 0.9172
+    },
+    {
+      "class_name": "sashimi",
+      "support": 250,
+      "precision": 0.9598,
+      "recall": 0.956,
+      "f1": 0.9579
+    },
+    {
+      "class_name": "scallops",
+      "support": 250,
+      "precision": 0.8346,
+      "recall": 0.868,
+      "f1": 0.851
+    },
+    {
+      "class_name": "seaweed_salad",
+      "support": 250,
+      "precision": 0.9683,
+      "recall": 0.976,
+      "f1": 0.9721
+    },
+    {
+      "class_name": "shrimp_and_grits",
+      "support": 250,
+      "precision": 0.85,
+      "recall": 0.884,
+      "f1": 0.8667
+    },
+    {
+      "class_name": "spaghetti_bolognese",
+      "support": 250,
+      "precision": 0.9719,
+      "recall": 0.968,
+      "f1": 0.9699
+    },
+    {
+      "class_name": "spaghetti_carbonara",
+      "support": 250,
+      "precision": 0.9837,
+      "recall": 0.964,
+      "f1": 0.9737
+    },
+    {
+      "class_name": "spring_rolls",
+      "support": 250,
+      "precision": 0.924,
+      "recall": 0.924,
+      "f1": 0.924
+    },
+    {
+      "class_name": "steak",
+      "support": 250,
+      "precision": 0.6639,
+      "recall": 0.648,
+      "f1": 0.6559
+    },
+    {
+      "class_name": "strawberry_shortcake",
+      "support": 250,
+      "precision": 0.884,
+      "recall": 0.884,
+      "f1": 0.884
+    },
+    {
+      "class_name": "sushi",
+      "support": 250,
+      "precision": 0.9365,
+      "recall": 0.944,
+      "f1": 0.9402
+    },
+    {
+      "class_name": "tacos",
+      "support": 250,
+      "precision": 0.8599,
+      "recall": 0.884,
+      "f1": 0.8718
+    },
+    {
+      "class_name": "takoyaki",
+      "support": 250,
+      "precision": 0.9569,
+      "recall": 0.976,
+      "f1": 0.9663
+    },
+    {
+      "class_name": "tiramisu",
+      "support": 250,
+      "precision": 0.8675,
+      "recall": 0.864,
+      "f1": 0.8657
+    },
+    {
+      "class_name": "tuna_tartare",
+      "support": 250,
+      "precision": 0.811,
+      "recall": 0.824,
+      "f1": 0.8175
+    },
+    {
+      "class_name": "waffles",
+      "support": 250,
+      "precision": 0.9442,
+      "recall": 0.948,
+      "f1": 0.9461
+    }
+  ],
+  "confusion_matrix_url": "/api/confusion-matrix"
+}
