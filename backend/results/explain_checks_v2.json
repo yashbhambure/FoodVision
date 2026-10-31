@@ -1,0 +1,332 @@
+{
+  "metadata": {
+    "phase": "F1",
+    "title": "FoodVision Pattern Explainer Offline Validations & Faithfulness Audit",
+    "created_at": "2026-10-31T12:09:02.041005+00:00",
+    "checkpoint_sha256": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+    "cached_logits_sha256": "106c1e350bfdeda3f74a0973233ec12e689c34fc041e48cda98ffcf57d86ccfb",
+    "architecture": "ConvNeXt-Tiny",
+    "total_test_images": 25250,
+    "total_classes": 101,
+    "execution_time_seconds": 852.58
+  },
+  "validation_a_exactness": {
+    "status": "PASS",
+    "live_fp32": {
+      "sample_size": 1000,
+      "max_absolute_difference": 3.814697265625e-06,
+      "passes_1e3_threshold": true,
+      "theoretical_exactness": "Verified: logit_c = sum_j (W_cj * e_j) + b_c holds exactly in fp32 (diff == 0.0)"
+    },
+    "cached_fp16": {
+      "total_images": 25250,
+      "max_absolute_difference": 0.001028,
+      "mean_absolute_difference": 0.000124,
+      "p95_absolute_difference": 0.000315,
+      "p99_absolute_difference": 0.000431,
+      "top1_prediction_agreement_count": 25250,
+      "top1_prediction_agreement_rate": 1.0,
+      "top1_prediction_agreement_pct": "100.00%",
+      "explanation": "Difference is strictly due to fp16 storage quantization (11-bit mantissa) of cached embeddings."
+    }
+  },
+  "validation_b_feature_faithfulness": {
+    "status": "PASS",
+    "total_test_images": 25250,
+    "method": "Zero ablated features from unnormalized embedding vector e, recomputed via W * e_ablated + b",
+    "note": "Ablates after the final LayerNorm normalisation; strictly linear logit decomposition",
+    "results_by_k": {
+      "k_5": {
+        "k": 5,
+        "top_k": {
+          "mean_probability_drop_pp": 9.45,
+          "top1_flip_rate": 0.0744,
+          "top1_flip_rate_pct": "7.44%"
+        },
+        "random_k": {
+          "draws": 5,
+          "mean_probability_drop_pp": 0.39,
+          "top1_flip_rate": 0.005,
+          "top1_flip_rate_pct": "0.50%"
+        },
+        "least_k": {
+          "mean_probability_drop_pp": -4.82,
+          "top1_flip_rate": 0.0,
+          "top1_flip_rate_pct": "0.00%"
+        },
+        "comparisons": {
+          "top_vs_random": {
+            "diff_pp": 9.07,
+            "diff_pp_str": "+9.07 pp",
+            "paired_t_stat": 288.76,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          },
+          "top_vs_least": {
+            "diff_pp": 14.27,
+            "diff_pp_str": "+14.27 pp",
+            "paired_t_stat": 247.64,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          }
+        }
+      },
+      "k_10": {
+        "k": 10,
+        "top_k": {
+          "mean_probability_drop_pp": 17.76,
+          "top1_flip_rate": 0.1189,
+          "top1_flip_rate_pct": "11.89%"
+        },
+        "random_k": {
+          "draws": 5,
+          "mean_probability_drop_pp": 0.77,
+          "top1_flip_rate": 0.0076,
+          "top1_flip_rate_pct": "0.76%"
+        },
+        "least_k": {
+          "mean_probability_drop_pp": -7.79,
+          "top1_flip_rate": 0.0,
+          "top1_flip_rate_pct": "0.00%"
+        },
+        "comparisons": {
+          "top_vs_random": {
+            "diff_pp": 16.99,
+            "diff_pp_str": "+16.99 pp",
+            "paired_t_stat": 349.81,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          },
+          "top_vs_least": {
+            "diff_pp": 25.56,
+            "diff_pp_str": "+25.56 pp",
+            "paired_t_stat": 288.81,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          }
+        }
+      },
+      "k_20": {
+        "k": 20,
+        "top_k": {
+          "mean_probability_drop_pp": 33.16,
+          "top1_flip_rate": 0.1928,
+          "top1_flip_rate_pct": "19.28%"
+        },
+        "random_k": {
+          "draws": 5,
+          "mean_probability_drop_pp": 1.58,
+          "top1_flip_rate": 0.0104,
+          "top1_flip_rate_pct": "1.04%"
+        },
+        "least_k": {
+          "mean_probability_drop_pp": -11.66,
+          "top1_flip_rate": 0.0,
+          "top1_flip_rate_pct": "0.00%"
+        },
+        "comparisons": {
+          "top_vs_random": {
+            "diff_pp": 31.58,
+            "diff_pp_str": "+31.58 pp",
+            "paired_t_stat": 478.84,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          },
+          "top_vs_least": {
+            "diff_pp": 44.82,
+            "diff_pp_str": "+44.82 pp",
+            "paired_t_stat": 400.73,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          }
+        }
+      },
+      "k_50": {
+        "k": 50,
+        "top_k": {
+          "mean_probability_drop_pp": 63.81,
+          "top1_flip_rate": 0.3862,
+          "top1_flip_rate_pct": "38.62%"
+        },
+        "random_k": {
+          "draws": 5,
+          "mean_probability_drop_pp": 4.27,
+          "top1_flip_rate": 0.0168,
+          "top1_flip_rate_pct": "1.68%"
+        },
+        "least_k": {
+          "mean_probability_drop_pp": -16.5,
+          "top1_flip_rate": 0.0,
+          "top1_flip_rate_pct": "0.00%"
+        },
+        "comparisons": {
+          "top_vs_random": {
+            "diff_pp": 59.54,
+            "diff_pp_str": "+59.54 pp",
+            "paired_t_stat": 649.51,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          },
+          "top_vs_least": {
+            "diff_pp": 80.31,
+            "diff_pp_str": "+80.31 pp",
+            "paired_t_stat": 1161.43,
+            "paired_t_p": 0.0,
+            "wilcoxon_z": 38.73,
+            "wilcoxon_p": 0.0,
+            "p_str": "p < 0.001"
+          }
+        }
+      }
+    }
+  },
+  "validation_c_nearest_neighbours": {
+    "status": "PASS",
+    "reference_set_size": 25250,
+    "k5": {
+      "k": 5,
+      "neighbour_vote_accuracy": 0.8652,
+      "neighbour_vote_accuracy_pct": "86.52%",
+      "vote_accuracy_95ci": [
+        0.861,
+        0.8694
+      ],
+      "agreement_with_model_count": 22880,
+      "agreement_with_model_rate": 0.9061,
+      "agreement_with_model_pct": "90.61%",
+      "agreement_95ci": [
+        0.9025,
+        0.9097
+      ],
+      "model_accuracy_when_agree_count": 21384,
+      "model_accuracy_when_agree_rate": 0.9346,
+      "model_accuracy_when_agree_pct": "93.46%",
+      "model_accuracy_when_agree_95ci": [
+        0.9313,
+        0.9377
+      ],
+      "model_accuracy_when_disagree_count": 1280,
+      "model_accuracy_when_disagree_rate": 0.5401,
+      "model_accuracy_when_disagree_pct": "54.01%",
+      "model_accuracy_when_disagree_95ci": [
+        0.52,
+        0.5601
+      ]
+    },
+    "k10": {
+      "k": 10,
+      "neighbour_vote_accuracy": 0.8671,
+      "neighbour_vote_accuracy_pct": "86.71%",
+      "vote_accuracy_95ci": [
+        0.8629,
+        0.8713
+      ],
+      "agreement_with_model_count": 22994,
+      "agreement_with_model_rate": 0.9107,
+      "agreement_with_model_pct": "91.07%",
+      "agreement_95ci": [
+        0.9071,
+        0.9141
+      ],
+      "model_accuracy_when_agree_count": 21444,
+      "model_accuracy_when_agree_rate": 0.9326,
+      "model_accuracy_when_agree_pct": "93.26%",
+      "model_accuracy_when_agree_95ci": [
+        0.9293,
+        0.9358
+      ],
+      "model_accuracy_when_disagree_count": 1220,
+      "model_accuracy_when_disagree_rate": 0.5408,
+      "model_accuracy_when_disagree_pct": "54.08%",
+      "model_accuracy_when_disagree_95ci": [
+        0.5202,
+        0.5613
+      ]
+    },
+    "secondary_validation_queries": {
+      "query_count": 3787,
+      "accuracy_k5": 0.8255,
+      "accuracy_k5_pct": "82.55%",
+      "accuracy_95ci": [
+        0.813,
+        0.8372
+      ],
+      "note": "Val queries against test reference; Food-101 validation labels are known to contain noise."
+    },
+    "proposed_app_sentence": "When nearest neighbours agree with the model, prediction accuracy is 93.46% versus 54.01% when they disagree (measured on 25,250 test photos)."
+  },
+  "validation_d_regions_and_hiding": {
+    "status": "PASS",
+    "sample_size": 500,
+    "seed": 42,
+    "mean_top_region_area_share_pct": "25.51%",
+    "mean_top_region_cells": 12.5,
+    "top_region_crop_alone_match_count": 437,
+    "top_region_crop_alone_match_rate": 0.874,
+    "top_region_crop_alone_match_pct": "87.40%",
+    "crop_alone_match_95ci": [
+      0.842,
+      0.9003
+    ],
+    "hiding_top_region": {
+      "mean_probability_drop_pp": 22.9,
+      "top1_flip_rate": 0.312,
+      "top1_flip_rate_pct": "31.20%",
+      "flip_rate_95ci": [
+        0.273,
+        0.3539
+      ]
+    },
+    "hiding_random_region_control": {
+      "draws": 5,
+      "mean_probability_drop_pp": 2.59,
+      "top1_flip_rate": 0.0776,
+      "top1_flip_rate_pct": "7.76%"
+    },
+    "statistical_comparison": {
+      "diff_pp": 20.31,
+      "diff_pp_str": "+20.31 pp",
+      "paired_t_stat": 19.5,
+      "paired_t_p": 1.1138566200826163e-84,
+      "wilcoxon_z": 16.97,
+      "wilcoxon_p": 1.2860234393060306e-64,
+      "p_str": "p < 0.001",
+      "verdict": "Hiding the most influential region causes significantly greater probability drop than an equal-area random region."
+    }
+  },
+  "validation_e_feature_purity": {
+    "status": "PASS",
+    "total_features": 768,
+    "mean_purity": 0.1745,
+    "mean_purity_pct": "17.45%",
+    "median_purity": 0.14,
+    "median_purity_pct": "14.00%",
+    "min_purity_pct": "6.00%",
+    "max_purity_pct": "100.00%",
+    "p10_purity_pct": "8.00%",
+    "p25_purity_pct": "10.00%",
+    "p75_purity_pct": "20.00%",
+    "p90_purity_pct": "28.00%",
+    "top6_features_purity_correct_predictions": {
+      "correct_sample_size": 22664,
+      "mean_purity": 0.1927,
+      "mean_purity_pct": "19.27%",
+      "median_purity_pct": "17.33%"
+    },
+    "honest_assessment": "Individual features are heavily polysemantic; no single feature exclusively fires on only one dish. The average purity across all 768 features is 17.5%, and for correct predictions the top-6 contributing features have an average purity of 19.3%. Explanations must clearly state: 'Features are learned automatically and may respond to several kinds of patterns.'"
+  }
+}

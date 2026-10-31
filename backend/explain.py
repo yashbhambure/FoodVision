@@ -3,13 +3,27 @@ backend/explain.py
 ==================
 Authoritative, single-source-of-truth Grad-CAM saliency extraction and evaluation engine.
 Used identically across /api/explain and offline evaluation scripts (eval_explain.py).
+
+Features:
+- Thread-safe Grad-CAM generation with dedicated lock isolation
+- Zero parameter-gradient accumulation via torch.autograd.grad()
+- Strict forward hook cleanup in try/finally blocks
+- Thread-ID filtering to prevent concurrent forward inference interference
+- Comprehensive masking support: top, least-influential, and random cells with zero/blur modes
 """
 
+import threading
 from typing import Optional, Tuple
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import torchvision.transforms.functional as TF
+
+# Dedicated lock for explainability calculations to serialize forward-hook attachments
+# and prevent state corruption between concurrent explain requests.
+# Regular inference (/api/predict) does NOT acquire this lock.
+_explain_lock = threading.Lock()
 
 
 def compute_gradcam(
@@ -41,32 +55,40 @@ def compute_gradcam(
         raise ValueError(f"Unsupported layer '{layer_name}'. Supported: 'features[7]', 'features[5]'")
 
     activations = None
-    gradients = None
+    owner_thread_id = threading.get_ident()
 
     def f_hook(module, inp, out):
         nonlocal activations
-        activations = out
+        # Filter to ensure only this thread's forward pass captures activations,
+        # protecting against any concurrent prediction passes.
+        if threading.get_ident() == owner_thread_id:
+            activations = out
 
-    def b_hook(module, grad_in, grad_out):
-        nonlocal gradients
-        gradients = grad_out[0]
+    with _explain_lock:
+        h_f = target_layer.register_forward_hook(f_hook)
+        try:
+            with torch.enable_grad():
+                x_in = x.clone().detach().requires_grad_(True)
+                logits = model(x_in)
+                score = logits[0, target_class_idx]
+                
+                if activations is None:
+                    raise RuntimeError("Grad-CAM hook failed to capture forward activations.")
+                
+                # Compute gradient of score w.r.t layer activations directly.
+                # Avoids parameter gradient accumulation (model.parameters() remain grad-free).
+                gradients = torch.autograd.grad(
+                    score,
+                    activations,
+                    retain_graph=False,
+                    create_graph=False,
+                )[0]
+        finally:
+            h_f.remove()
+            model.zero_grad(set_to_none=True)
 
-    h_f = target_layer.register_forward_hook(f_hook)
-    h_b = target_layer.register_full_backward_hook(b_hook)
-
-    try:
-        with torch.enable_grad():
-            x_in = x.clone().detach().requires_grad_(True)
-            logits = model(x_in)
-            score = logits[0, target_class_idx]
-            model.zero_grad()
-            score.backward()
-    finally:
-        h_f.remove()
-        h_b.remove()
-
-    if activations is None or gradients is None:
-        raise RuntimeError("Grad-CAM hook failed to capture forward activations or backward gradients.")
+    if gradients is None:
+        raise RuntimeError("Grad-CAM autograd failed to compute feature gradients.")
 
     # Spatial global average pooling of gradients -> weights: (C,)
     weights = torch.mean(gradients[0], dim=(1, 2))
@@ -96,45 +118,46 @@ def compute_gradcam_both(
     target_class_idx: int,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """
-    Computes Grad-CAM for both features[7] and features[5] in a single backward pass.
+    Computes Grad-CAM for both features[7] and features[5] in a single autograd pass.
     """
     model.eval()
-    act_7, grad_7 = None, None
-    act_5, grad_5 = None, None
+    act_7 = None
+    act_5 = None
+    owner_thread_id = threading.get_ident()
 
     def f_hook_7(m, inp, out):
         nonlocal act_7
-        act_7 = out
-
-    def b_hook_7(m, gin, gout):
-        nonlocal grad_7
-        grad_7 = gout[0]
+        if threading.get_ident() == owner_thread_id:
+            act_7 = out
 
     def f_hook_5(m, inp, out):
         nonlocal act_5
-        act_5 = out
+        if threading.get_ident() == owner_thread_id:
+            act_5 = out
 
-    def b_hook_5(m, gin, gout):
-        nonlocal grad_5
-        grad_5 = gout[0]
-
-    h_f7 = model.features[7].register_forward_hook(f_hook_7)
-    h_b7 = model.features[7].register_full_backward_hook(b_hook_7)
-    h_f5 = model.features[5].register_forward_hook(f_hook_5)
-    h_b5 = model.features[5].register_full_backward_hook(b_hook_5)
-
-    try:
-        with torch.enable_grad():
-            x_in = x.clone().detach().requires_grad_(True)
-            logits = model(x_in)
-            score = logits[0, target_class_idx]
-            model.zero_grad()
-            score.backward()
-    finally:
-        h_f7.remove()
-        h_b7.remove()
-        h_f5.remove()
-        h_b5.remove()
+    with _explain_lock:
+        h_f7 = model.features[7].register_forward_hook(f_hook_7)
+        h_f5 = model.features[5].register_forward_hook(f_hook_5)
+        try:
+            with torch.enable_grad():
+                x_in = x.clone().detach().requires_grad_(True)
+                logits = model(x_in)
+                score = logits[0, target_class_idx]
+                
+                if act_7 is None or act_5 is None:
+                    raise RuntimeError("Grad-CAM hooks failed to capture forward activations.")
+                
+                # Single joint autograd pass for both feature layers
+                grad_7, grad_5 = torch.autograd.grad(
+                    score,
+                    (act_7, act_5),
+                    retain_graph=False,
+                    create_graph=False,
+                )
+        finally:
+            h_f7.remove()
+            h_f5.remove()
+            model.zero_grad(set_to_none=True)
 
     # CAM 7
     w7 = torch.mean(grad_7[0], dim=(1, 2))
@@ -145,6 +168,8 @@ def compute_gradcam_both(
     max7 = float(np.max(cam7))
     if max7 > 0:
         cam7 = cam7 / max7
+    else:
+        cam7 = np.zeros_like(cam7)
 
     # CAM 5
     w5 = torch.mean(grad_5[0], dim=(1, 2))
@@ -155,6 +180,8 @@ def compute_gradcam_both(
     max5 = float(np.max(cam5))
     if max5 > 0:
         cam5 = cam5 / max5
+    else:
+        cam5 = np.zeros_like(cam5)
 
     return cam7.astype(np.float32), cam5.astype(np.float32)
 
@@ -164,20 +191,37 @@ def mask_cells_by_order(
     cam: np.ndarray,
     top_fraction: float = 0.20,
     least: bool = False,
+    random_cells: bool = False,
     seed: Optional[int] = None,
+    mask_mode: str = "zero",
 ) -> torch.Tensor:
     """
-    Symmetric discrete feature-cell masking.
-    If least=False: masks the top 20% most influential cells.
-    If least=True: masks the bottom 20% least influential cells.
-    Ties among equal-activation cells (e.g. zero cells) are broken randomly if seed is provided.
+    Symmetric discrete feature-cell masking supporting Top, Least, and Random conditions
+    across multiple masking modes (zero/mean replacement, blur replacement, black replacement).
+    
+    Args:
+        x: Input image tensor (1, 3, 224, 224) normalized.
+        cam: 2D numpy array of shape (H, W).
+        top_fraction: Fraction of grid cells to mask (default 0.20 = 20%).
+        least: If True, masks the least influential cells (bottom 20%).
+        random_cells: If True, selects 20% random cells on the same spatial grid.
+        seed: Random seed for deterministic tie-breaking or random cell selection.
+        mask_mode: 'zero' (normalized 0.0 = dataset mean color),
+                   'blur' (Gaussian blur replacement), or
+                   'black' (true black pixels in normalized space).
+                   
+    Returns:
+        Masked image tensor of shape (1, 3, 224, 224).
     """
     h, w = cam.shape
     total_cells = h * w
     num_to_mask = max(1, int(round(total_cells * top_fraction)))
 
     flat = cam.flatten()
-    if least:
+    if random_cells:
+        rng = np.random.RandomState(seed) if seed is not None else np.random.RandomState()
+        order = rng.permutation(total_cells)
+    elif least:
         if seed is not None:
             rng = np.random.RandomState(seed)
             jitter = rng.uniform(0.0, 1e-9, size=total_cells)
@@ -185,15 +229,35 @@ def mask_cells_by_order(
         else:
             order = np.argsort(flat)
     else:
-        order = np.argsort(flat)[::-1]  # highest first
+        if seed is not None:
+            rng = np.random.RandomState(seed)
+            jitter = rng.uniform(0.0, 1e-9, size=total_cells)
+            order = np.argsort(flat - jitter)[::-1]
+        else:
+            order = np.argsort(flat)[::-1]  # highest first
 
     mask_flat = np.zeros(total_cells, dtype=bool)
     mask_flat[order[:num_to_mask]] = True
     mask_2d = mask_flat.reshape(h, w)
 
-    mask_tensor = torch.from_numpy(mask_2d).unsqueeze(0).unsqueeze(0).float()
+    mask_tensor = torch.from_numpy(mask_2d).unsqueeze(0).unsqueeze(0).float().to(x.device)
     mask_upsampled = F.interpolate(mask_tensor, size=(224, 224), mode="nearest")[0]
+    mask_3ch = mask_upsampled.bool().repeat(3, 1, 1).unsqueeze(0)
 
     x_masked = x.clone()
-    x_masked[:, mask_upsampled.bool().repeat(3, 1, 1)] = 0.0
+
+    if mask_mode == "zero":
+        x_masked[mask_3ch] = 0.0
+    elif mask_mode == "blur":
+        # Apply Gaussian blur kernel (kernel_size=21, sigma=10.0) across spatial dimensions
+        x_blurred = TF.gaussian_blur(x, kernel_size=[21, 21], sigma=[10.0, 10.0])
+        x_masked = torch.where(mask_3ch, x_blurred, x_masked)
+    elif mask_mode == "black":
+        mean = torch.tensor([0.485, 0.456, 0.406], device=x.device).view(1, 3, 1, 1)
+        std = torch.tensor([0.229, 0.224, 0.225], device=x.device).view(1, 3, 1, 1)
+        black_val = (0.0 - mean) / std
+        x_masked = torch.where(mask_3ch, black_val, x_masked)
+    else:
+        raise ValueError(f"Unsupported mask_mode '{mask_mode}'. Supported: 'zero', 'blur', 'black'")
+
     return x_masked

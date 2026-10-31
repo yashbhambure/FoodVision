@@ -1,0 +1,315 @@
+{
+  "version": "2.0.0",
+  "description": "Authoritative register of all published benchmark metrics, model parameters, and thresholds in FoodVision.",
+  "source_file_hashes": {
+    "metrics_v2": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+    "reliability_v2": "f3613030558baad1fce929b357251567ff221527628dbe52e7b00c1c26edc8c3",
+    "ood_v2": "f4ba4fadc0b29c8a24fb7651f314386b47c4686918ea7422e8592e579695db52",
+    "confusion_v2": "75332557217f759b077a348ba39c07e801e4b700cb586c87b3a7cc487c3bb72e",
+    "fewshot_loo_episodes": "1985a0eb4753627a88ab02028619cba6c4adc74c94df0a15b560c11acf46af6e",
+    "lookalike_certification_full": "4d287aeca2703e2fa711476cb659a1243559991f0ac161f1c3a6f4ed4419663a",
+    "lookalike_benchmarks": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
+    "speed_benchmark": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+    "foodvision_v2": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+    "explain_eval_v2": "054e3967c3fe51bef8a5c8b13499ba004b44b42d735917cf2133b87ef9eb03be"
+  },
+  "entries": [
+    {
+      "id": "top1_accuracy_test",
+      "number_literal": "89.76",
+      "formatted_display": "89.76%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "headline_metrics.v2_top1_test.value",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Top-1 accuracy on official 25,250-image Food-101 test benchmark (22,664/25,250)."
+    },
+    {
+      "id": "top5_accuracy_test",
+      "number_literal": "98.18",
+      "formatted_display": "98.18%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "headline_metrics.v2_top5_test.value",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Top-5 accuracy on official 25,250-image Food-101 test benchmark (24,790/25,250)."
+    },
+    {
+      "id": "test_set_size",
+      "number_literal": "25250",
+      "formatted_display": "25,250",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "headline_metrics.v2_top1_test.sample_size",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Total image count in the Food-101 test split (exactly 250 images per class)."
+    },
+    {
+      "id": "num_classes",
+      "number_literal": "101",
+      "formatted_display": "101",
+      "source_file": "backend/results/confusion_v2.json",
+      "source_key": "num_classes",
+      "source_sha256": "75332557217f759b077a348ba39c07e801e4b700cb586c87b3a7cc487c3bb72e",
+      "description": "Total culinary categories in the Food-101 taxonomy."
+    },
+    {
+      "id": "calibration_temperature",
+      "number_literal": "1.217",
+      "formatted_display": "1.217",
+      "source_file": "backend/results/reliability_v2.json",
+      "source_key": "temperature",
+      "source_sha256": "f3613030558baad1fce929b357251567ff221527628dbe52e7b00c1c26edc8c3",
+      "description": "Post-hoc Platt temperature scaling scalar calibrated on val_ref split."
+    },
+    {
+      "id": "expected_calibration_error",
+      "number_literal": "0.99",
+      "formatted_display": "0.99%",
+      "source_file": "backend/results/reliability_v2.json",
+      "source_key": "ece",
+      "source_sha256": "f3613030558baad1fce929b357251567ff221527628dbe52e7b00c1c26edc8c3",
+      "description": "Expected Calibration Error after temperature scaling on test set."
+    },
+    {
+      "id": "ood_threshold",
+      "number_literal": "4.7534",
+      "formatted_display": "4.7534",
+      "source_file": "backend/results/ood_v2.json",
+      "source_key": "threshold",
+      "source_sha256": "f4ba4fadc0b29c8a24fb7651f314386b47c4686918ea7422e8592e579695db52",
+      "description": "Maximum logit threshold for out-of-distribution / unfamiliar detection calibrated at 95% TPR."
+    },
+    {
+      "id": "ood_test_accuracy",
+      "number_literal": "99.73",
+      "formatted_display": "99.73%",
+      "source_file": "backend/results/ood_v2.json",
+      "source_key": "ood_accuracy",
+      "source_sha256": "f4ba4fadc0b29c8a24fb7651f314386b47c4686918ea7422e8592e579695db52",
+      "description": "Rejection accuracy on Oxford Flowers-102 out-of-distribution evaluation (8,167/8,189)."
+    },
+    {
+      "id": "mean_cpu_latency",
+      "number_literal": "136.24",
+      "formatted_display": "136.24 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "mean_ms",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Mean single-image CPU inference latency measured over 20 consecutive runs."
+    },
+    {
+      "id": "sample_std_latency",
+      "number_literal": "8.65",
+      "formatted_display": "8.65 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "sample_std_ms",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Sample standard deviation (ddof=1) of CPU inference latency over 20 runs."
+    },
+    {
+      "id": "pop_std_latency",
+      "number_literal": "8.43",
+      "formatted_display": "8.43 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "pop_std_ms",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Population standard deviation (ddof=0) of CPU inference latency over 20 runs."
+    },
+    {
+      "id": "fewshot_match_k1",
+      "number_literal": "5.2",
+      "formatted_display": "5.2%",
+      "source_file": "backend/results/fewshot_loo_episodes.csv",
+      "source_key": "k=1",
+      "source_sha256": "1985a0eb4753627a88ab02028619cba6c4adc74c94df0a15b560c11acf46af6e",
+      "description": "Leave-one-out 1-shot match rate under tau=0.75, delta=0.10 (3,863/75,000 queries)."
+    },
+    {
+      "id": "fewshot_match_k3",
+      "number_literal": "12.0",
+      "formatted_display": "12.0%",
+      "source_file": "backend/results/fewshot_loo_episodes.csv",
+      "source_key": "k=3",
+      "source_sha256": "1985a0eb4753627a88ab02028619cba6c4adc74c94df0a15b560c11acf46af6e",
+      "description": "Leave-one-out 3-shot match rate under tau=0.75, delta=0.10 (8,980/75,000 queries)."
+    },
+    {
+      "id": "fewshot_match_k5",
+      "number_literal": "17.9",
+      "formatted_display": "17.9%",
+      "source_file": "backend/results/fewshot_loo_episodes.csv",
+      "source_key": "k=5",
+      "source_sha256": "1985a0eb4753627a88ab02028619cba6c4adc74c94df0a15b560c11acf46af6e",
+      "description": "Leave-one-out 5-shot match rate under tau=0.75, delta=0.10 (13,419/75,000 queries)."
+    },
+    {
+      "id": "fewshot_match_k10",
+      "number_literal": "24.4",
+      "formatted_display": "24.4%",
+      "source_file": "backend/results/fewshot_loo_episodes.csv",
+      "source_key": "k=10",
+      "source_sha256": "1985a0eb4753627a88ab02028619cba6c4adc74c94df0a15b560c11acf46af6e",
+      "description": "Leave-one-out 10-shot match rate under tau=0.75, delta=0.10 (18,307/75,000 queries)."
+    },
+    {
+      "id": "lookalike_steak_filet_k5_hijacks",
+      "number_literal": "257",
+      "formatted_display": "257/5,000",
+      "source_file": "scratch/lookalike_certification_full.csv",
+      "source_key": "steak <-> filet_mignon, k=5",
+      "source_sha256": "4d287aeca2703e2fa711476cb659a1243559991f0ac161f1c3a6f4ed4419663a",
+      "description": "Total empirical hijacks for steak <-> filet_mignon at k=5 (5.14%, 95% Wilson CI [4.56%, 5.79%])."
+    },
+    {
+      "id": "checkpoint_sha256",
+      "number_literal": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+      "formatted_display": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+      "source_file": "backend/foodvision_v2.pth",
+      "source_key": "sha256",
+      "source_sha256": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+      "description": "Cryptographic SHA-256 integrity hash of validated ConvNeXt-Tiny checkpoint."
+    },
+    {
+      "id": "macro_f1_test",
+      "number_literal": "89.73",
+      "formatted_display": "89.73%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "headline_metrics.full_test_eval.macro_f1",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Macro F1-score across 101 classes on official test split."
+    },
+    {
+      "id": "macro_precision_test",
+      "number_literal": "89.74",
+      "formatted_display": "89.74%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "headline_metrics.full_test_eval.macro_precision",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Macro Precision across 101 classes on official test split."
+    },
+    {
+      "id": "kaggle_top1_acc",
+      "number_literal": "89.77",
+      "formatted_display": "89.77%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "headline_metrics.v2_top1_test_kaggle.value",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Top-1 accuracy on Kaggle T4 GPU fp16 evaluation."
+    },
+    {
+      "id": "min_cpu_latency",
+      "number_literal": "111.19",
+      "formatted_display": "111.19 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "min_ms",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Minimum single-image CPU inference latency measured over 20 consecutive runs."
+    },
+    {
+      "id": "max_cpu_latency",
+      "number_literal": "173.68",
+      "formatted_display": "173.68 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "max_ms",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Maximum single-image CPU inference latency measured over 20 consecutive runs."
+    },
+    {
+      "id": "checkpoint_size_mib",
+      "number_literal": "106.5",
+      "formatted_display": "106.5 MiB",
+      "source_file": "backend/foodvision_v2.pth",
+      "source_key": "size_mib",
+      "source_sha256": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+      "description": "Size of ConvNeXt-Tiny weights checkpoint in mebibytes."
+    },
+    {
+      "id": "checkpoint_size_mb",
+      "number_literal": "111.7",
+      "formatted_display": "111.7 MB",
+      "source_file": "backend/foodvision_v2.pth",
+      "source_key": "size_mb",
+      "source_sha256": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+      "description": "Size of ConvNeXt-Tiny weights checkpoint in megabytes."
+    },
+    {
+      "id": "baseline_top1_acc",
+      "number_literal": "86.0",
+      "formatted_display": "86.0%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "training_history.epoch11.val_top1",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Validation accuracy at final fine-tuning epoch 11."
+    },
+    {
+      "id": "baseline_ece",
+      "number_literal": "9.88",
+      "formatted_display": "9.88%",
+      "source_file": "backend/results/reliability_v2.json",
+      "source_key": "baseline_ece",
+      "source_sha256": "f3613030558baad1fce929b357251567ff221527628dbe52e7b00c1c26edc8c3",
+      "description": "Uncalibrated Expected Calibration Error on official test split."
+    },
+    {
+      "id": "gradcam_f7_flip_rate",
+      "number_literal": "27.0",
+      "formatted_display": "27.0%",
+      "source_file": "backend/results/explain_eval_v2.json",
+      "source_key": "results.features[7].top1_flip_rate_pct",
+      "source_sha256": "054e3967c3fe51bef8a5c8b13499ba004b44b42d735917cf2133b87ef9eb03be",
+      "description": "Top-1 prediction flip rate when masking top 20% cells of features[7]."
+    },
+    {
+      "id": "gradcam_least_flip_rate",
+      "number_literal": "2.8",
+      "formatted_display": "2.8%",
+      "source_file": "backend/results/explain_eval_v2.json",
+      "source_key": "results.least_features[7].top1_flip_rate_pct",
+      "source_sha256": "054e3967c3fe51bef8a5c8b13499ba004b44b42d735917cf2133b87ef9eb03be",
+      "description": "Top-1 prediction flip rate when masking least 20% cells of features[7]."
+    },
+    {
+      "id": "lookalike_calamari_bound",
+      "number_literal": "1.13",
+      "formatted_display": "1.13%",
+      "source_file": "backend/results/lookalike_benchmarks.json",
+      "source_key": "fried_calamari_onion_rings.k1_bound",
+      "source_sha256": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
+      "description": "Wilson 95% upper bound for fried calamari vs onion rings at k=1."
+    },
+    {
+      "id": "lookalike_mousse_bound",
+      "number_literal": "1.27",
+      "formatted_display": "1.27%",
+      "source_file": "backend/results/lookalike_benchmarks.json",
+      "source_key": "chocolate_mousse_tiramisu.k1_bound",
+      "source_sha256": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
+      "description": "Wilson 95% upper bound for chocolate mousse vs tiramisu at k=1."
+    },
+    {
+      "id": "lookalike_steak_ci_low",
+      "number_literal": "4.56",
+      "formatted_display": "4.56%",
+      "source_file": "backend/results/lookalike_benchmarks.json",
+      "source_key": "steak_filet_mignon.ci_low",
+      "source_sha256": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
+      "description": "Wilson 95% lower bound for steak vs filet mignon at k=5."
+    },
+    {
+      "id": "lookalike_steak_ci_high",
+      "number_literal": "5.79",
+      "formatted_display": "5.79%",
+      "source_file": "backend/results/lookalike_benchmarks.json",
+      "source_key": "steak_filet_mignon.ci_high",
+      "source_sha256": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
+      "description": "Wilson 95% upper bound for steak vs filet mignon at k=5."
+    },
+    {
+      "id": "lookalike_steak_filet_pct",
+      "number_literal": "5.14",
+      "formatted_display": "5.14%",
+      "source_file": "backend/results/lookalike_benchmarks.json",
+      "source_key": "steak_filet_mignon.rate",
+      "source_sha256": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
+      "description": "Empirical hijack rate for steak vs filet mignon at k=5."
+    }
+  ]
+}
