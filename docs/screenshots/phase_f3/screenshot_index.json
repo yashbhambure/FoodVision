@@ -1,0 +1,362 @@
+[
+  {
+    "filename": "f3_01_analyzer_standby_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Analyzer Standby",
+    "ui_state": "Empty/Standby State",
+    "size_bytes": 428089,
+    "last_write_time": "2026-10-31T15:06:20.479Z"
+  },
+  {
+    "filename": "f3_02_analyzer_entry_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Analyzer Entry",
+    "ui_state": "Classified Specimen Entry Point",
+    "size_bytes": 629164,
+    "last_write_time": "2026-10-31T15:06:24.066Z"
+  },
+  {
+    "filename": "f3_03_regions_populated_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Regions & Ablation",
+    "ui_state": "Populated Grad-CAM & Ablation",
+    "size_bytes": 641021,
+    "last_write_time": "2026-10-31T15:06:27.211Z"
+  },
+  {
+    "filename": "f3_04_regions_interactive_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Regions & Ablation",
+    "ui_state": "Interactive Region Selection",
+    "size_bytes": 644208,
+    "last_write_time": "2026-10-31T15:06:28.534Z"
+  },
+  {
+    "filename": "f3_05_neighbors_populated_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Reference Neighbors",
+    "ui_state": "Populated Top-5 Neighbors",
+    "size_bytes": 646640,
+    "last_write_time": "2026-10-31T15:06:32.114Z"
+  },
+  {
+    "filename": "f3_06_features_populated_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Feature Patterns",
+    "ui_state": "Populated Top-6 Channels",
+    "size_bytes": 635973,
+    "last_write_time": "2026-10-31T15:06:35.103Z"
+  },
+  {
+    "filename": "f3_07_contrast_selection_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Alternative Selector State",
+    "size_bytes": 615355,
+    "last_write_time": "2026-10-31T15:06:36.585Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Populated Contrast Results",
+    "size_bytes": 634046,
+    "last_write_time": "2026-10-31T15:06:40.165Z"
+  },
+  {
+    "filename": "f3_09_explainer_loading_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Pattern Explainer",
+    "ui_state": "Lazy-Loading Feedback",
+    "size_bytes": 635961,
+    "last_write_time": "2026-10-31T15:06:41.337Z"
+  },
+  {
+    "filename": "f3_10_explainer_unavailable_dark_1440px.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Pattern Explainer",
+    "ui_state": "HTTP 503 Unavailable State",
+    "size_bytes": 643467,
+    "last_write_time": "2026-10-31T15:06:42.813Z"
+  },
+  {
+    "filename": "f3_01_analyzer_standby_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Analyzer Standby",
+    "ui_state": "Empty/Standby State",
+    "size_bytes": 157427,
+    "last_write_time": "2026-10-31T15:06:46.407Z"
+  },
+  {
+    "filename": "f3_02_analyzer_entry_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Analyzer Entry",
+    "ui_state": "Classified Specimen Entry Point",
+    "size_bytes": 299970,
+    "last_write_time": "2026-10-31T15:06:49.354Z"
+  },
+  {
+    "filename": "f3_03_regions_populated_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Regions & Ablation",
+    "ui_state": "Populated Grad-CAM & Ablation",
+    "size_bytes": 301764,
+    "last_write_time": "2026-10-31T15:06:51.680Z"
+  },
+  {
+    "filename": "f3_04_regions_interactive_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Regions & Ablation",
+    "ui_state": "Interactive Region Selection",
+    "size_bytes": 300322,
+    "last_write_time": "2026-10-31T15:06:52.526Z"
+  },
+  {
+    "filename": "f3_05_neighbors_populated_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Reference Neighbors",
+    "ui_state": "Populated Top-5 Neighbors",
+    "size_bytes": 298170,
+    "last_write_time": "2026-10-31T15:06:54.990Z"
+  },
+  {
+    "filename": "f3_06_features_populated_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Feature Patterns",
+    "ui_state": "Populated Top-6 Channels",
+    "size_bytes": 299123,
+    "last_write_time": "2026-10-31T15:06:57.363Z"
+  },
+  {
+    "filename": "f3_07_contrast_selection_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Alternative Selector State",
+    "size_bytes": 300577,
+    "last_write_time": "2026-10-31T15:06:58.347Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Populated Contrast Results",
+    "size_bytes": 301783,
+    "last_write_time": "2026-10-31T15:07:01.255Z"
+  },
+  {
+    "filename": "f3_09_explainer_loading_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Pattern Explainer",
+    "ui_state": "Lazy-Loading Feedback",
+    "size_bytes": 300251,
+    "last_write_time": "2026-10-31T15:07:01.663Z"
+  },
+  {
+    "filename": "f3_10_explainer_unavailable_dark_390px.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Pattern Explainer",
+    "ui_state": "HTTP 503 Unavailable State",
+    "size_bytes": 300886,
+    "last_write_time": "2026-10-31T15:07:02.562Z"
+  },
+  {
+    "filename": "f3_01_analyzer_standby_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Analyzer Standby",
+    "ui_state": "Empty/Standby State",
+    "size_bytes": 418007,
+    "last_write_time": "2026-10-31T15:07:05.664Z"
+  },
+  {
+    "filename": "f3_02_analyzer_entry_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Analyzer Entry",
+    "ui_state": "Classified Specimen Entry Point",
+    "size_bytes": 665982,
+    "last_write_time": "2026-10-31T15:07:09.495Z"
+  },
+  {
+    "filename": "f3_03_regions_populated_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Regions & Ablation",
+    "ui_state": "Populated Grad-CAM & Ablation",
+    "size_bytes": 672789,
+    "last_write_time": "2026-10-31T15:07:12.593Z"
+  },
+  {
+    "filename": "f3_04_regions_interactive_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Regions & Ablation",
+    "ui_state": "Interactive Region Selection",
+    "size_bytes": 651586,
+    "last_write_time": "2026-10-31T15:07:14.039Z"
+  },
+  {
+    "filename": "f3_05_neighbors_populated_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Reference Neighbors",
+    "ui_state": "Populated Top-5 Neighbors",
+    "size_bytes": 647339,
+    "last_write_time": "2026-10-31T15:07:17.156Z"
+  },
+  {
+    "filename": "f3_06_features_populated_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Feature Patterns",
+    "ui_state": "Populated Top-6 Channels",
+    "size_bytes": 636885,
+    "last_write_time": "2026-10-31T15:07:20.158Z"
+  },
+  {
+    "filename": "f3_07_contrast_selection_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Alternative Selector State",
+    "size_bytes": 633540,
+    "last_write_time": "2026-10-31T15:07:21.475Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Populated Contrast Results",
+    "size_bytes": 628173,
+    "last_write_time": "2026-10-31T15:07:24.691Z"
+  },
+  {
+    "filename": "f3_09_explainer_loading_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Pattern Explainer",
+    "ui_state": "Lazy-Loading Feedback",
+    "size_bytes": 650392,
+    "last_write_time": "2026-10-31T15:07:27.026Z"
+  },
+  {
+    "filename": "f3_10_explainer_unavailable_light_1440px.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Pattern Explainer",
+    "ui_state": "HTTP 503 Unavailable State",
+    "size_bytes": 641918,
+    "last_write_time": "2026-10-31T15:07:29.719Z"
+  },
+  {
+    "filename": "f3_01_analyzer_standby_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Analyzer Standby",
+    "ui_state": "Empty/Standby State",
+    "size_bytes": 138238,
+    "last_write_time": "2026-10-31T15:07:32.125Z"
+  },
+  {
+    "filename": "f3_02_analyzer_entry_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Analyzer Entry",
+    "ui_state": "Classified Specimen Entry Point",
+    "size_bytes": 293848,
+    "last_write_time": "2026-10-31T15:07:35.889Z"
+  },
+  {
+    "filename": "f3_03_regions_populated_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Regions & Ablation",
+    "ui_state": "Populated Grad-CAM & Ablation",
+    "size_bytes": 295912,
+    "last_write_time": "2026-10-31T15:07:39.600Z"
+  },
+  {
+    "filename": "f3_04_regions_interactive_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Regions & Ablation",
+    "ui_state": "Interactive Region Selection",
+    "size_bytes": 293066,
+    "last_write_time": "2026-10-31T15:07:42.230Z"
+  },
+  {
+    "filename": "f3_05_neighbors_populated_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Reference Neighbors",
+    "ui_state": "Populated Top-5 Neighbors",
+    "size_bytes": 291631,
+    "last_write_time": "2026-10-31T15:07:45.921Z"
+  },
+  {
+    "filename": "f3_06_features_populated_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Feature Patterns",
+    "ui_state": "Populated Top-6 Channels",
+    "size_bytes": 294570,
+    "last_write_time": "2026-10-31T15:07:49.639Z"
+  },
+  {
+    "filename": "f3_07_contrast_selection_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Alternative Selector State",
+    "size_bytes": 289748,
+    "last_write_time": "2026-10-31T15:07:52.274Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Populated Contrast Results",
+    "size_bytes": 290834,
+    "last_write_time": "2026-10-31T15:07:55.992Z"
+  },
+  {
+    "filename": "f3_09_explainer_loading_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Pattern Explainer",
+    "ui_state": "Lazy-Loading Feedback",
+    "size_bytes": 294429,
+    "last_write_time": "2026-10-31T15:07:56.504Z"
+  },
+  {
+    "filename": "f3_10_explainer_unavailable_light_390px.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Pattern Explainer",
+    "ui_state": "HTTP 503 Unavailable State",
+    "size_bytes": 294286,
+    "last_write_time": "2026-10-31T15:07:58.113Z"
+  }
+]

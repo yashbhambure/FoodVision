@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { ImageScanner } from '@/components/upload/ImageScanner';
 import { PredictionPanel } from '@/components/panels/PredictionPanel';
 import { RunTimingPanel } from '@/components/panels/RunTimingPanel';
+import { PatternExplainer } from '@/components/explainer/PatternExplainer';
 import { predictImage } from '@/services/api';
 import type { PredictionResponse } from '@/types';
 import {
@@ -112,6 +113,15 @@ function AnalyzerContent() {
           />
         </div>
       </div>
+
+      {/* Dedicated Insights / Pattern Explainer Subsection */}
+      <section id="pattern-explainer-section">
+        <PatternExplainer
+          imageFile={selectedFile}
+          previewUrl={selectedPreviewUrl}
+          prediction={prediction}
+        />
+      </section>
 
       {/* Bottom Timing Panel */}
       <RunTimingPanel timing={prediction?.stage_timings_ms} />

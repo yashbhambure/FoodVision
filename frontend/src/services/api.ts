@@ -1,6 +1,6 @@
 /**
  * frontend/src/services/api.ts
- * API client for FoodVision AI FastAPI backend.
+ * API client for FoodVision FastAPI backend.
  * Full coverage for prediction, explainability (Grad-CAM), and taught dishes.
  */
 
@@ -11,6 +11,10 @@ import {
   type BenchmarkResponse,
   type DeleteDishResponse,
   type ExplainResponse,
+  type ExplainRegionsResponse,
+  type ExplainNeighborsResponse,
+  type ExplainFeaturesResponse,
+  type ExplainContrastResponse,
   type ExportDishesResponse,
   type HealthResponse,
   type ImportDishesResponse,
@@ -297,3 +301,109 @@ export async function importDishes(
 
   return await handleResponse<ImportDishesResponse>(res);
 }
+
+export interface RandomTestSample {
+  index: number;
+  image_rel_path: string;
+  true_class: string;
+  predicted_class: string;
+  confidence: number;
+  confidence_pct: string;
+  is_correct: boolean;
+  status_label: string;
+  split: string;
+  note: string;
+}
+
+export async function fetchRandomTestSample(seed?: number, signal?: AbortSignal): Promise<RandomTestSample> {
+  const url = new URL(`${getApiBase()}/api/random-test-sample`);
+  if (seed !== undefined) url.searchParams.set('seed', seed.toString());
+  const res = await fetch(url.toString(), {
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+  return await handleResponse<RandomTestSample>(res);
+}
+
+export async function fetchExplainRegions(
+  file: File,
+  targetClassIdx?: number,
+  signal?: AbortSignal
+): Promise<ExplainRegionsResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+  if (typeof targetClassIdx === 'number') {
+    formData.append('target_class_idx', targetClassIdx.toString());
+  }
+
+  const res = await fetch(`${getApiBase()}/api/explain/regions`, {
+    method: 'POST',
+    body: formData,
+    signal,
+  });
+
+  return await handleResponse<ExplainRegionsResponse>(res);
+}
+
+export async function fetchExplainNeighbors(
+  file: File,
+  signal?: AbortSignal
+): Promise<ExplainNeighborsResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const res = await fetch(`${getApiBase()}/api/explain/neighbors`, {
+    method: 'POST',
+    body: formData,
+    signal,
+  });
+
+  return await handleResponse<ExplainNeighborsResponse>(res);
+}
+
+export async function fetchExplainFeatures(
+  file: File,
+  targetClassIdx?: number,
+  signal?: AbortSignal
+): Promise<ExplainFeaturesResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+  if (typeof targetClassIdx === 'number') {
+    formData.append('target_class_idx', targetClassIdx.toString());
+  }
+
+  const res = await fetch(`${getApiBase()}/api/explain/features`, {
+    method: 'POST',
+    body: formData,
+    signal,
+  });
+
+  return await handleResponse<ExplainFeaturesResponse>(res);
+}
+
+export async function fetchExplainContrast(
+  file: File,
+  alternativeClassIdx: number,
+  targetClassIdx?: number,
+  signal?: AbortSignal
+): Promise<ExplainContrastResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('alternative_class_idx', alternativeClassIdx.toString());
+  if (typeof targetClassIdx === 'number') {
+    formData.append('target_class_idx', targetClassIdx.toString());
+  }
+
+  const res = await fetch(`${getApiBase()}/api/explain/contrast`, {
+    method: 'POST',
+    body: formData,
+    signal,
+  });
+
+  return await handleResponse<ExplainContrastResponse>(res);
+}
+
+export function getReferenceThumbnailUrl(referenceId: number): string {
+  return `${getApiBase()}/api/reference/${encodeURIComponent(referenceId)}`;
+}
+

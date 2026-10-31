@@ -1,6 +1,6 @@
 /**
  * frontend/src/types/index.ts
- * Strict TypeScript type definitions for FoodVision AI.
+ * Strict TypeScript type definitions for FoodVision.
  */
 
 export interface HealthResponse {
@@ -192,6 +192,7 @@ export interface ModelInfoResponse {
   active_preprocess: string;
   checkpoint_file?: string;
   checkpoint_size_mb?: number;
+  checkpoint_size_display?: string;
   parameter_count?: number;
   device?: string;
   stages?: ModelStageInfo[];
@@ -218,8 +219,16 @@ export interface MetricsResponse {
   metrics?: {
     source?: string;
     sample_size?: number;
+    latency_cpu_ms?: number;
     headline_metrics?: {
-      v2_top1_test?: { value: number; unit: string; source: string };
+      v2_top1_test?: {
+        value: number;
+        unit: string;
+        source: string;
+        correct_count?: number;
+        total_count?: number;
+        headline?: string;
+      };
       v2_top5_test?: { value: number; unit: string; source: string };
       v1_top1_baseline?: { value: number; unit: string; source: string };
     };
@@ -254,6 +263,36 @@ export interface MetricsResponse {
     };
     per_class_metrics?: BenchmarkItem[];
     confusion_matrix_url?: string;
+    cached_logits_sha256?: string;
+    headline_statement?: string;
+    reliability_summary?: {
+      raw_ece_pct: string;
+      raw_brier: number;
+      temperature_scaled_ece_pct: string;
+      temperature_scaled_brier: number;
+      temperature: number;
+      bins_count: number;
+      sample_display_string?: string;
+    };
+    explainability_summary?: {
+      chosen_layer: string;
+      features7_drop_pct: string;
+      features7_ci: string;
+      features7_flips_pct: string;
+      control_least_drop_pct: string;
+      control_least_flips_pct: string;
+      random_drop_pct: string;
+      caption: string;
+    };
+    architecture_specs?: {
+      total_parameters: number;
+      checkpoint_file: string;
+      checkpoint_size_mb: number;
+      checkpoint_size_display?: string;
+      input_shape: string;
+      embedding_dim: number;
+      classifier_layer: string;
+    };
   } | null;
 }
 
@@ -297,6 +336,136 @@ export interface HistoryItem {
   matched_taught_dish_name?: string | null;
   candidate_guess?: string | null;
   feedback?: 'agree' | 'disagree' | null;
+}
+
+// ============================================================================
+// Phase F2 / F3 Additive Explanation Types
+// ============================================================================
+
+export interface RegionItem {
+  id: number;
+  cell_count: number;
+  area_share: number;
+  area_percentage: string;
+  location_word: string;
+  bbox: number[]; // [ymin, xmin, ymax, xmax] in [0, 1]
+  sum_influence: number;
+  crop_top3: PredictionItem[];
+  crop_disclaimer: string;
+}
+
+export interface AblatedPredictionInfo {
+  hidden_region_id: number;
+  area_percentage: string;
+  original_predicted_class: string;
+  original_confidence: number;
+  new_confidence: number;
+  probability_drop_pp: number;
+  probability_drop_percentage: string;
+  new_predicted_class: string;
+  is_prediction_flipped: boolean;
+  new_top3: PredictionItem[];
+}
+
+export interface ExplainRegionsResponse {
+  success: boolean;
+  target_class: string;
+  raw_class: string;
+  target_class_idx: number;
+  grid_size: number[];
+  heatmap: number[][];
+  regions: RegionItem[];
+  ablated_prediction?: AblatedPredictionInfo | null;
+  disclaimer: string;
+  latency_ms: number;
+}
+
+export interface NeighborItem {
+  id: number;
+  class_name: string;
+  raw_class: string;
+  similarity: number;
+  similarity_percentage: string;
+  thumbnail_url: string;
+}
+
+export interface VoteItem {
+  class_name: string;
+  raw_class: string;
+  votes: number;
+  percentage: string;
+}
+
+export interface ExplainNeighborsResponse {
+  success: boolean;
+  neighbors: NeighborItem[];
+  vote_distribution: VoteItem[];
+  plurality_class: string;
+  model_agrees_with_vote: boolean;
+  benchmark_qualification: string;
+  latency_ms: number;
+}
+
+export interface ExemplarImageItem {
+  id: number;
+  class_name: string;
+  feature_value: number;
+  thumbnail_url: string;
+}
+
+export interface ClassDistributionItem {
+  class_name: string;
+  count: number;
+  share_pct: string;
+}
+
+export interface LearnedFeatureItem {
+  feature_idx: number;
+  contribution: number;
+  share_of_positive_evidence: number;
+  share_percentage: string;
+  purity: number;
+  purity_percentage: string;
+  top_class: string;
+  class_distribution_top50: ClassDistributionItem[];
+  exemplars: ExemplarImageItem[];
+}
+
+export interface ExplainFeaturesResponse {
+  success: boolean;
+  target_class: string;
+  raw_class: string;
+  target_class_idx: number;
+  total_positive_evidence: number;
+  features: LearnedFeatureItem[];
+  disclaimer: string;
+  latency_ms: number;
+}
+
+export interface DifferentialFeatureItem {
+  feature_idx: number;
+  differential_contribution: number;
+  favors_target: boolean;
+  top_class: string;
+  purity_percentage: string;
+  exemplars: ExemplarImageItem[];
+}
+
+export interface ExplainContrastResponse {
+  success: boolean;
+  target_class: string;
+  target_class_idx: number;
+  alternative_class: string;
+  alternative_class_idx: number;
+  target_logit: number;
+  alternative_logit: number;
+  logit_difference: number;
+  contrast_heatmap: number[][];
+  contrast_heatmap_size: number[];
+  features_favoring_target: DifferentialFeatureItem[];
+  features_favoring_alternative: DifferentialFeatureItem[];
+  disclaimer: string;
+  latency_ms: number;
 }
 
 export type Theme = 'system' | 'light' | 'dark';
