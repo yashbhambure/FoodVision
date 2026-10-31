@@ -24,6 +24,7 @@ import json
 from pathlib import Path
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from PIL import Image
@@ -368,13 +369,14 @@ class TestExplainEndpoints(unittest.TestCase):
         self.assertTrue(res.json()["success"])
 
     def test_checkpoint_hash_gating_mismatched_fails_safely(self):
-        """Condition 2: Mismatched active checkpoint hash fails safely (503 Service Unavailable)."""
+        """Condition 2: Mismatched active checkpoint hash fails safely across all 5 explanation endpoints (503 Service Unavailable)."""
         orig_sha = engine.checkpoint_sha256
         try:
             engine.checkpoint_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
             engine._pattern_index = None
             engine._test_embeddings_norm = None
 
+            # 1. /api/explain/neighbors
             res_nei = self.client.post(
                 "/api/explain/neighbors",
                 files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
@@ -382,18 +384,29 @@ class TestExplainEndpoints(unittest.TestCase):
             self.assertEqual(res_nei.status_code, 503)
             self.assertIn("service unavailable", res_nei.json()["detail"].lower())
 
+            # 2. /api/explain/features
             res_fea = self.client.post(
                 "/api/explain/features",
                 files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
             )
             self.assertEqual(res_fea.status_code, 503)
 
+            # 3. /api/explain/regions
             res_reg = self.client.post(
                 "/api/explain/regions",
                 files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
             )
             self.assertEqual(res_reg.status_code, 503)
 
+            # 4. /api/explain/contrast
+            res_con = self.client.post(
+                "/api/explain/contrast",
+                files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+                data={"alternative_class_idx": 1},
+            )
+            self.assertEqual(res_con.status_code, 503)
+
+            # 5. /api/reference/{id}
             res_ref = self.client.get("/api/reference/0")
             self.assertEqual(res_ref.status_code, 503)
         finally:
@@ -402,9 +415,11 @@ class TestExplainEndpoints(unittest.TestCase):
             engine._test_embeddings_norm = None
 
     def test_checkpoint_hash_gating_missing_metadata_fails_safely(self):
-        """Condition 3: Missing hash metadata in artifact fails safely (503 Service Unavailable)."""
+        """Condition 3: Missing hash metadata in artifacts fails safely for both feature_exemplars.json and features_v2/metadata.json (503 Service Unavailable)."""
         orig_index = engine._pattern_index
+        orig_test_emb = engine._test_embeddings_norm
         try:
+            # 3a. Missing metadata in feature_exemplars.json -> /api/explain/features and /api/reference/{id} fail safely
             engine._pattern_index = {
                 "metadata": {
                     "created_at": "2026-10-31",
@@ -413,19 +428,37 @@ class TestExplainEndpoints(unittest.TestCase):
                 "features": [],
                 "reference_index": [],
             }
-            res = self.client.post(
+            res_fea = self.client.post(
                 "/api/explain/features",
                 files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
             )
-            self.assertEqual(res.status_code, 503)
-            self.assertIn("missing", res.json()["detail"].lower())
+            self.assertEqual(res_fea.status_code, 503)
+            self.assertIn("missing", res_fea.json()["detail"].lower())
+
+            res_ref = self.client.get("/api/reference/0")
+            self.assertEqual(res_ref.status_code, 503)
+            self.assertIn("missing", res_ref.json()["detail"].lower())
+
+            # 3b. Missing metadata in features_v2/metadata.json -> /api/explain/neighbors fails safely
+            engine._test_embeddings_norm = None
+            with patch("backend.inference.json.load") as mock_json:
+                mock_json.return_value = {"created_at": "2026-10-31"}  # missing 'checkpoint_sha256'
+                res_nei = self.client.post(
+                    "/api/explain/neighbors",
+                    files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+                )
+                self.assertEqual(res_nei.status_code, 503)
+                self.assertIn("missing", res_nei.json()["detail"].lower())
         finally:
             engine._pattern_index = orig_index
+            engine._test_embeddings_norm = orig_test_emb
 
     def test_checkpoint_hash_gating_modified_metadata_fails_safely(self):
-        """Condition 4: Modified or stale artifact metadata fails safely (503 Service Unavailable)."""
+        """Condition 4: Modified or stale artifact metadata fails safely for both feature_exemplars.json and features_v2/metadata.json (503 Service Unavailable)."""
         orig_index = engine._pattern_index
+        orig_test_emb = engine._test_embeddings_norm
         try:
+            # 4a. Stale metadata in feature_exemplars.json -> /api/explain/features and /api/reference/{id} fail safely
             engine._pattern_index = {
                 "metadata": {
                     "checkpoint_sha256": "deadbeef12345678deadbeef12345678deadbeef12345678deadbeef12345678"
@@ -433,19 +466,41 @@ class TestExplainEndpoints(unittest.TestCase):
                 "features": [],
                 "reference_index": [],
             }
-            res = self.client.post(
+            res_fea = self.client.post(
                 "/api/explain/features",
                 files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
             )
-            self.assertEqual(res.status_code, 503)
-            self.assertIn("mismatch", res.json()["detail"].lower())
+            self.assertEqual(res_fea.status_code, 503)
+            self.assertIn("mismatch", res_fea.json()["detail"].lower())
+
+            res_ref = self.client.get("/api/reference/0")
+            self.assertEqual(res_ref.status_code, 503)
+            self.assertIn("mismatch", res_ref.json()["detail"].lower())
+
+            # 4b. Stale metadata in features_v2/metadata.json -> /api/explain/neighbors fails safely
+            engine._test_embeddings_norm = None
+            with patch("backend.inference.json.load") as mock_json:
+                mock_json.return_value = {
+                    "checkpoint_sha256": "deadbeef12345678deadbeef12345678deadbeef12345678deadbeef12345678"
+                }
+                res_nei = self.client.post(
+                    "/api/explain/neighbors",
+                    files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+                )
+                self.assertEqual(res_nei.status_code, 503)
+                self.assertIn("mismatch", res_nei.json()["detail"].lower())
         finally:
             engine._pattern_index = orig_index
+            engine._test_embeddings_norm = orig_test_emb
 
     # ---- 10. Deterministic Golden Output Verification ----
 
     def test_golden_outputs_match(self):
-        """Compares live responses from all 5 endpoints against deterministic golden fixtures."""
+        """
+        Compares live responses from all 5 endpoints against frozen golden fixtures:
+        - Exact equality (assertEqual) for deterministic fields: strings, class labels, indices, counts, dimensions, MIME types.
+        - Numerical tolerance (assertAlmostEqual, places=3, delta < 0.0005) for floating-point fields: scores, similarities, coordinates, areas.
+        """
         fixture_path = config.ROOT_DIR / "backend" / "tests" / "fixtures" / "explain_golden_outputs.json"
         self.assertTrue(fixture_path.is_file(), f"Golden fixture not found at {fixture_path}")
 
