@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Users, CheckCircle2, AlertTriangle, ShieldCheck, Info } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 import type { ExplainNeighborsResponse } from '@/types';
 import { getApiBase } from '@/services/api';
 
@@ -160,3 +160,4 @@ export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
     </div>
   );
 };
+

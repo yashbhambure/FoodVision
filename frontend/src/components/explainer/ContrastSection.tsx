@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { GitCompare, ArrowRight, ShieldAlert, Sparkles, Search, Layers } from 'lucide-react';
+import { GitCompare, ShieldAlert } from 'lucide-react';
 import type { ExplainContrastResponse, PredictionItem } from '@/types';
 import { FOOD_101_CLASSES } from '@/constants/food101Classes';
-import { getApiBase } from '@/services/api';
 
 interface ContrastSectionProps {
   data: ExplainContrastResponse | null;
@@ -37,15 +36,6 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
     }
     return targetClassIdx === 0 ? 1 : 0;
   });
-
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const filteredDishes = FOOD_101_CLASSES.filter(
-    (d, idx) =>
-      idx !== targetClassIdx &&
-      (d.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        d.id.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
 
   const getHeatmapColor = (val: number) => {
     // Green (favors target) to Red (favors alternative)

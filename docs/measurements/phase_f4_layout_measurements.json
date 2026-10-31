@@ -1,0 +1,122 @@
+{
+  "vp_360": {
+    "label": "360px (Mobile Compact)",
+    "measurements": {
+      "viewportWidth": 360,
+      "viewportHeight": 800,
+      "documentScrollWidth": 360,
+      "documentClientWidth": 360,
+      "hasHorizontalOverflow": false,
+      "overflowDeltaPx": 0,
+      "containerRect": {
+        "width": 328,
+        "height": 1044,
+        "top": 829,
+        "left": 16
+      },
+      "tabBarRect": {
+        "width": 278,
+        "height": 198
+      },
+      "mediaElementRect": null,
+      "clippingDetected": false
+    },
+    "status": "PASS"
+  },
+  "vp_768": {
+    "label": "768px (Tablet Portrait)",
+    "measurements": {
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "documentScrollWidth": 768,
+      "documentClientWidth": 768,
+      "hasHorizontalOverflow": false,
+      "overflowDeltaPx": 0,
+      "containerRect": {
+        "width": 720,
+        "height": 586,
+        "top": 757,
+        "left": 24
+      },
+      "tabBarRect": {
+        "width": 453,
+        "height": 102
+      },
+      "mediaElementRect": null,
+      "clippingDetected": false
+    },
+    "status": "PASS"
+  },
+  "vp_1024": {
+    "label": "1024px (Tablet Landscape)",
+    "measurements": {
+      "viewportWidth": 1024,
+      "viewportHeight": 768,
+      "documentScrollWidth": 1019,
+      "documentClientWidth": 1019,
+      "hasHorizontalOverflow": false,
+      "overflowDeltaPx": 0,
+      "containerRect": {
+        "width": 971,
+        "height": 570,
+        "top": 151,
+        "left": 24
+      },
+      "tabBarRect": {
+        "width": 624,
+        "height": 102
+      },
+      "mediaElementRect": null,
+      "clippingDetected": false
+    },
+    "status": "PASS"
+  },
+  "vp_1440": {
+    "label": "1440px (Desktop Standard)",
+    "measurements": {
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "documentScrollWidth": 1435,
+      "documentClientWidth": 1435,
+      "hasHorizontalOverflow": false,
+      "overflowDeltaPx": 0,
+      "containerRect": {
+        "width": 1232,
+        "height": 518,
+        "top": 149,
+        "left": 102
+      },
+      "tabBarRect": {
+        "width": 688,
+        "height": 54
+      },
+      "mediaElementRect": null,
+      "clippingDetected": false
+    },
+    "status": "PASS"
+  },
+  "vp_1920": {
+    "label": "1920px (Desktop Large / FHD)",
+    "measurements": {
+      "viewportWidth": 1920,
+      "viewportHeight": 1080,
+      "documentScrollWidth": 1915,
+      "documentClientWidth": 1915,
+      "hasHorizontalOverflow": false,
+      "overflowDeltaPx": 0,
+      "containerRect": {
+        "width": 1232,
+        "height": 518,
+        "top": 285,
+        "left": 342
+      },
+      "tabBarRect": {
+        "width": 688,
+        "height": 54
+      },
+      "mediaElementRect": null,
+      "clippingDetected": false
+    },
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,404 @@
+[
+  {
+    "tab": "Regions & Ablation",
+    "tabFocus": {
+      "focused": true,
+      "tagName": "BUTTON",
+      "innerText": "Regions & Ablation",
+      "hasOutline": true
+    },
+    "interactiveControlsCount": 13,
+    "controls": [
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Regions & Ablation",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 162,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Reference Neighbors",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 173,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Feature Patterns",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 148,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Contrast vs Alternative",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 184,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "INPUT",
+        "type": "checkbox",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "",
+        "disabled": false,
+        "minTouchTarget": false,
+        "width": 13,
+        "height": 13,
+        "visible": true
+      },
+      {
+        "tagName": "INPUT",
+        "type": "checkbox",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "",
+        "disabled": false,
+        "minTouchTarget": false,
+        "width": 13,
+        "height": 13,
+        "visible": true
+      },
+      {
+        "tagName": "INPUT",
+        "type": "range",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "",
+        "disabled": false,
+        "minTouchTarget": false,
+        "width": 96,
+        "height": 16,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "REGION 1: UPPER LEFT (8.2%)",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 131,
+        "height": 131,
+        "visible": true
+      }
+    ],
+    "allControlsSufficientTouchTargets": false,
+    "status": "PASS"
+  },
+  {
+    "tab": "Reference Neighbors",
+    "tabFocus": {
+      "focused": true,
+      "tagName": "BUTTON",
+      "innerText": "Reference Neighbors",
+      "hasOutline": false
+    },
+    "interactiveControlsCount": 4,
+    "controls": [
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Regions & Ablation",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 162,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Reference Neighbors",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 173,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Feature Patterns",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 148,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Contrast vs Alternative",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 184,
+        "height": 44,
+        "visible": true
+      }
+    ],
+    "allControlsSufficientTouchTargets": true,
+    "status": "PASS"
+  },
+  {
+    "tab": "Feature Patterns",
+    "tabFocus": {
+      "focused": true,
+      "tagName": "BUTTON",
+      "innerText": "Feature Patterns",
+      "hasOutline": false
+    },
+    "interactiveControlsCount": 10,
+    "controls": [
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Regions & Ablation",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 162,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Reference Neighbors",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 173,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Feature Patterns",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 148,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Contrast vs Alternative",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 184,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "#1 Channel 492 4.2% OF POSITIVE EVIDENCE",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 1180,
+        "height": 80,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "#2 Channel 436 1.9% OF POSITIVE EVIDENCE",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 1180,
+        "height": 80,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "#3 Channel 637 1.4% OF POSITIVE EVIDENCE",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 1180,
+        "height": 80,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "#4 Channel 626 1.4% OF POSITIVE EVIDENCE",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 1180,
+        "height": 80,
+        "visible": true
+      }
+    ],
+    "allControlsSufficientTouchTargets": true,
+    "status": "PASS"
+  },
+  {
+    "tab": "Contrast vs Alternative",
+    "tabFocus": {
+      "focused": true,
+      "tagName": "BUTTON",
+      "innerText": "Contrast vs Alternative",
+      "hasOutline": false
+    },
+    "interactiveControlsCount": 10,
+    "controls": [
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Regions & Ablation",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 162,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Reference Neighbors",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 173,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Feature Patterns",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 148,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Contrast vs Alternative",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 184,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Bruschetta (0.4%)",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 134,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Nachos (0.3%)",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 113,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Omelette (0.3%)",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 121,
+        "height": 44,
+        "visible": true
+      },
+      {
+        "tagName": "BUTTON",
+        "type": "button",
+        "role": "",
+        "ariaLabel": "",
+        "innerText": "Garlic Bread (0.2%)",
+        "disabled": false,
+        "minTouchTarget": true,
+        "width": 139,
+        "height": 44,
+        "visible": true
+      }
+    ],
+    "allControlsSufficientTouchTargets": true,
+    "status": "PASS"
+  },
+  {
+    "test": "Contrast Execution Keyboard Focus",
+    "contrastBtn": {
+      "focused": true,
+      "accessibleName": "Execute Contrast",
+      "width": 1092,
+      "height": 44
+    },
+    "status": "PASS"
+  }
+]

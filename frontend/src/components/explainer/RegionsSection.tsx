@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Layers, Eye, EyeOff, ShieldAlert, Sparkles, AlertCircle } from 'lucide-react';
-import type { ExplainRegionsResponse, RegionItem } from '@/types';
+import type { ExplainRegionsResponse } from '@/types';
 
 interface RegionsSectionProps {
   data: ExplainRegionsResponse;
@@ -359,3 +359,4 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
     </div>
   );
 };
+

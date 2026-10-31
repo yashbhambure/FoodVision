@@ -9,7 +9,6 @@ import {
   RotateCw,
   ShieldAlert,
   Sparkles,
-  Info,
 } from 'lucide-react';
 import type {
   PredictionResponse,

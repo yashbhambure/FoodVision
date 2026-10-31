@@ -1,0 +1,41 @@
+{
+  "totalRequestsCaptured": 5,
+  "initialPassRequests": 4,
+  "duplicateRequestsDuringTabSwitches": 0,
+  "cacheHitRateDuringNavigation": "100.0%",
+  "summaryPerEndpoint": {
+    "regionsRequestsTotal": 2,
+    "neighborsRequestsTotal": 1,
+    "featuresRequestsTotal": 1,
+    "contrastRequestsTotal": 1
+  },
+  "specimen1PassStatus": "PASS (Zero duplicate requests upon tab re-entry)",
+  "cacheInvalidationStatus": "PASS (New upload correctly triggered fresh fetch)",
+  "recentRequests": [
+    {
+      "url": "/api/explain/regions",
+      "method": "POST",
+      "timestamp": 1793465287312
+    },
+    {
+      "url": "/api/explain/neighbors",
+      "method": "POST",
+      "timestamp": 1793465291330
+    },
+    {
+      "url": "/api/explain/features",
+      "method": "POST",
+      "timestamp": 1793465294345
+    },
+    {
+      "url": "/api/explain/contrast",
+      "method": "POST",
+      "timestamp": 1793465298373
+    },
+    {
+      "url": "/api/explain/regions",
+      "method": "POST",
+      "timestamp": 1793465308372
+    }
+  ]
+}

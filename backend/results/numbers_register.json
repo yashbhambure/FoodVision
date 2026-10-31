@@ -384,6 +384,15 @@
       "source_key": "spatial_faithfulness_and_masking_sensitivity.sample_size",
       "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
       "description": "Stratified test images evaluated for spatial deletion and masking method sensitivity."
+    },
+    {
+      "id": "top1_accuracy_exif_test",
+      "number_literal": "89.75",
+      "formatted_display": "89.75%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "headline_metrics.v2_top1_test_exif.value",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Top-1 accuracy on Food-101 official test split evaluated through production PIL EXIF orientation correction pipeline (22,663/25,250)."
     }
   ]
 }

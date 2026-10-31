@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Cpu, Sparkles, ShieldAlert, ChevronDown, ChevronUp } from 'lucide-react';
-import type { ExplainFeaturesResponse, LearnedFeatureItem } from '@/types';
+import { Cpu, ShieldAlert, ChevronDown, ChevronUp } from 'lucide-react';
+import type { ExplainFeaturesResponse } from '@/types';
 import { getApiBase } from '@/services/api';
 
 interface FeaturesSectionProps {

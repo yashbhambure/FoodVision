@@ -1,0 +1,128 @@
+[
+  {
+    "theme": "dark",
+    "pair": "Primary Text on Card Surface",
+    "fgRgb": "rgb(248,250,252)",
+    "bgRgb": "rgb(13,21,39)",
+    "measuredRatio": 17.4,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Secondary Text on Card Surface",
+    "fgRgb": "rgb(203,213,225)",
+    "bgRgb": "rgb(13,21,39)",
+    "measuredRatio": 12.26,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Muted Font on Card Surface",
+    "fgRgb": "rgb(148,163,184)",
+    "bgRgb": "rgb(13,21,39)",
+    "measuredRatio": 7.1,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Cyan Badge Accent on Surface",
+    "fgRgb": "rgb(0,240,255)",
+    "bgRgb": "rgb(9,13,22)",
+    "measuredRatio": 13.79,
+    "requiredRatio": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Purple Badge Accent on Surface",
+    "fgRgb": "rgb(192,132,252)",
+    "bgRgb": "rgb(9,13,22)",
+    "measuredRatio": 7.35,
+    "requiredRatio": 3,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Button Text on Accent Cyan Fill",
+    "fgRgb": "rgb(0,0,0)",
+    "bgRgb": "rgb(0,240,255)",
+    "measuredRatio": 14.91,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Unavailable Alert Text on Alert BG",
+    "fgRgb": "rgb(251,191,36)",
+    "bgRgb": "rgb(26,21,10)",
+    "measuredRatio": 10.89,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "pair": "Primary Text on Card Surface",
+    "fgRgb": "rgb(15,23,42)",
+    "bgRgb": "rgb(255,255,255)",
+    "measuredRatio": 17.85,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "pair": "Secondary Text on Card Surface",
+    "fgRgb": "rgb(51,65,85)",
+    "bgRgb": "rgb(255,255,255)",
+    "measuredRatio": 10.35,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "pair": "Muted Font on Card Surface",
+    "fgRgb": "rgb(100,116,139)",
+    "bgRgb": "rgb(255,255,255)",
+    "measuredRatio": 4.76,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "pair": "Cyan Badge Accent on Surface",
+    "fgRgb": "rgb(14,116,144)",
+    "bgRgb": "rgb(248,250,252)",
+    "measuredRatio": 5.12,
+    "requiredRatio": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "pair": "Purple Badge Accent on Surface",
+    "fgRgb": "rgb(126,34,206)",
+    "bgRgb": "rgb(248,250,252)",
+    "measuredRatio": 6.67,
+    "requiredRatio": 3,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "pair": "Button Text on Accent Cyan Fill",
+    "fgRgb": "rgb(0,0,0)",
+    "bgRgb": "rgb(0,240,255)",
+    "measuredRatio": 14.91,
+    "requiredRatio": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "pair": "Unavailable Alert Text on Alert BG",
+    "fgRgb": "rgb(180,83,9)",
+    "bgRgb": "rgb(254,243,199)",
+    "measuredRatio": 4.51,
+    "requiredRatio": 4.5,
+    "pass": true
+  }
+]
