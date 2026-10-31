@@ -11,7 +11,9 @@
     "lookalike_benchmarks": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
     "speed_benchmark": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
     "foodvision_v2": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
-    "explain_eval_v2": "054e3967c3fe51bef8a5c8b13499ba004b44b42d735917cf2133b87ef9eb03be"
+    "explain_eval_v2": "054e3967c3fe51bef8a5c8b13499ba004b44b42d735917cf2133b87ef9eb03be",
+    "explain_checks_v2": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+    "feature_exemplars": "943b2563006fd454e85bd7a308b0048f89a8e6a1ca13b3a09c79b453ad0824bb"
   },
   "entries": [
     {
@@ -310,6 +312,78 @@
       "source_key": "steak_filet_mignon.rate",
       "source_sha256": "b3a30926472f8e172601cf0f1b84c85f9f32bb89e3b19cbb2bae2ecb4239f357",
       "description": "Empirical hijack rate for steak vs filet mignon at k=5."
+    },
+    {
+      "id": "explain_neighbor_agree_acc",
+      "number_literal": "93.5",
+      "formatted_display": "93.5%",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_c_nearest_neighbours.k5.model_accuracy_when_agree_rate",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Food-101 test benchmark accuracy when k=5 nearest neighbours agree with model prediction (93.46% rounded)."
+    },
+    {
+      "id": "explain_neighbor_disagree_acc",
+      "number_literal": "54.0",
+      "formatted_display": "54.0%",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_c_nearest_neighbours.k5.model_accuracy_when_disagree_rate",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Food-101 test benchmark accuracy when k=5 nearest neighbours disagree with model prediction (54.01% rounded)."
+    },
+    {
+      "id": "explain_reference_sample_size",
+      "number_literal": "25250",
+      "formatted_display": "25,250",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_c_nearest_neighbours.reference_set_size",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Total official Food-101 test benchmark photos in reference search population."
+    },
+    {
+      "id": "explain_total_features",
+      "number_literal": "768",
+      "formatted_display": "768",
+      "source_file": "backend/results/pattern_index_v2/feature_exemplars.json",
+      "source_key": "metadata.total_features",
+      "source_sha256": "943b2563006fd454e85bd7a308b0048f89a8e6a1ca13b3a09c79b453ad0824bb",
+      "description": "Total latent classifier features in ConvNeXt-Tiny architecture."
+    },
+    {
+      "id": "explain_feature_purity_mean",
+      "number_literal": "17.45",
+      "formatted_display": "17.45%",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_e_feature_purity.mean_purity",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Mean class purity across all 768 latent features (demonstrating polysemantic behavior)."
+    },
+    {
+      "id": "explain_feature_purity_median",
+      "number_literal": "14.0",
+      "formatted_display": "14.00%",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_e_feature_purity.median_purity",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Median class purity across all 768 latent features."
+    },
+    {
+      "id": "explain_feature_purity_top6_correct",
+      "number_literal": "19.27",
+      "formatted_display": "19.27%",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_e_feature_purity.top6_features_purity_correct_predictions.mean_purity",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Average purity of top-6 positive contributing features for correct test predictions."
+    },
+    {
+      "id": "explain_spatial_sensitivity_sample_size",
+      "number_literal": "500",
+      "formatted_display": "500",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "spatial_faithfulness_and_masking_sensitivity.sample_size",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Stratified test images evaluated for spatial deletion and masking method sensitivity."
     }
   ]
 }

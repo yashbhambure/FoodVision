@@ -1,0 +1,919 @@
+{
+  "provenance": {
+    "sample_file": "frontend/public/samples/apple_pie.jpg",
+    "sample_sha256": "ff97f246cd807cf1471b4f7cbf9f8a89bd2632b7fae698dcfda3b5cbfaecc330",
+    "checkpoint_file": "foodvision_v2.pth",
+    "checkpoint_sha256": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+    "target_class_idx": 0,
+    "alternative_class_idx": 1,
+    "reference_id": 0
+  },
+  "endpoints": {
+    "/api/explain/regions": {
+      "success": true,
+      "target_class": "Apple Pie",
+      "raw_class": "apple_pie",
+      "target_class_idx": 0,
+      "grid_size": [
+        7,
+        7
+      ],
+      "heatmap": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.21195094287395477,
+          0.07053572684526443,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.3576436936855316,
+          0.9704770445823669,
+          0.1973286122083664,
+          0.29617050290107727,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.2691393792629242,
+          0.5856174230575562,
+          0.0
+        ],
+        [
+          0.0,
+          0.0256793349981308,
+          0.2119845449924469,
+          0.4304223954677582,
+          0.3402131199836731,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.23654690384864807,
+          0.13021999597549438,
+          0.059917815029621124,
+          0.0,
+          0.0
+        ]
+      ],
+      "regions": [
+        {
+          "id": 1,
+          "cell_count": 15,
+          "area_share": 0.3061,
+          "area_percentage": "30.6%",
+          "location_word": "center",
+          "bbox": [
+            0.2857,
+            0.2857,
+            1.0,
+            0.8571
+          ],
+          "sum_influence": 5.3682,
+          "crop_top3": [
+            {
+              "rank": 1,
+              "class_name": "Apple Pie",
+              "raw_class": "apple_pie",
+              "confidence": 0.7055,
+              "percentage": "70.5%"
+            },
+            {
+              "rank": 2,
+              "class_name": "French Toast",
+              "raw_class": "french_toast",
+              "confidence": 0.1837,
+              "percentage": "18.4%"
+            },
+            {
+              "rank": 3,
+              "class_name": "Pancakes",
+              "raw_class": "pancakes",
+              "confidence": 0.0445,
+              "percentage": "4.4%"
+            }
+          ],
+          "crop_disclaimer": "region only; small crops are blurry after enlargement"
+        }
+      ],
+      "ablated_prediction": {
+        "hidden_region_id": 1,
+        "area_percentage": "30.6%",
+        "original_predicted_class": "Apple Pie",
+        "original_confidence": 0.9214,
+        "new_confidence": 0.0294,
+        "probability_drop_pp": 89.2,
+        "probability_drop_percentage": "+89.2 pp",
+        "new_predicted_class": "Creme Brulee",
+        "is_prediction_flipped": true,
+        "new_top3": [
+          {
+            "rank": 1,
+            "class_name": "Creme Brulee",
+            "raw_class": "creme_brulee",
+            "confidence": 0.5199,
+            "percentage": "52.0%"
+          },
+          {
+            "rank": 2,
+            "class_name": "Pancakes",
+            "raw_class": "pancakes",
+            "confidence": 0.1286,
+            "percentage": "12.9%"
+          },
+          {
+            "rank": 3,
+            "class_name": "French Toast",
+            "raw_class": "french_toast",
+            "confidence": 0.0531,
+            "percentage": "5.3%"
+          }
+        ]
+      },
+      "disclaimer": "Shows the regions that most raised this dish's score. Coarse and not proof of how the model reasons."
+    },
+    "/api/explain/neighbors": {
+      "success": true,
+      "neighbors": [
+        {
+          "id": 227,
+          "class_name": "Apple Pie",
+          "raw_class": "apple_pie",
+          "similarity": 0.4129,
+          "similarity_percentage": "41.3%",
+          "thumbnail_url": "/api/reference/227"
+        },
+        {
+          "id": 10594,
+          "class_name": "French Toast",
+          "raw_class": "french_toast",
+          "similarity": 0.3864,
+          "similarity_percentage": "38.6%",
+          "thumbnail_url": "/api/reference/10594"
+        },
+        {
+          "id": 10691,
+          "class_name": "French Toast",
+          "raw_class": "french_toast",
+          "similarity": 0.3769,
+          "similarity_percentage": "37.7%",
+          "thumbnail_url": "/api/reference/10691"
+        },
+        {
+          "id": 10587,
+          "class_name": "French Toast",
+          "raw_class": "french_toast",
+          "similarity": 0.3717,
+          "similarity_percentage": "37.2%",
+          "thumbnail_url": "/api/reference/10587"
+        },
+        {
+          "id": 10638,
+          "class_name": "French Toast",
+          "raw_class": "french_toast",
+          "similarity": 0.37,
+          "similarity_percentage": "37.0%",
+          "thumbnail_url": "/api/reference/10638"
+        }
+      ],
+      "vote_distribution": [
+        {
+          "class_name": "French Toast",
+          "raw_class": "french_toast",
+          "votes": 4,
+          "percentage": "80%"
+        },
+        {
+          "class_name": "Apple Pie",
+          "raw_class": "apple_pie",
+          "votes": 1,
+          "percentage": "20%"
+        }
+      ],
+      "plurality_class": "French Toast",
+      "model_agrees_with_vote": false,
+      "benchmark_qualification": "In benchmark tests across 25,250 reference photos, prediction accuracy was 93.5% when nearest neighbours agreed with the model, versus 54.0% when they disagreed. This is an internal Food-101 benchmark finding, not a universal guarantee for new uploads."
+    },
+    "/api/explain/features": {
+      "success": true,
+      "target_class": "Apple Pie",
+      "raw_class": "apple_pie",
+      "target_class_idx": 0,
+      "total_positive_evidence": 14.422,
+      "features": [
+        {
+          "feature_idx": 267,
+          "contribution": 0.2568,
+          "share_of_positive_evidence": 0.0178,
+          "share_percentage": "1.8%",
+          "purity": 0.28,
+          "purity_percentage": "28.0%",
+          "top_class": "Beignets",
+          "class_distribution_top50": [
+            {
+              "class_name": "Beignets",
+              "count": 14,
+              "share_pct": "28%"
+            },
+            {
+              "class_name": "French Toast",
+              "count": 6,
+              "share_pct": "12%"
+            },
+            {
+              "class_name": "Peking Duck",
+              "count": 4,
+              "share_pct": "8%"
+            },
+            {
+              "class_name": "Caprese Salad",
+              "count": 2,
+              "share_pct": "4%"
+            },
+            {
+              "class_name": "Poutine",
+              "count": 2,
+              "share_pct": "4%"
+            }
+          ],
+          "exemplars": [
+            {
+              "id": 15535,
+              "class_name": "Macaroni And Cheese",
+              "feature_value": 2.1699,
+              "thumbnail_url": "/api/reference/15535"
+            },
+            {
+              "id": 10611,
+              "class_name": "French Toast",
+              "feature_value": 2.0137,
+              "thumbnail_url": "/api/reference/10611"
+            },
+            {
+              "id": 1597,
+              "class_name": "Beignets",
+              "feature_value": 2.0,
+              "thumbnail_url": "/api/reference/1597"
+            },
+            {
+              "id": 1589,
+              "class_name": "Beignets",
+              "feature_value": 1.8906,
+              "thumbnail_url": "/api/reference/1589"
+            }
+          ]
+        },
+        {
+          "feature_idx": 135,
+          "contribution": 0.213,
+          "share_of_positive_evidence": 0.0148,
+          "share_percentage": "1.5%",
+          "purity": 0.1,
+          "purity_percentage": "10.0%",
+          "top_class": "Oysters",
+          "class_distribution_top50": [
+            {
+              "class_name": "Oysters",
+              "count": 5,
+              "share_pct": "10%"
+            },
+            {
+              "class_name": "Grilled Cheese Sandwich",
+              "count": 4,
+              "share_pct": "8%"
+            },
+            {
+              "class_name": "Club Sandwich",
+              "count": 4,
+              "share_pct": "8%"
+            },
+            {
+              "class_name": "Mussels",
+              "count": 2,
+              "share_pct": "4%"
+            },
+            {
+              "class_name": "Chocolate Mousse",
+              "count": 2,
+              "share_pct": "4%"
+            }
+          ],
+          "exemplars": [
+            {
+              "id": 6056,
+              "class_name": "Clam Chowder",
+              "feature_value": 2.6055,
+              "thumbnail_url": "/api/reference/6056"
+            },
+            {
+              "id": 12401,
+              "class_name": "Grilled Cheese Sandwich",
+              "feature_value": 2.5449,
+              "thumbnail_url": "/api/reference/12401"
+            },
+            {
+              "id": 17435,
+              "class_name": "Oysters",
+              "feature_value": 2.3359,
+              "thumbnail_url": "/api/reference/17435"
+            },
+            {
+              "id": 16475,
+              "class_name": "Mussels",
+              "feature_value": 2.2988,
+              "thumbnail_url": "/api/reference/16475"
+            }
+          ]
+        },
+        {
+          "feature_idx": 588,
+          "contribution": 0.2002,
+          "share_of_positive_evidence": 0.0139,
+          "share_percentage": "1.4%",
+          "purity": 0.1,
+          "purity_percentage": "10.0%",
+          "top_class": "Bread Pudding",
+          "class_distribution_top50": [
+            {
+              "class_name": "Bread Pudding",
+              "count": 5,
+              "share_pct": "10%"
+            },
+            {
+              "class_name": "Nachos",
+              "count": 4,
+              "share_pct": "8%"
+            },
+            {
+              "class_name": "Ravioli",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Macaroni And Cheese",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Baklava",
+              "count": 2,
+              "share_pct": "4%"
+            }
+          ],
+          "exemplars": [
+            {
+              "id": 639,
+              "class_name": "Baklava",
+              "feature_value": 2.1602,
+              "thumbnail_url": "/api/reference/639"
+            },
+            {
+              "id": 17309,
+              "class_name": "Oysters",
+              "feature_value": 2.123,
+              "thumbnail_url": "/api/reference/17309"
+            },
+            {
+              "id": 10483,
+              "class_name": "French Onion Soup",
+              "feature_value": 2.1094,
+              "thumbnail_url": "/api/reference/10483"
+            },
+            {
+              "id": 14144,
+              "class_name": "Huevos Rancheros",
+              "feature_value": 2.084,
+              "thumbnail_url": "/api/reference/14144"
+            }
+          ]
+        },
+        {
+          "feature_idx": 437,
+          "contribution": 0.1993,
+          "share_of_positive_evidence": 0.0138,
+          "share_percentage": "1.4%",
+          "purity": 0.14,
+          "purity_percentage": "14.0%",
+          "top_class": "Fish And Chips",
+          "class_distribution_top50": [
+            {
+              "class_name": "Fish And Chips",
+              "count": 7,
+              "share_pct": "14%"
+            },
+            {
+              "class_name": "Red Velvet Cake",
+              "count": 4,
+              "share_pct": "8%"
+            },
+            {
+              "class_name": "Chocolate Mousse",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Pad Thai",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Beet Salad",
+              "count": 3,
+              "share_pct": "6%"
+            }
+          ],
+          "exemplars": [
+            {
+              "id": 5532,
+              "class_name": "Chocolate Mousse",
+              "feature_value": 2.5703,
+              "thumbnail_url": "/api/reference/5532"
+            },
+            {
+              "id": 9359,
+              "class_name": "Filet Mignon",
+              "feature_value": 2.3711,
+              "thumbnail_url": "/api/reference/9359"
+            },
+            {
+              "id": 17688,
+              "class_name": "Pad Thai",
+              "feature_value": 2.2852,
+              "thumbnail_url": "/api/reference/17688"
+            },
+            {
+              "id": 7306,
+              "class_name": "Cup Cakes",
+              "feature_value": 2.1738,
+              "thumbnail_url": "/api/reference/7306"
+            }
+          ]
+        },
+        {
+          "feature_idx": 652,
+          "contribution": 0.1725,
+          "share_of_positive_evidence": 0.012,
+          "share_percentage": "1.2%",
+          "purity": 0.14,
+          "purity_percentage": "14.0%",
+          "top_class": "Red Velvet Cake",
+          "class_distribution_top50": [
+            {
+              "class_name": "Red Velvet Cake",
+              "count": 7,
+              "share_pct": "14%"
+            },
+            {
+              "class_name": "Ceviche",
+              "count": 6,
+              "share_pct": "12%"
+            },
+            {
+              "class_name": "Baby Back Ribs",
+              "count": 5,
+              "share_pct": "10%"
+            },
+            {
+              "class_name": "Tacos",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Chocolate Cake",
+              "count": 3,
+              "share_pct": "6%"
+            }
+          ],
+          "exemplars": [
+            {
+              "id": 5669,
+              "class_name": "Chocolate Mousse",
+              "feature_value": 2.959,
+              "thumbnail_url": "/api/reference/5669"
+            },
+            {
+              "id": 3969,
+              "class_name": "Ceviche",
+              "feature_value": 2.7285,
+              "thumbnail_url": "/api/reference/3969"
+            },
+            {
+              "id": 24064,
+              "class_name": "Tacos",
+              "feature_value": 2.7012,
+              "thumbnail_url": "/api/reference/24064"
+            },
+            {
+              "id": 5399,
+              "class_name": "Chocolate Cake",
+              "feature_value": 2.6387,
+              "thumbnail_url": "/api/reference/5399"
+            }
+          ]
+        },
+        {
+          "feature_idx": 459,
+          "contribution": 0.1713,
+          "share_of_positive_evidence": 0.0119,
+          "share_percentage": "1.2%",
+          "purity": 0.12,
+          "purity_percentage": "12.0%",
+          "top_class": "Chocolate Mousse",
+          "class_distribution_top50": [
+            {
+              "class_name": "Chocolate Mousse",
+              "count": 6,
+              "share_pct": "12%"
+            },
+            {
+              "class_name": "French Fries",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Caprese Salad",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Gyoza",
+              "count": 3,
+              "share_pct": "6%"
+            },
+            {
+              "class_name": "Red Velvet Cake",
+              "count": 2,
+              "share_pct": "4%"
+            }
+          ],
+          "exemplars": [
+            {
+              "id": 20791,
+              "class_name": "Red Velvet Cake",
+              "feature_value": 2.3438,
+              "thumbnail_url": "/api/reference/20791"
+            },
+            {
+              "id": 10060,
+              "class_name": "French Fries",
+              "feature_value": 1.9014,
+              "thumbnail_url": "/api/reference/10060"
+            },
+            {
+              "id": 24805,
+              "class_name": "Tuna Tartare",
+              "feature_value": 1.751,
+              "thumbnail_url": "/api/reference/24805"
+            },
+            {
+              "id": 10531,
+              "class_name": "French Toast",
+              "feature_value": 1.7217,
+              "thumbnail_url": "/api/reference/10531"
+            }
+          ]
+        }
+      ],
+      "disclaimer": "Features are learned automatically and may respond to several kinds of patterns."
+    },
+    "/api/explain/contrast": {
+      "success": true,
+      "target_class": "Apple Pie",
+      "target_class_idx": 0,
+      "alternative_class": "Baby Back Ribs",
+      "alternative_class_idx": 1,
+      "target_logit": 8.9019,
+      "alternative_logit": -0.4073,
+      "logit_difference": 9.3093,
+      "contrast_heatmap": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.361927330493927,
+          0.12044677138328552,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.6107121706008911,
+          0.0,
+          0.33695822954177856,
+          0.5057405829429626,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.35420024394989014,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.580947756767273,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.10729590803384781,
+          0.10231562703847885,
+          0.0,
+          0.0
+        ]
+      ],
+      "contrast_heatmap_size": [
+        7,
+        7
+      ],
+      "features_favoring_target": [
+        {
+          "feature_idx": 224,
+          "differential_contribution": 0.3285,
+          "favors_target": true,
+          "top_class": "Apple Pie",
+          "purity_percentage": "16.0%",
+          "exemplars": [
+            {
+              "id": 10744,
+              "class_name": "French Toast",
+              "feature_value": 2.9609,
+              "thumbnail_url": "/api/reference/10744"
+            },
+            {
+              "id": 23976,
+              "class_name": "Sushi",
+              "feature_value": 2.791,
+              "thumbnail_url": "/api/reference/23976"
+            },
+            {
+              "id": 23986,
+              "class_name": "Sushi",
+              "feature_value": 2.2344,
+              "thumbnail_url": "/api/reference/23986"
+            }
+          ]
+        },
+        {
+          "feature_idx": 646,
+          "differential_contribution": 0.2806,
+          "favors_target": true,
+          "top_class": "Ceviche",
+          "purity_percentage": "16.0%",
+          "exemplars": [
+            {
+              "id": 10928,
+              "class_name": "Fried Calamari",
+              "feature_value": 2.2148,
+              "thumbnail_url": "/api/reference/10928"
+            },
+            {
+              "id": 20641,
+              "class_name": "Ravioli",
+              "feature_value": 1.9414,
+              "thumbnail_url": "/api/reference/20641"
+            },
+            {
+              "id": 24108,
+              "class_name": "Tacos",
+              "feature_value": 1.9229,
+              "thumbnail_url": "/api/reference/24108"
+            }
+          ]
+        },
+        {
+          "feature_idx": 437,
+          "differential_contribution": 0.2463,
+          "favors_target": true,
+          "top_class": "Fish And Chips",
+          "purity_percentage": "14.0%",
+          "exemplars": [
+            {
+              "id": 5532,
+              "class_name": "Chocolate Mousse",
+              "feature_value": 2.5703,
+              "thumbnail_url": "/api/reference/5532"
+            },
+            {
+              "id": 9359,
+              "class_name": "Filet Mignon",
+              "feature_value": 2.3711,
+              "thumbnail_url": "/api/reference/9359"
+            },
+            {
+              "id": 17688,
+              "class_name": "Pad Thai",
+              "feature_value": 2.2852,
+              "thumbnail_url": "/api/reference/17688"
+            }
+          ]
+        },
+        {
+          "feature_idx": 719,
+          "differential_contribution": 0.23,
+          "favors_target": true,
+          "top_class": "Lasagna",
+          "purity_percentage": "16.0%",
+          "exemplars": [
+            {
+              "id": 14871,
+              "class_name": "Lasagna",
+              "feature_value": 2.8398,
+              "thumbnail_url": "/api/reference/14871"
+            },
+            {
+              "id": 4539,
+              "class_name": "Chicken Curry",
+              "feature_value": 2.8164,
+              "thumbnail_url": "/api/reference/4539"
+            },
+            {
+              "id": 20509,
+              "class_name": "Ravioli",
+              "feature_value": 2.7871,
+              "thumbnail_url": "/api/reference/20509"
+            }
+          ]
+        }
+      ],
+      "features_favoring_alternative": [
+        {
+          "feature_idx": 242,
+          "differential_contribution": -0.2497,
+          "favors_target": false,
+          "top_class": "Sushi",
+          "purity_percentage": "8.0%",
+          "exemplars": [
+            {
+              "id": 25022,
+              "class_name": "Waffles",
+              "feature_value": 2.7383,
+              "thumbnail_url": "/api/reference/25022"
+            },
+            {
+              "id": 6446,
+              "class_name": "Club Sandwich",
+              "feature_value": 2.418,
+              "thumbnail_url": "/api/reference/6446"
+            },
+            {
+              "id": 18378,
+              "class_name": "Panna Cotta",
+              "feature_value": 2.3145,
+              "thumbnail_url": "/api/reference/18378"
+            }
+          ]
+        },
+        {
+          "feature_idx": 416,
+          "differential_contribution": -0.2147,
+          "favors_target": false,
+          "top_class": "Hummus",
+          "purity_percentage": "10.0%",
+          "exemplars": [
+            {
+              "id": 21061,
+              "class_name": "Risotto",
+              "feature_value": 2.5254,
+              "thumbnail_url": "/api/reference/21061"
+            },
+            {
+              "id": 1445,
+              "class_name": "Beet Salad",
+              "feature_value": 2.4492,
+              "thumbnail_url": "/api/reference/1445"
+            },
+            {
+              "id": 14450,
+              "class_name": "Hummus",
+              "feature_value": 2.334,
+              "thumbnail_url": "/api/reference/14450"
+            }
+          ]
+        },
+        {
+          "feature_idx": 84,
+          "differential_contribution": -0.2061,
+          "favors_target": false,
+          "top_class": "Foie Gras",
+          "purity_percentage": "10.0%",
+          "exemplars": [
+            {
+              "id": 9947,
+              "class_name": "Foie Gras",
+              "feature_value": 2.4082,
+              "thumbnail_url": "/api/reference/9947"
+            },
+            {
+              "id": 24926,
+              "class_name": "Tuna Tartare",
+              "feature_value": 2.3125,
+              "thumbnail_url": "/api/reference/24926"
+            },
+            {
+              "id": 9208,
+              "class_name": "Falafel",
+              "feature_value": 2.2617,
+              "thumbnail_url": "/api/reference/9208"
+            }
+          ]
+        },
+        {
+          "feature_idx": 280,
+          "differential_contribution": -0.1848,
+          "favors_target": false,
+          "top_class": "Foie Gras",
+          "purity_percentage": "18.0%",
+          "exemplars": [
+            {
+              "id": 9834,
+              "class_name": "Foie Gras",
+              "feature_value": 2.4219,
+              "thumbnail_url": "/api/reference/9834"
+            },
+            {
+              "id": 9764,
+              "class_name": "Foie Gras",
+              "feature_value": 2.2715,
+              "thumbnail_url": "/api/reference/9764"
+            },
+            {
+              "id": 23657,
+              "class_name": "Strawberry Shortcake",
+              "feature_value": 2.2695,
+              "thumbnail_url": "/api/reference/23657"
+            }
+          ]
+        }
+      ],
+      "disclaimer": "Contrasts the visual regions and learned features that distinguish the predicted dish from the alternative."
+    },
+    "/api/reference/{id}": {
+      "status_code": 200,
+      "content_type": "image/jpeg",
+      "cache_control": "public, max-age=86400, immutable",
+      "byte_length": 4825,
+      "content_sha256": "1fbfb730ae8674fcd70bb536d537ce824fbf339f31ec66380e7babac61596cb6",
+      "image_dimensions": [
+        128,
+        128
+      ],
+      "format": "JPEG"
+    }
+  }
+}

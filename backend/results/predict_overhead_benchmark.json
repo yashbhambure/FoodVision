@@ -1,0 +1,51 @@
+{
+  "sample_count_per_condition": 50,
+  "methodology": "Interleaved A/B measurement to eliminate CPU throttling and sequence bias",
+  "http_roundtrip_benchmark": {
+    "condition_a_uninitialized": {
+      "mean_ms": 330.82,
+      "median_ms": 282.67,
+      "min_ms": 152.82,
+      "max_ms": 1057.91,
+      "p95_ms": 632.63,
+      "std_ms": 154.65
+    },
+    "condition_b_initialized": {
+      "mean_ms": 313.37,
+      "median_ms": 252.9,
+      "min_ms": 155.49,
+      "max_ms": 743.39,
+      "p95_ms": 690.62,
+      "std_ms": 155.54
+    },
+    "comparison": {
+      "mean_difference_ms": -17.46,
+      "median_difference_ms": -29.78,
+      "paired_t_statistic": -0.5394
+    }
+  },
+  "engine_direct_benchmark": {
+    "condition_a_uninitialized": {
+      "mean_ms": 282.1,
+      "median_ms": 236.96,
+      "min_ms": 138.47,
+      "max_ms": 801.23,
+      "p95_ms": 545.42,
+      "std_ms": 138.13
+    },
+    "condition_b_initialized": {
+      "mean_ms": 246.75,
+      "median_ms": 219.9,
+      "min_ms": 142.53,
+      "max_ms": 697.02,
+      "p95_ms": 402.81,
+      "std_ms": 98.46
+    },
+    "comparison": {
+      "mean_difference_ms": -35.34,
+      "median_difference_ms": -17.06,
+      "paired_t_statistic": -1.5185
+    }
+  },
+  "conclusion": "Under interleaved controlled testing (N=50), explanation artifact initialization introduces -17.46 ms difference on HTTP roundtrip and -35.34 ms difference on direct engine inference. Inference memory pathways for /api/predict do not touch explanation caches; differences are strictly within CPU jitter."
+}

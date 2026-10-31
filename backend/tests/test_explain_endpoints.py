@@ -20,6 +20,7 @@ Verifies:
 """
 
 import io
+import json
 from pathlib import Path
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -31,6 +32,13 @@ from backend import config
 from backend.main import app
 from backend.inference import engine
 from backend.reliability import EXPECTED_CHECKPOINT_SHA256
+from backend.schemas import (
+    ExplainContrastResponse,
+    ExplainFeaturesResponse,
+    ExplainNeighborsResponse,
+    ExplainRegionsResponse,
+    RegionItem,
+)
 
 
 class TestExplainEndpoints(unittest.TestCase):
@@ -347,6 +355,247 @@ class TestExplainEndpoints(unittest.TestCase):
         self.assertEqual(len(r1.json().keys()), 19)
         self.assertTrue(r2.json()["success"])
 
+    # ---- 9. Checkpoint Hash Gating Verification ----
+
+    def test_checkpoint_hash_gating_matching_succeeds(self):
+        """Condition 1: Matching active checkpoint hash succeeds (200 OK)."""
+        self.assertEqual(engine.checkpoint_sha256, EXPECTED_CHECKPOINT_SHA256)
+        res = self.client.post(
+            "/api/explain/neighbors",
+            files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+        )
+        self.assertEqual(res.status_code, 200)
+        self.assertTrue(res.json()["success"])
+
+    def test_checkpoint_hash_gating_mismatched_fails_safely(self):
+        """Condition 2: Mismatched active checkpoint hash fails safely (503 Service Unavailable)."""
+        orig_sha = engine.checkpoint_sha256
+        try:
+            engine.checkpoint_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+            engine._pattern_index = None
+            engine._test_embeddings_norm = None
+
+            res_nei = self.client.post(
+                "/api/explain/neighbors",
+                files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+            )
+            self.assertEqual(res_nei.status_code, 503)
+            self.assertIn("service unavailable", res_nei.json()["detail"].lower())
+
+            res_fea = self.client.post(
+                "/api/explain/features",
+                files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+            )
+            self.assertEqual(res_fea.status_code, 503)
+
+            res_reg = self.client.post(
+                "/api/explain/regions",
+                files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+            )
+            self.assertEqual(res_reg.status_code, 503)
+
+            res_ref = self.client.get("/api/reference/0")
+            self.assertEqual(res_ref.status_code, 503)
+        finally:
+            engine.checkpoint_sha256 = orig_sha
+            engine._pattern_index = None
+            engine._test_embeddings_norm = None
+
+    def test_checkpoint_hash_gating_missing_metadata_fails_safely(self):
+        """Condition 3: Missing hash metadata in artifact fails safely (503 Service Unavailable)."""
+        orig_index = engine._pattern_index
+        try:
+            engine._pattern_index = {
+                "metadata": {
+                    "created_at": "2026-10-31",
+                    # missing 'checkpoint_sha256'
+                },
+                "features": [],
+                "reference_index": [],
+            }
+            res = self.client.post(
+                "/api/explain/features",
+                files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+            )
+            self.assertEqual(res.status_code, 503)
+            self.assertIn("missing", res.json()["detail"].lower())
+        finally:
+            engine._pattern_index = orig_index
+
+    def test_checkpoint_hash_gating_modified_metadata_fails_safely(self):
+        """Condition 4: Modified or stale artifact metadata fails safely (503 Service Unavailable)."""
+        orig_index = engine._pattern_index
+        try:
+            engine._pattern_index = {
+                "metadata": {
+                    "checkpoint_sha256": "deadbeef12345678deadbeef12345678deadbeef12345678deadbeef12345678"
+                },
+                "features": [],
+                "reference_index": [],
+            }
+            res = self.client.post(
+                "/api/explain/features",
+                files={"file": ("food.jpg", self.sample_image_bytes, "image/jpeg")},
+            )
+            self.assertEqual(res.status_code, 503)
+            self.assertIn("mismatch", res.json()["detail"].lower())
+        finally:
+            engine._pattern_index = orig_index
+
+    # ---- 10. Deterministic Golden Output Verification ----
+
+    def test_golden_outputs_match(self):
+        """Compares live responses from all 5 endpoints against deterministic golden fixtures."""
+        fixture_path = config.ROOT_DIR / "backend" / "tests" / "fixtures" / "explain_golden_outputs.json"
+        self.assertTrue(fixture_path.is_file(), f"Golden fixture not found at {fixture_path}")
+
+        with open(fixture_path, "r", encoding="utf-8") as f:
+            golden = json.load(f)
+
+        # 1. /api/explain/regions
+        res_reg = self.client.post(
+            "/api/explain/regions",
+            files={"file": ("apple_pie.jpg", self.sample_image_bytes, "image/jpeg")},
+            data={"target_class_idx": 0},
+        )
+        self.assertEqual(res_reg.status_code, 200)
+        live_reg = res_reg.json()
+        gold_reg = golden["endpoints"]["/api/explain/regions"]
+
+        self.assertEqual(live_reg["target_class"], gold_reg["target_class"])
+        self.assertEqual(live_reg["raw_class"], gold_reg["raw_class"])
+        self.assertEqual(live_reg["target_class_idx"], gold_reg["target_class_idx"])
+        self.assertEqual(live_reg["grid_size"], gold_reg["grid_size"])
+        self.assertEqual(live_reg["disclaimer"], gold_reg["disclaimer"])
+        self.assertEqual(len(live_reg["regions"]), len(gold_reg["regions"]))
+
+        for lr, gr in zip(live_reg["regions"], gold_reg["regions"]):
+            self.assertEqual(lr["id"], gr["id"])
+            self.assertEqual(lr["location_word"], gr["location_word"])
+            self.assertEqual(lr["area_percentage"], gr["area_percentage"])
+            self.assertEqual(lr["crop_disclaimer"], gr["crop_disclaimer"])
+            for lb, gb in zip(lr["bbox"], gr["bbox"]):
+                self.assertAlmostEqual(lb, gb, places=3)
+            for lc, gc in zip(lr["crop_top3"], gr["crop_top3"]):
+                self.assertEqual(lc["rank"], gc["rank"])
+                self.assertEqual(lc["class_name"], gc["class_name"])
+                self.assertEqual(lc["raw_class"], gc["raw_class"])
+                self.assertAlmostEqual(lc["confidence"], gc["confidence"], places=3)
+
+        # 2. /api/explain/neighbors
+        res_nei = self.client.post(
+            "/api/explain/neighbors",
+            files={"file": ("apple_pie.jpg", self.sample_image_bytes, "image/jpeg")},
+        )
+        self.assertEqual(res_nei.status_code, 200)
+        live_nei = res_nei.json()
+        gold_nei = golden["endpoints"]["/api/explain/neighbors"]
+
+        self.assertEqual(live_nei["plurality_class"], gold_nei["plurality_class"])
+        self.assertEqual(live_nei["model_agrees_with_vote"], gold_nei["model_agrees_with_vote"])
+        self.assertEqual(live_nei["benchmark_qualification"], gold_nei["benchmark_qualification"])
+        self.assertEqual(len(live_nei["neighbors"]), len(gold_nei["neighbors"]))
+
+        for ln, gn in zip(live_nei["neighbors"], gold_nei["neighbors"]):
+            self.assertEqual(ln["id"], gn["id"])
+            self.assertEqual(ln["class_name"], gn["class_name"])
+            self.assertEqual(ln["raw_class"], gn["raw_class"])
+            self.assertEqual(ln["thumbnail_url"], gn["thumbnail_url"])
+            self.assertAlmostEqual(ln["similarity"], gn["similarity"], places=3)
+
+        for lv, gv in zip(live_nei["vote_distribution"], gold_nei["vote_distribution"]):
+            self.assertEqual(lv["class_name"], gv["class_name"])
+            self.assertEqual(lv["raw_class"], gv["raw_class"])
+            self.assertEqual(lv["votes"], gv["votes"])
+
+        # 3. /api/explain/features
+        res_fea = self.client.post(
+            "/api/explain/features",
+            files={"file": ("apple_pie.jpg", self.sample_image_bytes, "image/jpeg")},
+            data={"target_class_idx": 0},
+        )
+        self.assertEqual(res_fea.status_code, 200)
+        live_fea = res_fea.json()
+        gold_fea = golden["endpoints"]["/api/explain/features"]
+
+        self.assertEqual(live_fea["target_class"], gold_fea["target_class"])
+        self.assertEqual(live_fea["disclaimer"], gold_fea["disclaimer"])
+        self.assertAlmostEqual(live_fea["total_positive_evidence"], gold_fea["total_positive_evidence"], places=3)
+        self.assertEqual(len(live_fea["features"]), len(gold_fea["features"]))
+
+        for lf, gf in zip(live_fea["features"], gold_fea["features"]):
+            self.assertEqual(lf["feature_idx"], gf["feature_idx"])
+            self.assertAlmostEqual(lf["contribution"], gf["contribution"], places=3)
+            self.assertEqual(lf["top_class"], gf["top_class"])
+            self.assertEqual(lf["purity_percentage"], gf["purity_percentage"])
+            self.assertEqual(len(lf["exemplars"]), len(gf["exemplars"]))
+            for le, ge in zip(lf["exemplars"], gf["exemplars"]):
+                self.assertEqual(le["id"], ge["id"])
+                self.assertEqual(le["class_name"], ge["class_name"])
+                self.assertAlmostEqual(le["feature_value"], ge["feature_value"], places=3)
+
+        # 4. /api/explain/contrast
+        res_con = self.client.post(
+            "/api/explain/contrast",
+            files={"file": ("apple_pie.jpg", self.sample_image_bytes, "image/jpeg")},
+            data={"target_class_idx": 0, "alternative_class_idx": 1},
+        )
+        self.assertEqual(res_con.status_code, 200)
+        live_con = res_con.json()
+        gold_con = golden["endpoints"]["/api/explain/contrast"]
+
+        self.assertEqual(live_con["target_class"], gold_con["target_class"])
+        self.assertEqual(live_con["alternative_class"], gold_con["alternative_class"])
+        self.assertAlmostEqual(live_con["logit_difference"], gold_con["logit_difference"], places=3)
+        self.assertEqual(live_con["contrast_heatmap_size"], gold_con["contrast_heatmap_size"])
+        self.assertEqual(live_con["disclaimer"], gold_con["disclaimer"])
+
+        # 5. /api/reference/{id}
+        res_ref = self.client.get("/api/reference/0")
+        self.assertEqual(res_ref.status_code, 200)
+        gold_ref = golden["endpoints"]["/api/reference/{id}"]
+        self.assertEqual(res_ref.headers.get("content-type"), gold_ref["content_type"])
+        self.assertIn("public, max-age=86400", res_ref.headers.get("cache-control"))
+        img = Image.open(io.BytesIO(res_ref.content))
+        self.assertEqual(list(img.size), gold_ref["image_dimensions"])
+        self.assertEqual(img.format, gold_ref["format"])
+
+    # ---- 11. Template-Number Equality Verification ----
+
+    def test_template_number_equality(self):
+        """Verifies that explanation templates and API copy match registered numbers bit-exact."""
+        register_path = config.ROOT_DIR / "backend" / "results" / "numbers_register.json"
+        self.assertTrue(register_path.is_file())
+        with open(register_path, "r", encoding="utf-8") as f:
+            reg = json.load(f)
+
+        reg_by_id = {e["id"]: e for e in reg.get("entries", [])}
+
+        # Neighbor qualification copy
+        nei_qual = ExplainNeighborsResponse.model_fields["benchmark_qualification"].default
+        self.assertIn(reg_by_id["explain_neighbor_agree_acc"]["formatted_display"], nei_qual)
+        self.assertIn(reg_by_id["explain_neighbor_disagree_acc"]["formatted_display"], nei_qual)
+        self.assertIn(reg_by_id["explain_reference_sample_size"]["formatted_display"], nei_qual)
+
+        # Disclaimers
+        self.assertEqual(
+            ExplainRegionsResponse.model_fields["disclaimer"].default,
+            "Shows the regions that most raised this dish's score. Coarse and not proof of how the model reasons.",
+        )
+        self.assertEqual(
+            RegionItem.model_fields["crop_disclaimer"].default,
+            "region only; small crops are blurry after enlargement",
+        )
+        self.assertEqual(
+            ExplainFeaturesResponse.model_fields["disclaimer"].default,
+            "Features are learned automatically and may respond to several kinds of patterns.",
+        )
+        self.assertEqual(
+            ExplainContrastResponse.model_fields["disclaimer"].default,
+            "Contrasts the visual regions and learned features that distinguish the predicted dish from the alternative.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
+

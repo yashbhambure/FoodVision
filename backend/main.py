@@ -478,10 +478,17 @@ async def explain_regions_endpoint(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="Explain regions request timed out."
         )
-    except ValueError as ve:
+    except (RuntimeError, ValueError) as err:
+        err_msg = str(err)
+        if "checkpoint" in err_msg.lower() or "artifact" in err_msg.lower():
+            logger.warning("Explanation checkpoint gating rejection: %s", err_msg)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"Explanation service unavailable: {err_msg}",
+            )
         raise HTTPException(
             status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
-            detail=str(ve)
+            detail=err_msg,
         )
     except Exception as e:
         logger.exception("Unexpected error in /api/explain/regions: %s", e)
@@ -511,10 +518,17 @@ async def explain_neighbors_endpoint(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="Explain neighbors request timed out."
         )
-    except ValueError as ve:
+    except (RuntimeError, ValueError) as err:
+        err_msg = str(err)
+        if "checkpoint" in err_msg.lower() or "artifact" in err_msg.lower():
+            logger.warning("Explanation checkpoint gating rejection: %s", err_msg)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"Explanation service unavailable: {err_msg}",
+            )
         raise HTTPException(
             status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
-            detail=str(ve)
+            detail=err_msg,
         )
     except Exception as e:
         logger.exception("Unexpected error in /api/explain/neighbors: %s", e)
@@ -549,10 +563,17 @@ async def explain_features_endpoint(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="Explain features request timed out."
         )
-    except ValueError as ve:
+    except (RuntimeError, ValueError) as err:
+        err_msg = str(err)
+        if "checkpoint" in err_msg.lower() or "artifact" in err_msg.lower():
+            logger.warning("Explanation checkpoint gating rejection: %s", err_msg)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"Explanation service unavailable: {err_msg}",
+            )
         raise HTTPException(
             status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
-            detail=str(ve)
+            detail=err_msg,
         )
     except Exception as e:
         logger.exception("Unexpected error in /api/explain/features: %s", e)
@@ -588,10 +609,17 @@ async def explain_contrast_endpoint(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail="Explain contrast request timed out."
         )
-    except ValueError as ve:
+    except (RuntimeError, ValueError) as err:
+        err_msg = str(err)
+        if "checkpoint" in err_msg.lower() or "artifact" in err_msg.lower():
+            logger.warning("Explanation checkpoint gating rejection: %s", err_msg)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"Explanation service unavailable: {err_msg}",
+            )
         raise HTTPException(
             status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
-            detail=str(ve)
+            detail=err_msg,
         )
     except Exception as e:
         logger.exception("Unexpected error in /api/explain/contrast: %s", e)
@@ -624,10 +652,17 @@ async def get_reference_image(id: int):
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(e),
         )
-    except ValueError as ve:
+    except (RuntimeError, ValueError) as err:
+        err_msg = str(err)
+        if "checkpoint" in err_msg.lower() or "artifact" in err_msg.lower():
+            logger.warning("Reference thumbnail checkpoint gating rejection: %s", err_msg)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail=f"Reference service unavailable: {err_msg}",
+            )
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=str(ve),
+            detail=err_msg,
         )
     except Exception as e:
         logger.exception("Error serving reference thumbnail %s: %s", id, e)

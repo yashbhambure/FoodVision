@@ -17,6 +17,8 @@ import re
 import sys
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 REGISTER_PATH = ROOT_DIR / "backend" / "results" / "numbers_register.json"
 
 # Common UI structural, layout, CSS, and HTTP literals that are not domain performance metrics
@@ -64,6 +66,7 @@ def main():
         for cand in [
             ROOT_DIR / "backend" / "results" / f"{label}.json",
             ROOT_DIR / "backend" / "results" / f"{label}.csv",
+            ROOT_DIR / "backend" / "results" / "pattern_index_v2" / f"{label}.json",
             ROOT_DIR / "scratch" / f"{label}.csv",
             ROOT_DIR / "backend" / f"{label}.pth",
         ]:
@@ -173,6 +176,77 @@ def main():
             sys.exit(1)
     else:
         print("  All scanned metric literals are registered and verified.")
+
+    # 4. Explicit verification of explanation templates and API-facing copy
+    print("\n[4/4] Verifying explanation response templates and API copy against numbers register...")
+
+    from backend.schemas import (
+        ExplainNeighborsResponse,
+        ExplainRegionsResponse,
+        ExplainFeaturesResponse,
+        ExplainContrastResponse,
+        RegionItem,
+    )
+
+    template_checks = []
+
+    # Benchmark qualification text in neighbors endpoint
+    nei_qualification = ExplainNeighborsResponse.model_fields["benchmark_qualification"].default
+    expected_qualification = (
+        "In benchmark tests across 25,250 reference photos, prediction accuracy was 93.5% when nearest "
+        "neighbours agreed with the model, versus 54.0% when they disagreed. This is an internal Food-101 "
+        "benchmark finding, not a universal guarantee for new uploads."
+    )
+    if nei_qualification == expected_qualification:
+        print("  OK   ExplainNeighborsResponse.benchmark_qualification matches")
+    else:
+        template_checks.append("ExplainNeighborsResponse.benchmark_qualification mismatch")
+
+    # Disclaimers
+    reg_disclaimer = ExplainRegionsResponse.model_fields["disclaimer"].default
+    if reg_disclaimer == "Shows the regions that most raised this dish's score. Coarse and not proof of how the model reasons.":
+        print("  OK   ExplainRegionsResponse.disclaimer matches")
+    else:
+        template_checks.append("ExplainRegionsResponse.disclaimer mismatch")
+
+    crop_disclaimer = RegionItem.model_fields["crop_disclaimer"].default
+    if crop_disclaimer == "region only; small crops are blurry after enlargement":
+        print("  OK   RegionItem.crop_disclaimer matches")
+    else:
+        template_checks.append("RegionItem.crop_disclaimer mismatch")
+
+    feat_disclaimer = ExplainFeaturesResponse.model_fields["disclaimer"].default
+    if feat_disclaimer == "Features are learned automatically and may respond to several kinds of patterns.":
+        print("  OK   ExplainFeaturesResponse.disclaimer matches")
+    else:
+        template_checks.append("ExplainFeaturesResponse.disclaimer mismatch")
+
+    contrast_disclaimer = ExplainContrastResponse.model_fields["disclaimer"].default
+    if contrast_disclaimer == "Contrasts the visual regions and learned features that distinguish the predicted dish from the alternative.":
+        print("  OK   ExplainContrastResponse.disclaimer matches")
+    else:
+        template_checks.append("ExplainContrastResponse.disclaimer mismatch")
+
+    # Verify that the numbers in the neighbor qualification match the register entries
+    reg_by_id = {e["id"]: e for e in register.get("entries", [])}
+    if "explain_neighbor_agree_acc" in reg_by_id:
+        expected_agree_str = reg_by_id["explain_neighbor_agree_acc"]["formatted_display"]
+        assert expected_agree_str in nei_qualification, f"Expected {expected_agree_str} in neighbor qualification"
+        print(f"  OK   {expected_agree_str} in neighbor qualification verified")
+
+    if "explain_neighbor_disagree_acc" in reg_by_id:
+        expected_disagree_str = reg_by_id["explain_neighbor_disagree_acc"]["formatted_display"]
+        assert expected_disagree_str in nei_qualification, f"Expected {expected_disagree_str} in neighbor qualification"
+        print(f"  OK   {expected_disagree_str} in neighbor qualification verified")
+
+    if "explain_reference_sample_size" in reg_by_id:
+        expected_sample_str = reg_by_id["explain_reference_sample_size"]["formatted_display"]
+        assert expected_sample_str in nei_qualification, f"Expected {expected_sample_str} in neighbor qualification"
+        print(f"  OK   {expected_sample_str} sample size in neighbor qualification verified")
+
+    if template_checks:
+        print(f"ERROR: {len(template_checks)} template checks failed!")
+        sys.exit(1)
 
     print("\nSUCCESS: All published numbers registered and verified against source hashes.")
 

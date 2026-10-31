@@ -31,6 +31,7 @@ from backend.explain import (
 )
 from backend.reliability import (
     CalibrationRegistry,
+    EXPECTED_CHECKPOINT_SHA256,
     compute_file_sha256,
     generate_reliability_string,
 )
@@ -546,6 +547,12 @@ class FoodVisionEngine:
         if not self.is_loaded or self.model is None:
             raise RuntimeError("Model is not initialized. Please call load() first.")
 
+        if not self.checkpoint_sha256 or self.checkpoint_sha256 != EXPECTED_CHECKPOINT_SHA256:
+            raise RuntimeError(
+                f"Active model checkpoint SHA-256 does not match verified checkpoint: "
+                f"active='{self.checkpoint_sha256}', expected='{EXPECTED_CHECKPOINT_SHA256}'."
+            )
+
         # 1. Inspect and validate image
         try:
             Image.MAX_IMAGE_PIXELS = config.MAX_IMAGE_PIXELS
@@ -599,6 +606,12 @@ class FoodVisionEngine:
         if not self.is_loaded or self.model is None:
             raise RuntimeError("Model is not initialized. Please call load() first.")
 
+        if not self.checkpoint_sha256 or self.checkpoint_sha256 != EXPECTED_CHECKPOINT_SHA256:
+            raise RuntimeError(
+                f"Active model checkpoint SHA-256 does not match verified checkpoint: "
+                f"active='{self.checkpoint_sha256}', expected='{EXPECTED_CHECKPOINT_SHA256}'."
+            )
+
         try:
             Image.MAX_IMAGE_PIXELS = config.MAX_IMAGE_PIXELS
             stream = io.BytesIO(image_bytes)
@@ -621,16 +634,44 @@ class FoodVisionEngine:
                 emb_np = emb_np / norm
             return emb_np
 
+    def _verify_explanation_checkpoint_gating(self, artifact_name: str, meta: Dict[str, Any]) -> None:
+        """Validates that offline explanation artifact metadata matches the active model checkpoint hash."""
+        if not self.checkpoint_sha256:
+            raise RuntimeError("Model checkpoint SHA-256 is uninitialized. Call load() first.")
+
+        if not meta or "checkpoint_sha256" not in meta:
+            raise ValueError(f"Missing 'checkpoint_sha256' in explanation artifact metadata for {artifact_name}.")
+
+        artifact_sha = str(meta.get("checkpoint_sha256", "")).strip().lower()
+        active_sha = str(self.checkpoint_sha256).strip().lower()
+
+        if artifact_sha != active_sha or active_sha != EXPECTED_CHECKPOINT_SHA256:
+            raise RuntimeError(
+                f"Explanation artifact checkpoint SHA-256 mismatch for {artifact_name}: "
+                f"artifact was built for '{artifact_sha}', but active checkpoint is '{active_sha}'."
+            )
+
     def _get_pattern_index(self) -> Dict[str, Any]:
         if self._pattern_index is None:
             p = config.BACKEND_DIR / "results" / "pattern_index_v2" / "feature_exemplars.json"
             if not p.is_file():
                 raise FileNotFoundError(f"Pattern index feature_exemplars.json not found at {p}")
             with open(str(p), "r", encoding="utf-8") as f:
-                self._pattern_index = json.load(f)
+                data = json.load(f)
+            self._verify_explanation_checkpoint_gating("feature_exemplars.json", data.get("metadata", {}))
+            self._pattern_index = data
+        else:
+            self._verify_explanation_checkpoint_gating("feature_exemplars.json", self._pattern_index.get("metadata", {}))
         return self._pattern_index
 
     def _get_test_embeddings_norm(self) -> Tuple[np.ndarray, np.ndarray]:
+        meta_path = config.BACKEND_DIR / "results" / "features_v2" / "metadata.json"
+        if not meta_path.is_file():
+            raise FileNotFoundError(f"Features metadata not found at {meta_path}")
+        with open(str(meta_path), "r", encoding="utf-8") as f:
+            meta = json.load(f)
+        self._verify_explanation_checkpoint_gating("features_v2/metadata.json", meta)
+
         if self._test_embeddings_norm is None or self._test_labels is None:
             emb_path = config.BACKEND_DIR / "results" / "features_v2" / "test_embeddings.npy"
             lbl_path = config.BACKEND_DIR / "results" / "features_v2" / "test_labels.npy"
@@ -654,6 +695,12 @@ class FoodVisionEngine:
         """
         if not self.is_loaded or self.model is None:
             raise RuntimeError("Model is not initialized. Please call load() first.")
+
+        if not self.checkpoint_sha256 or self.checkpoint_sha256 != EXPECTED_CHECKPOINT_SHA256:
+            raise RuntimeError(
+                f"Active model checkpoint SHA-256 does not match verified checkpoint: "
+                f"active='{self.checkpoint_sha256}', expected='{EXPECTED_CHECKPOINT_SHA256}'."
+            )
 
         t0 = time.perf_counter()
         try:
@@ -771,6 +818,12 @@ class FoodVisionEngine:
         if not self.is_loaded or self.model is None:
             raise RuntimeError("Model is not initialized. Please call load() first.")
 
+        if not self.checkpoint_sha256 or self.checkpoint_sha256 != EXPECTED_CHECKPOINT_SHA256:
+            raise RuntimeError(
+                f"Active model checkpoint SHA-256 does not match verified checkpoint: "
+                f"active='{self.checkpoint_sha256}', expected='{EXPECTED_CHECKPOINT_SHA256}'."
+            )
+
         t0 = time.perf_counter()
         try:
             Image.MAX_IMAGE_PIXELS = config.MAX_IMAGE_PIXELS
@@ -880,6 +933,12 @@ class FoodVisionEngine:
         """
         if not self.is_loaded or self.model is None:
             raise RuntimeError("Model is not initialized. Please call load() first.")
+
+        if not self.checkpoint_sha256 or self.checkpoint_sha256 != EXPECTED_CHECKPOINT_SHA256:
+            raise RuntimeError(
+                f"Active model checkpoint SHA-256 does not match verified checkpoint: "
+                f"active='{self.checkpoint_sha256}', expected='{EXPECTED_CHECKPOINT_SHA256}'."
+            )
 
         t0 = time.perf_counter()
         try:
@@ -993,6 +1052,12 @@ class FoodVisionEngine:
         """
         if not self.is_loaded or self.model is None:
             raise RuntimeError("Model is not initialized. Please call load() first.")
+
+        if not self.checkpoint_sha256 or self.checkpoint_sha256 != EXPECTED_CHECKPOINT_SHA256:
+            raise RuntimeError(
+                f"Active model checkpoint SHA-256 does not match verified checkpoint: "
+                f"active='{self.checkpoint_sha256}', expected='{EXPECTED_CHECKPOINT_SHA256}'."
+            )
 
         t0 = time.perf_counter()
         try:
