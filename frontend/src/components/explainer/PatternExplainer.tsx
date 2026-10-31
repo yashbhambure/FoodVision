@@ -255,7 +255,7 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
           Pattern Explainer Standby
         </h3>
         <p className="text-xs text-[var(--color-text-2)] font-mono max-w-md mx-auto">
-          Upload or select a food photo above to inspect cell-level Grad-CAM attribution, nearest benchmark exemplars, latent feature channels, and alternative class discrimination.
+          Upload or select a food photo above to inspect cell-level Grad-CAM attribution, nearest benchmark reference examples, latent feature channels, and alternative class discrimination.
         </p>
       </div>
     );
@@ -407,3 +407,4 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
     </div>
   );
 };
+

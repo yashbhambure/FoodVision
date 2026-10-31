@@ -294,7 +294,7 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
                       </span>
                     </div>
                     <span className="text-[10px] text-[var(--color-text-3)] block mt-0.5">
-                      Top Class: {feat.top_class} ({feat.purity_percentage} purity)
+                      Top Benchmark Category: {feat.top_class} ({feat.purity_percentage} of top-50 examples)
                     </span>
                   </div>
                 ))}
@@ -325,7 +325,7 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
                       </span>
                     </div>
                     <span className="text-[10px] text-[var(--color-text-3)] block mt-0.5">
-                      Top Class: {feat.top_class} ({feat.purity_percentage} purity)
+                      Top Benchmark Category: {feat.top_class} ({feat.purity_percentage} of top-50 examples)
                     </span>
                   </div>
                 ))}
@@ -345,3 +345,4 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
     </div>
   );
 };
+

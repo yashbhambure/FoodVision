@@ -77,7 +77,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
                       </span>
                     </div>
                     <p className="text-xs text-[var(--color-text-3)] font-mono mt-0.5">
-                      Top Activating Category: <strong className="text-[var(--color-text-2)]">{feature.top_class}</strong> ({feature.purity_percentage} class purity)
+                      Top Activating Category: <strong className="text-[var(--color-text-2)]">{feature.top_class}</strong> ({feature.purity_percentage} purity across top-50 benchmark reference examples; indicates category prevalence, not prediction confidence)
                     </p>
                   </div>
                 </div>
@@ -101,7 +101,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
                   {/* Benchmark Exemplar Photos */}
                   <div>
                     <h5 className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-3)] mb-2.5">
-                      Top Benchmark Training/Test Exemplars for Channel {feature.feature_idx}
+                      Top Benchmark Reference Examples for Channel {feature.feature_idx}
                     </h5>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -118,7 +118,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
                             <div className="relative aspect-square w-full rounded-lg overflow-hidden bg-black/30 mb-2">
                               <img
                                 src={thumbUrl}
-                                alt={`Exemplar ${ex.class_name}`}
+                                alt={`Benchmark reference example ${ex.class_name}`}
                                 loading="lazy"
                                 className="w-full h-full object-cover"
                                 onError={(e) => {
@@ -126,7 +126,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
                                 }}
                               />
                               <span className="absolute top-1 left-1 px-1 py-0.5 rounded text-[9px] font-mono bg-black/80 text-white/90">
-                                Ex #{exIdx + 1}
+                                Ref #{exIdx + 1}
                               </span>
                             </div>
 
@@ -146,7 +146,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
                   {feature.class_distribution_top50 && feature.class_distribution_top50.length > 0 && (
                     <div className="p-3.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)]">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-3)] block mb-2">
-                        Class Distribution Among Top Activating Benchmark Samples
+                        Class Distribution Across Top-50 Benchmark Reference Examples
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {feature.class_distribution_top50.slice(0, 5).map((dist) => (
@@ -177,3 +177,4 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
     </div>
   );
 };
+

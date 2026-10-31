@@ -1,0 +1,110 @@
+[
+  {
+    "filename": "f3_05_neighbors_populated_dark_1440px_corrected.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Reference Neighbors",
+    "ui_state": "Corrected Benchmark Qualification Copy",
+    "size_bytes": 428417,
+    "last_write_time": "2026-10-31T15:26:13.128Z"
+  },
+  {
+    "filename": "f3_06_features_populated_dark_1440px_corrected.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Feature Patterns",
+    "ui_state": "Corrected Provenance Copy & Top-50 Purity Basis",
+    "size_bytes": 429612,
+    "last_write_time": "2026-10-31T15:26:14.871Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_dark_1440px_corrected.png",
+    "theme": "dark",
+    "viewport": "1440px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Corrected Benchmark Reference Basis",
+    "size_bytes": 423430,
+    "last_write_time": "2026-10-31T15:26:18.253Z"
+  },
+  {
+    "filename": "f3_05_neighbors_populated_dark_390px_corrected.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Reference Neighbors",
+    "ui_state": "Corrected Benchmark Qualification Copy",
+    "size_bytes": 141582,
+    "last_write_time": "2026-10-31T15:26:24.624Z"
+  },
+  {
+    "filename": "f3_06_features_populated_dark_390px_corrected.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Feature Patterns",
+    "ui_state": "Corrected Provenance Copy & Top-50 Purity Basis",
+    "size_bytes": 140820,
+    "last_write_time": "2026-10-31T15:26:26.274Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_dark_390px_corrected.png",
+    "theme": "dark",
+    "viewport": "390px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Corrected Benchmark Reference Basis",
+    "size_bytes": 137833,
+    "last_write_time": "2026-10-31T15:26:29.532Z"
+  },
+  {
+    "filename": "f3_05_neighbors_populated_light_1440px_corrected.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Reference Neighbors",
+    "ui_state": "Corrected Benchmark Qualification Copy",
+    "size_bytes": 480418,
+    "last_write_time": "2026-10-31T15:26:36.128Z"
+  },
+  {
+    "filename": "f3_06_features_populated_light_1440px_corrected.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Feature Patterns",
+    "ui_state": "Corrected Provenance Copy & Top-50 Purity Basis",
+    "size_bytes": 484399,
+    "last_write_time": "2026-10-31T15:26:37.927Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_light_1440px_corrected.png",
+    "theme": "light",
+    "viewport": "1440px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Corrected Benchmark Reference Basis",
+    "size_bytes": 481657,
+    "last_write_time": "2026-10-31T15:26:41.311Z"
+  },
+  {
+    "filename": "f3_05_neighbors_populated_light_390px_corrected.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Reference Neighbors",
+    "ui_state": "Corrected Benchmark Qualification Copy",
+    "size_bytes": 143838,
+    "last_write_time": "2026-10-31T15:26:47.723Z"
+  },
+  {
+    "filename": "f3_06_features_populated_light_390px_corrected.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Feature Patterns",
+    "ui_state": "Corrected Provenance Copy & Top-50 Purity Basis",
+    "size_bytes": 142883,
+    "last_write_time": "2026-10-31T15:26:49.362Z"
+  },
+  {
+    "filename": "f3_08_contrast_populated_light_390px_corrected.png",
+    "theme": "light",
+    "viewport": "390px",
+    "section": "Contrast vs Alternative",
+    "ui_state": "Corrected Benchmark Reference Basis",
+    "size_bytes": 143779,
+    "last_write_time": "2026-10-31T15:26:52.585Z"
+  }
+]
