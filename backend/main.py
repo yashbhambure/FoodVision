@@ -1,7 +1,7 @@
 """
 backend/main.py
 ===============
-Production-hardened FastAPI application for FoodVision AI.
+Production-hardened FastAPI application for FoodVision.
 Serves prediction API endpoints, health monitoring, model metadata,
 and verified benchmark analytics with bounded concurrency and timeouts.
 """
@@ -15,11 +15,12 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 import json
+import random
 import sys
 
 # Ensure project root is in sys.path when executed directly
@@ -39,6 +40,10 @@ from backend.schemas import (
     BenchmarkResponse,
     ConfusionResponse,
     DeleteDishResponse,
+    ExplainContrastResponse,
+    ExplainFeaturesResponse,
+    ExplainNeighborsResponse,
+    ExplainRegionsResponse,
     ExplainResponse,
     ExportDishesResponse,
     HealthResponse,
@@ -47,6 +52,7 @@ from backend.schemas import (
     ModelInfoResponse,
     PatchDishRequest,
     PredictionResponse,
+    RandomTestSampleResponse,
     TaughtDishItem,
     TaughtDishListResponse,
     TeachDishResponse,
@@ -62,15 +68,15 @@ inference_semaphore = asyncio.Semaphore(config.MAX_CONCURRENT_INFERENCES)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Initializes PyTorch checkpoint once during application startup."""
-    logger.info("Initializing FoodVision AI Model Engine...")
+    logger.info("Initializing FoodVision Model Engine...")
     engine.load()
     logger.info("Engine Ready: %s on %s with %d classes.", engine.arch_name, engine.device, len(engine.classes))
     yield
-    logger.info("Shutting down FoodVision AI Model Engine.")
+    logger.info("Shutting down FoodVision Model Engine.")
 
 
 app = FastAPI(
-    title="FoodVision AI — Neural Gastronomy Intelligence API",
+    title="FoodVision",
     description="Deep Learning Food Recognition & Nutritional Energy Estimation API",
     version="2.0.0",
     lifespan=lifespan,
@@ -164,7 +170,7 @@ async def predict_food_image(
         )
     except ValueError as ve:
         raise HTTPException(
-            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY),
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
             detail=f"Unprocessable image: {ve}"
         )
     except Exception as e:
@@ -211,6 +217,81 @@ async def get_metrics():
 async def get_benchmarks():
     """Returns verified diagnostic evaluation metrics and per-class analytics (legacy)."""
     return engine.get_benchmarks()
+
+
+_TEST_CACHE = None
+
+def _get_test_samples_cache():
+    global _TEST_CACHE
+    if _TEST_CACHE is not None:
+        return _TEST_CACHE
+    try:
+        import numpy as np
+        files_p = config.BACKEND_DIR / "results" / "features_v2" / "test_files.json"
+        labels_p = config.BACKEND_DIR / "results" / "features_v2" / "test_labels.npy"
+        logits_p = config.BACKEND_DIR / "results" / "features_v2" / "test_logits.npy"
+        conf_p = config.BACKEND_DIR / "results" / "confusion_v2.json"
+
+        with open(files_p, "r", encoding="utf-8") as f:
+            files = json.load(f)
+        labels = np.load(labels_p)
+        logits = np.load(logits_p)
+        with open(conf_p, "r", encoding="utf-8") as f:
+            classes = json.load(f)["classes"]
+
+        preds = np.argmax(logits, axis=-1)
+        exp_l = np.exp(logits - np.max(logits, axis=-1, keepdims=True))
+        confs = np.max(exp_l / np.sum(exp_l, axis=-1, keepdims=True), axis=-1)
+
+        _TEST_CACHE = (files, labels, preds, confs, classes)
+        return _TEST_CACHE
+    except Exception as e:
+        logger.warning("Could not load test sample cache: %s", e)
+        return None
+
+
+@app.get("/api/random-test-sample", response_model=RandomTestSampleResponse)
+async def get_random_test_sample(seed: Optional[int] = None, index: Optional[int] = None):
+    """
+    Draws a random test sample from all 25,250 official Food-101 test images.
+    Returns the true class, prediction, and correctness status without cherry-picking.
+    """
+    cache = _get_test_samples_cache()
+    if cache is None:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Test features cache unavailable."
+        )
+    files, labels, preds, confs, classes = cache
+    n_total = len(files)
+
+    if index is not None and 0 <= index < n_total:
+        idx = index
+    elif seed is not None:
+        rng = random.Random(seed)
+        idx = rng.randint(0, n_total - 1)
+    else:
+        idx = random.randint(0, n_total - 1)
+
+    rel_p = files[idx]
+    raw_true = classes[labels[idx]]
+    raw_pred = classes[preds[idx]]
+    conf_val = float(confs[idx])
+    is_correct = bool(raw_true == raw_pred)
+
+    def pretty(name: str) -> str:
+        return name.replace("_", " ").title()
+
+    return RandomTestSampleResponse(
+        index=idx,
+        image_rel_path=rel_p,
+        true_class=pretty(raw_true),
+        predicted_class=pretty(raw_pred),
+        confidence=round(conf_val, 4),
+        confidence_pct=f"{conf_val * 100:.1f}%",
+        is_correct=is_correct,
+        status_label="Correct (Matched)" if is_correct else "Incorrect (Misclassified)",
+    )
 
 
 CONFUSION_MATRIX_PATH = config.BACKEND_DIR / "confusion_matrix.png"
@@ -298,7 +379,7 @@ async def explain_food_image(
 
     if len(contents) > config.MAX_UPLOAD_SIZE_BYTES:
         raise HTTPException(
-            status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", status.HTTP_413_REQUEST_ENTITY_TOO_LARGE),
+            status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", 413),
             detail=f"Uploaded file exceeds {config.MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB limit."
         )
 
@@ -320,7 +401,7 @@ async def explain_food_image(
         )
     except ValueError as ve:
         raise HTTPException(
-            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY),
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
             detail=str(ve)
         )
     except Exception as e:
@@ -328,6 +409,231 @@ async def explain_food_image(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Internal error while generating Grad-CAM explanation."
+        )
+
+
+async def _validate_and_read_image_upload(file: UploadFile) -> bytes:
+    """Shared validator for image uploads: validates filename, MIME/extension, size, and returns bytes."""
+    if not file.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No filename provided in upload request."
+        )
+
+    valid_content_types = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
+    valid_extensions = {".jpg", ".jpeg", ".png", ".webp"}
+    if file.content_type and file.content_type.lower() not in valid_content_types:
+        ext = os.path.splitext(file.filename or "")[1].lower()
+        if ext not in valid_extensions:
+            raise HTTPException(
+                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                detail=f"Unsupported format '{file.content_type}'. Upload JPEG, PNG, or WebP."
+            )
+
+    try:
+        contents = await file.read()
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Error reading uploaded file."
+        )
+
+    if len(contents) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded file is empty (0 bytes)."
+        )
+
+    if len(contents) > config.MAX_UPLOAD_SIZE_BYTES:
+        raise HTTPException(
+            status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", 413),
+            detail=f"Uploaded file exceeds {config.MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB limit."
+        )
+
+    return contents
+
+
+@app.post("/api/explain/regions", response_model=ExplainRegionsResponse)
+async def explain_regions_endpoint(
+    file: UploadFile = File(..., description="Uploaded food photo (JPEG, PNG, WEBP)"),
+    target_class_idx: Optional[int] = Form(None, description="Optional class index to explain"),
+):
+    """
+    Computes connected salient Grad-CAM regions, normalized bounding boxes,
+    region-only crop predictions, and top-region masking with ablated predictions.
+    """
+    contents = await _validate_and_read_image_upload(file)
+    try:
+        async with inference_semaphore:
+            return await asyncio.wait_for(
+                run_in_threadpool(
+                    engine.explain_regions,
+                    contents,
+                    target_class_idx=target_class_idx,
+                ),
+                timeout=config.INFERENCE_TIMEOUT_SECONDS * 2,
+            )
+    except asyncio.TimeoutError:
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="Explain regions request timed out."
+        )
+    except ValueError as ve:
+        raise HTTPException(
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
+            detail=str(ve)
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /api/explain/regions: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while computing salient regions."
+        )
+
+
+@app.post("/api/explain/neighbors", response_model=ExplainNeighborsResponse)
+async def explain_neighbors_endpoint(
+    file: UploadFile = File(..., description="Uploaded food photo (JPEG, PNG, WEBP)"),
+):
+    """
+    Computes query embedding and finds top-5 nearest benchmark reference images
+    with cosine similarity scores and vote distribution.
+    """
+    contents = await _validate_and_read_image_upload(file)
+    try:
+        async with inference_semaphore:
+            return await asyncio.wait_for(
+                run_in_threadpool(engine.explain_neighbors, contents),
+                timeout=config.INFERENCE_TIMEOUT_SECONDS * 2,
+            )
+    except asyncio.TimeoutError:
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="Explain neighbors request timed out."
+        )
+    except ValueError as ve:
+        raise HTTPException(
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
+            detail=str(ve)
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /api/explain/neighbors: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while computing nearest neighbors."
+        )
+
+
+@app.post("/api/explain/features", response_model=ExplainFeaturesResponse)
+async def explain_features_endpoint(
+    file: UploadFile = File(..., description="Uploaded food photo (JPEG, PNG, WEBP)"),
+    target_class_idx: Optional[int] = Form(None, description="Optional class index to explain"),
+):
+    """
+    Computes top-6 positive classifier-feature contributions (W_cj * e_j)
+    with feature purities and exemplar reference images.
+    """
+    contents = await _validate_and_read_image_upload(file)
+    try:
+        async with inference_semaphore:
+            return await asyncio.wait_for(
+                run_in_threadpool(
+                    engine.explain_features,
+                    contents,
+                    target_class_idx=target_class_idx,
+                ),
+                timeout=config.INFERENCE_TIMEOUT_SECONDS * 2,
+            )
+    except asyncio.TimeoutError:
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="Explain features request timed out."
+        )
+    except ValueError as ve:
+        raise HTTPException(
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
+            detail=str(ve)
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /api/explain/features: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while computing learned features."
+        )
+
+
+@app.post("/api/explain/contrast", response_model=ExplainContrastResponse)
+async def explain_contrast_endpoint(
+    file: UploadFile = File(..., description="Uploaded food photo (JPEG, PNG, WEBP)"),
+    alternative_class_idx: int = Form(..., description="Alternative class index to contrast against"),
+    target_class_idx: Optional[int] = Form(None, description="Optional target class index (defaults to top model prediction)"),
+):
+    """
+    Contrasts visual regions and learned features between target and alternative class.
+    """
+    contents = await _validate_and_read_image_upload(file)
+    try:
+        async with inference_semaphore:
+            return await asyncio.wait_for(
+                run_in_threadpool(
+                    engine.explain_contrast,
+                    contents,
+                    alternative_class_idx=alternative_class_idx,
+                    target_class_idx=target_class_idx,
+                ),
+                timeout=config.INFERENCE_TIMEOUT_SECONDS * 2,
+            )
+    except asyncio.TimeoutError:
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="Explain contrast request timed out."
+        )
+    except ValueError as ve:
+        raise HTTPException(
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
+            detail=str(ve)
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /api/explain/contrast: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while computing contrast explanation."
+        )
+
+
+@app.get("/api/reference/{id}")
+async def get_reference_image(id: int):
+    """
+    Serves 128x128 thumbnail for benchmark reference image ID in range [0, 25249].
+    Local only, strict integer indexing to prevent path traversal.
+    """
+    if id < 0 or id >= 25250:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Reference image ID {id} not found (must be in [0, 25249])."
+        )
+    try:
+        thumb_bytes = await run_in_threadpool(engine.get_reference_thumbnail_bytes, id)
+        return Response(
+            content=thumb_bytes,
+            media_type="image/jpeg",
+            headers={"Cache-Control": "public, max-age=86400, immutable"},
+        )
+    except (FileNotFoundError, KeyError) as e:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(e),
+        )
+    except ValueError as ve:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(ve),
+        )
+    except Exception as e:
+        logger.exception("Error serving reference thumbnail %s: %s", id, e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while serving reference thumbnail."
         )
 
 
@@ -411,7 +717,7 @@ async def teach_custom_dish(
             embeddings.append(emb)
         except Exception as e:
             raise HTTPException(
-                status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY),
+                status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
                 detail=f"Invalid image file {f.filename}: {e}"
             )
 
@@ -527,7 +833,7 @@ async def add_examples_to_taught_dish(
             embeddings.append(emb)
         except Exception as e:
             raise HTTPException(
-                status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY),
+                status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
                 detail=f"Invalid image file {f.filename}: {e}"
             )
 
@@ -595,7 +901,7 @@ async def import_dishes(payload: dict = Body(...)):
         return ImportDishesResponse(**result)
     except ValueError as ve:
         raise HTTPException(
-            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY),
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
             detail=str(ve)
         )
 

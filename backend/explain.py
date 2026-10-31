@@ -261,3 +261,224 @@ def mask_cells_by_order(
         raise ValueError(f"Unsupported mask_mode '{mask_mode}'. Supported: 'zero', 'blur', 'black'")
 
     return x_masked
+
+
+def extract_connected_regions(
+    cam: np.ndarray,
+    threshold: float = 0.05,
+    max_regions: int = 3,
+) -> list[dict]:
+    """
+    Extracts up to max_regions 4-connected salient regions from a 2D Grad-CAM heatmap.
+    Each region contains normalized bounding box [ymin, xmin, ymax, xmax], area share,
+    location word from a 3x3 grid, and cell coordinates.
+    """
+    h, w = cam.shape
+    visited = np.zeros((h, w), dtype=bool)
+    regions = []
+
+    for r in range(h):
+        for c in range(w):
+            if cam[r, c] >= threshold and not visited[r, c]:
+                comp = []
+                q = [(r, c)]
+                visited[r, c] = True
+                while q:
+                    cr, cc = q.pop(0)
+                    comp.append((cr, cc))
+                    for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                        nr, nc = cr + dr, cc + dc
+                        if 0 <= nr < h and 0 <= nc < w:
+                            if cam[nr, nc] >= threshold and not visited[nr, nc]:
+                                visited[nr, nc] = True
+                                q.append((nr, nc))
+                sum_inf = float(sum(cam[cr, cc] for cr, cc in comp))
+                regions.append((sum_inf, comp))
+
+    regions.sort(key=lambda item: item[0], reverse=True)
+
+    # Fallback to highest single cell if no cells meet threshold
+    if not regions:
+        r_max, c_max = np.unravel_index(np.argmax(cam), cam.shape)
+        regions = [(float(cam[r_max, c_max]), [(int(r_max), int(c_max))])]
+
+    extracted = []
+    for reg_id, (sum_inf, comp) in enumerate(regions[:max_regions], 1):
+        cell_count = len(comp)
+        area_share = cell_count / float(h * w)
+
+        rmin = min(r for r, c in comp)
+        rmax = max(r for r, c in comp)
+        cmin = min(c for r, c in comp)
+        cmax = max(c for r, c in comp)
+
+        bbox = [
+            round(rmin / float(h), 4),
+            round(cmin / float(w), 4),
+            round((rmax + 1) / float(h), 4),
+            round((cmax + 1) / float(w), 4),
+        ]
+
+        # Centroid on 3x3 grid
+        cr = sum(r for r, c in comp) / float(cell_count)
+        cc = sum(c for r, c in comp) / float(cell_count)
+
+        if cr < 2.33:
+            v_word = "upper"
+        elif cr > 4.66:
+            v_word = "lower"
+        else:
+            v_word = "middle"
+
+        if cc < 2.33:
+            h_word = "left"
+        elif cc > 4.66:
+            h_word = "right"
+        else:
+            h_word = "center"
+
+        if v_word == "middle" and h_word == "center":
+            loc_word = "center"
+        elif v_word == "middle":
+            loc_word = f"{h_word}"
+        elif h_word == "center":
+            loc_word = f"{v_word} center"
+        else:
+            loc_word = f"{v_word} {h_word}"
+
+        extracted.append({
+            "id": reg_id,
+            "cells": comp,
+            "cell_count": cell_count,
+            "area_share": round(area_share, 4),
+            "area_percentage": f"{area_share * 100:.1f}%",
+            "location_word": loc_word,
+            "bbox": bbox,
+            "sum_influence": round(sum_inf, 4),
+        })
+
+    return extracted
+
+
+def classify_region_crop(
+    model: nn.Module,
+    x: torch.Tensor,
+    bbox: list[float],
+    classes: list[str],
+) -> list[dict]:
+    """
+    Crops region bounding box from normalized image tensor x, resizes back to 224x224,
+    and returns top 3 predictions with label 'region only; small crops are blurry after enlargement'.
+    """
+    _, _, H, W = x.shape
+    r0 = int(round(bbox[0] * H))
+    r1 = max(r0 + 1, int(round(bbox[2] * H)))
+    c0 = int(round(bbox[1] * W))
+    c1 = max(c0 + 1, int(round(bbox[3] * W)))
+
+    crop = x[:, :, r0:r1, c0:c1]
+    crop_resized = F.interpolate(crop, size=(224, 224), mode="bilinear", align_corners=False)
+
+    with torch.no_grad():
+        logits = model(crop_resized)
+        probs = F.softmax(logits, dim=-1)[0]
+        top3_vals, top3_idxs = torch.topk(probs, 3)
+
+    results = []
+    for rank, (val, idx) in enumerate(zip(top3_vals, top3_idxs), 1):
+        c_idx = int(idx.item())
+        c_prob = float(val.item())
+        raw_name = classes[c_idx]
+        pretty_name = raw_name.replace("_", " ").title()
+        results.append({
+            "rank": rank,
+            "class_name": pretty_name,
+            "raw_class": raw_name,
+            "confidence": round(c_prob, 4),
+            "percentage": f"{c_prob * 100:.1f}%",
+        })
+
+    return results
+
+
+def mask_region_and_predict(
+    model: nn.Module,
+    x: torch.Tensor,
+    region_cells: list[tuple[int, int]],
+    target_class_idx: int,
+    classes: list[str],
+    original_confidence: float,
+) -> dict:
+    """
+    Masks cells of top region with 0.0 in normalized space, performs forward pass,
+    and calculates confidence drop and new top-3 predictions.
+    """
+    mask_flat = np.zeros(49, dtype=bool)
+    for r, c in region_cells:
+        mask_flat[r * 7 + c] = True
+    mask_2d = mask_flat.reshape(7, 7)
+
+    mask_tensor = torch.from_numpy(mask_2d).unsqueeze(0).unsqueeze(0).float().to(x.device)
+    mask_upsampled = F.interpolate(mask_tensor, size=(224, 224), mode="nearest")[0]
+    mask_3ch = mask_upsampled.bool().repeat(3, 1, 1).unsqueeze(0)
+
+    x_masked = x.clone()
+    x_masked[mask_3ch] = 0.0
+
+    with torch.no_grad():
+        logits = model(x_masked)
+        probs = F.softmax(logits, dim=-1)[0]
+        new_conf = float(probs[target_class_idx].item())
+        new_pred_idx = int(torch.argmax(probs).item())
+        top3_vals, top3_idxs = torch.topk(probs, 3)
+
+    new_top3 = []
+    for rank, (val, idx) in enumerate(zip(top3_vals, top3_idxs), 1):
+        c_idx = int(idx.item())
+        c_prob = float(val.item())
+        raw_name = classes[c_idx]
+        new_top3.append({
+            "rank": rank,
+            "class_name": raw_name.replace("_", " ").title(),
+            "raw_class": raw_name,
+            "confidence": round(c_prob, 4),
+            "percentage": f"{c_prob * 100:.1f}%",
+        })
+
+    prob_drop = (original_confidence - new_conf) * 100.0
+    orig_raw = classes[target_class_idx]
+
+    return {
+        "original_predicted_class": orig_raw.replace("_", " ").title(),
+        "original_confidence": round(original_confidence, 4),
+        "new_confidence": round(new_conf, 4),
+        "probability_drop_pp": round(prob_drop, 2),
+        "probability_drop_percentage": f"{prob_drop:+.1f} pp",
+        "new_predicted_class": classes[new_pred_idx].replace("_", " ").title(),
+        "is_prediction_flipped": bool(new_pred_idx != target_class_idx),
+        "new_top3": new_top3,
+    }
+
+
+def compute_contrast_gradcam(
+    model: nn.Module,
+    x: torch.Tensor,
+    target_class_idx: int,
+    alt_class_idx: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Computes separate Grad-CAM heatmaps for target and alternative classes,
+    plus a ReLU differential contrast map: ReLU(CAM_target - CAM_alt).
+    """
+    cam_target = compute_gradcam(model, x, target_class_idx, layer_name="features[7]")
+    cam_alt = compute_gradcam(model, x, alt_class_idx, layer_name="features[7]")
+
+    diff = np.maximum(0.0, cam_target - cam_alt)
+    max_d = float(np.max(diff))
+    if max_d > 0.0:
+        diff_norm = diff / max_d
+    else:
+        diff_norm = np.zeros_like(diff)
+
+    return cam_target, cam_alt, diff_norm.astype(np.float32)
+

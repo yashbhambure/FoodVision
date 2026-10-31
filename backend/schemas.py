@@ -109,6 +109,7 @@ class ModelInfoResponse(BaseModel):
     active_preprocess: str = "A"
     checkpoint_file: str
     checkpoint_size_mb: float
+    checkpoint_size_display: Optional[str] = None
     parameter_count: int
     device: str = "cpu"
     stages: list[ModelStageInfo] = []
@@ -183,6 +184,138 @@ class ExplainResponse(BaseModel):
     latency_ms: float = Field(..., description="Execution latency of Grad-CAM extraction in milliseconds")
 
 
+class RegionItem(BaseModel):
+    id: int
+    cell_count: int
+    area_share: float
+    area_percentage: str
+    location_word: str
+    bbox: list[float]  # [ymin, xmin, ymax, xmax] in [0, 1]
+    sum_influence: float
+    crop_top3: list[PredictionItem]
+    crop_disclaimer: str = "region only; small crops are blurry after enlargement"
+
+
+class AblatedPredictionInfo(BaseModel):
+    hidden_region_id: int
+    area_percentage: str
+    original_predicted_class: str
+    original_confidence: float
+    new_confidence: float
+    probability_drop_pp: float
+    probability_drop_percentage: str
+    new_predicted_class: str
+    is_prediction_flipped: bool
+    new_top3: list[PredictionItem]
+
+
+class ExplainRegionsResponse(BaseModel):
+    success: bool = True
+    target_class: str
+    raw_class: str
+    target_class_idx: int
+    grid_size: list[int] = [7, 7]
+    heatmap: list[list[float]]
+    regions: list[RegionItem]
+    ablated_prediction: Optional[AblatedPredictionInfo] = None
+    disclaimer: str = (
+        "Shows the regions that most raised this dish's score. Coarse and not proof of how the model reasons."
+    )
+    latency_ms: float
+
+
+class NeighborItem(BaseModel):
+    id: int
+    class_name: str
+    raw_class: str
+    similarity: float
+    similarity_percentage: str
+    thumbnail_url: str
+
+
+class VoteItem(BaseModel):
+    class_name: str
+    raw_class: str
+    votes: int
+    percentage: str
+
+
+class ExplainNeighborsResponse(BaseModel):
+    success: bool = True
+    neighbors: list[NeighborItem]
+    vote_distribution: list[VoteItem]
+    plurality_class: str
+    model_agrees_with_vote: bool
+    benchmark_qualification: str = (
+        "In benchmark tests across 25,250 reference photos, prediction accuracy was 93.5% when nearest neighbours agreed with the model, versus 54.0% when they disagreed. This is an internal Food-101 benchmark finding, not a universal guarantee for new uploads."
+    )
+    latency_ms: float
+
+
+class ExemplarImageItem(BaseModel):
+    id: int
+    class_name: str
+    feature_value: float
+    thumbnail_url: str
+
+
+class ClassDistributionItem(BaseModel):
+    class_name: str
+    count: int
+    share_pct: str
+
+
+class LearnedFeatureItem(BaseModel):
+    feature_idx: int
+    contribution: float
+    share_of_positive_evidence: float
+    share_percentage: str
+    purity: float
+    purity_percentage: str
+    top_class: str
+    class_distribution_top50: list[ClassDistributionItem]
+    exemplars: list[ExemplarImageItem]
+
+
+class ExplainFeaturesResponse(BaseModel):
+    success: bool = True
+    target_class: str
+    raw_class: str
+    target_class_idx: int
+    total_positive_evidence: float
+    features: list[LearnedFeatureItem]
+    disclaimer: str = "Features are learned automatically and may respond to several kinds of patterns."
+    latency_ms: float
+
+
+class DifferentialFeatureItem(BaseModel):
+    feature_idx: int
+    differential_contribution: float
+    favors_target: bool
+    top_class: str
+    purity_percentage: str
+    exemplars: list[ExemplarImageItem]
+
+
+class ExplainContrastResponse(BaseModel):
+    success: bool = True
+    target_class: str
+    target_class_idx: int
+    alternative_class: str
+    alternative_class_idx: int
+    target_logit: float
+    alternative_logit: float
+    logit_difference: float
+    contrast_heatmap: list[list[float]]
+    contrast_heatmap_size: list[int] = [7, 7]
+    features_favoring_target: list[DifferentialFeatureItem]
+    features_favoring_alternative: list[DifferentialFeatureItem]
+    disclaimer: str = (
+        "Contrasts the visual regions and learned features that distinguish the predicted dish from the alternative."
+    )
+    latency_ms: float
+
+
 class NearestDishItem(BaseModel):
     class_name: str
     raw_class: str
@@ -241,3 +374,17 @@ class ImportDishesResponse(BaseModel):
     success: bool
     imported_count: int
     checkpoint_sha256: str
+
+
+class RandomTestSampleResponse(BaseModel):
+    index: int
+    image_rel_path: str
+    true_class: str
+    predicted_class: str
+    confidence: float
+    confidence_pct: str
+    is_correct: bool
+    status_label: str
+    source: str = "cached_test_benchmark"
+    split: str = "Food-101 Official Test Split (n=25,250)"
+    note: str = "Predictions and confidences reflect verified official 25,250-image test benchmark evaluation; phone photos usually look different."
