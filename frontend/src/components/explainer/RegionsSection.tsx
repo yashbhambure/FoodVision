@@ -50,9 +50,9 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
         <div className="flex items-center gap-4">
           <label className="flex items-center gap-2 cursor-pointer text-[var(--color-text)]">
             <input
@@ -107,8 +107,8 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
       {/* Main Visual Display & Region Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Image with Overlays */}
-        <div className="lg:col-span-7 flex flex-col items-center">
-          <div className="relative w-full aspect-square max-w-[460px] rounded-2xl overflow-hidden bg-black/40 border border-[var(--color-line)] shadow-lg select-none">
+        <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-center">
+          <div className="relative w-full aspect-square max-w-[420px] rounded-2xl overflow-hidden bg-black/40 border border-[var(--color-line)] shadow-lg select-none">
             {/* Base Image */}
             {previewUrl ? (
               <img
@@ -190,7 +190,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
         </div>
 
         {/* Right: Region Details & Crop Predictions */}
-        <div className="lg:col-span-5 space-y-4">
+        <div className="lg:col-span-6 xl:col-span-6 space-y-3.5">
           <div className="p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)]">
             <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-3 mb-3">
               <div>
@@ -300,7 +300,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
+            <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
               <span className="text-[10px] text-[var(--color-text-3)] block uppercase">Original Confidence</span>
               <span className="text-lg font-semibold text-[var(--accent-cyan)] block mt-0.5">
                 {(ablated.original_confidence * 100).toFixed(1)}%
@@ -308,7 +308,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
               <span className="text-[11px] text-[var(--color-text-2)]">{ablated.original_predicted_class}</span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
+            <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
               <span className="text-[10px] text-[var(--color-text-3)] block uppercase">Ablated Confidence</span>
               <span className="text-lg font-semibold text-amber-400 block mt-0.5">
                 {(ablated.new_confidence * 100).toFixed(1)}%
@@ -316,7 +316,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
               <span className="text-[11px] text-[var(--color-text-2)]">Masked top-influence region</span>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
+            <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
               <span className="text-[10px] text-[var(--color-text-3)] block uppercase">Softmax Probability Drop</span>
               <span className="text-lg font-semibold text-rose-400 block mt-0.5">
                 {ablated.probability_drop_percentage}

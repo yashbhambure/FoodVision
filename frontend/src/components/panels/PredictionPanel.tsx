@@ -2,7 +2,7 @@
 
 
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 import {
 
@@ -24,7 +24,6 @@ import {
 
 import type { PredictionResponse } from '@/types';
 
-import { GradCamView } from '../predictions/GradCamView';
 import { PatternExplainer } from '../explainer/PatternExplainer';
 
 
@@ -68,7 +67,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
     return (
 
-      <div className="app-panel p-6 flex flex-col items-center justify-center min-h-[380px] text-center">
+      <div className="app-panel p-6 flex flex-col items-center justify-center min-h-[350px] sm:min-h-[360px] text-center">
 
         <div className="relative flex h-20 w-20 items-center justify-center">
 
@@ -104,7 +103,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
     return (
 
-      <div className="app-panel p-6 flex flex-col items-center justify-center min-h-[380px] text-center border-rose-500/40 bg-rose-500/5">
+      <div className="app-panel p-6 flex flex-col items-center justify-center min-h-[350px] sm:min-h-[360px] text-center border-rose-500/40 bg-rose-500/5">
 
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/20 text-rose-400 mb-3">
 
@@ -130,7 +129,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
       <div className="flex flex-col gap-5 h-full justify-between">
 
-        <div className="app-panel p-8 flex-1 flex flex-col items-center justify-center min-h-[380px] text-center relative overflow-hidden">
+        <div className="app-panel p-8 flex-1 flex flex-col items-center justify-center min-h-[350px] sm:min-h-[360px] text-center relative overflow-hidden">
 
           <div className="corner-bracket corner-tl" />
 
@@ -250,7 +249,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
         {/* Top Header: Segmented Control [ Prediction | Why this result ] */}
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4 mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3.5 mb-4">
 
           <div className="flex items-center gap-2">
 
@@ -276,7 +275,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
               onClick={() => setActiveSegment('prediction')}
 
-              className={`min-h-[44px] min-w-[120px] px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all ${
+              className={`min-h-[44px] flex-1 sm:flex-initial min-w-[110px] sm:min-w-[120px] px-3.5 sm:px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all text-center ${
 
                 activeSegment === 'prediction'
 
@@ -298,7 +297,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
               onClick={() => setActiveSegment('why')}
 
-              className={`min-h-[44px] min-w-[140px] px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all ${
+              className={`min-h-[44px] flex-1 sm:flex-initial min-w-[120px] sm:min-w-[140px] px-3.5 sm:px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all text-center ${
 
                 activeSegment === 'why'
 
@@ -554,19 +553,19 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
                       key={item.class_name}
 
-                      className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--color-surface-1)] border border-[var(--color-line)] text-xs"
+                      className="flex items-center justify-between py-2 px-3 rounded-lg bg-[var(--color-surface-1)] border border-[var(--color-line)] text-xs"
 
                     >
 
                       <div className="flex items-center gap-2.5">
 
-                        <span className="font-mono text-xs text-[var(--color-text-3)] w-4 text-center">
+                        <span className="font-mono text-xs text-[var(--color-text-3)] w-5 shrink-0 text-left">
 
                           0{idx + 1}
 
                         </span>
 
-                        <span className="font-medium text-[var(--color-text)]">
+                        <span className="font-medium text-[var(--color-text)] truncate max-w-[130px] sm:max-w-[200px]">
 
                           {item.class_name}
 
@@ -576,7 +575,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
                       <div className="flex items-center gap-3">
 
-                        <div className="w-24 sm:w-32 h-1.5 rounded-full bg-[var(--color-surface-2)] overflow-hidden">
+                        <div className="w-16 sm:w-28 h-1.5 rounded-full bg-[var(--color-surface-2)] overflow-hidden shrink-0">
 
                           <div
 
@@ -612,7 +611,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
             {prediction.calorie_info && (
 
-              <div className="p-3.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex items-center justify-between">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex items-center justify-between gap-3">
 
                 <div className="flex items-center gap-3">
 
@@ -640,7 +639,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
                 </div>
 
-                <span className="text-xs text-[var(--color-text-3)] font-mono max-w-[150px] text-right">
+                <span className="text-xs text-[var(--color-text-3)] font-mono max-w-[180px] text-right text-[10px] sm:text-xs">
 
                   {prediction.calorie_info.disclaimer}
 

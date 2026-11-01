@@ -11,9 +11,9 @@ interface NeighborsSectionProps {
 
 export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Top Banner: Consensus Status & Plurality Summary */}
-      <div className="p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div
             className={`p-2 rounded-xl shrink-0 ${
@@ -59,7 +59,7 @@ export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
           Top-5 Cosine-Nearest Food-101 Benchmark Vectors
         </h4>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {data.neighbors.map((neighbor, idx) => {
             const thumbUrl = neighbor.thumbnail_url.startsWith('http')
               ? neighbor.thumbnail_url
@@ -68,7 +68,7 @@ export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
             return (
               <div
                 key={neighbor.id}
-                className="group p-3 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] hover:border-[var(--accent-cyan)]/40 transition-all flex flex-col justify-between"
+                className="group p-2.5 sm:p-3 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] hover:border-[var(--accent-cyan)]/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   {/* Thumbnail Image */}

@@ -90,9 +90,9 @@ function AnalyzerContent() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Column: Image Scanner (Upload, Camera, Presets) */}
-        <div className="lg:col-span-6 flex flex-col">
+        <div className="lg:col-span-6 flex flex-col h-full">
           <ImageScanner
             onImageSelected={handleImageSelected}
             isAnalyzing={isAnalyzing}
@@ -103,7 +103,7 @@ function AnalyzerContent() {
         </div>
 
         {/* Right Column: Prediction Diagnostics & Grad-CAM */}
-        <div className="lg:col-span-6 flex flex-col">
+        <div className="lg:col-span-6 flex flex-col h-full">
           <PredictionPanel
             prediction={prediction}
             isAnalyzing={isAnalyzing}

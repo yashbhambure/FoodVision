@@ -246,8 +246,8 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
   // If no specimen has been analyzed yet
   if (!prediction || !imageFile) {
     return (
-      <div className="app-panel p-6 text-center space-y-3">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-surface-2)] text-[var(--color-text-3)] border border-[var(--color-line)]">
+      <div className="app-panel p-5 sm:p-6 text-center space-y-2.5">
+        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-surface-2)] text-[var(--color-text-3)] border border-[var(--color-line)]">
           <Sparkles className="h-6 w-6" />
         </div>
         <h3 className="text-base font-semibold text-[var(--color-text)] font-mono">
@@ -264,14 +264,14 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
   const currentError = errorMap[activeTab];
 
   return (
-    <div className={`app-panel ${compact ? 'p-4' : 'p-6'} space-y-5 relative overflow-hidden`}>
+    <div className={`app-panel ${compact ? 'p-3.5 sm:p-4' : 'p-4 sm:p-6'} space-y-5 relative overflow-hidden`}>
       <div className="corner-bracket corner-tl" />
       <div className="corner-bracket corner-tr" />
       <div className="corner-bracket corner-bl" />
       <div className="corner-bracket corner-br" />
 
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3.5 mb-1">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="badge-tag badge-cyan">MODEL INTERNALS</span>
@@ -286,7 +286,7 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
         </div>
 
         {/* Tab Navigation (Touch-friendly >= 44px) */}
-        <div className="inline-flex flex-wrap rounded-xl p-1 bg-[var(--color-surface-2)] border border-[var(--color-line)] self-start sm:self-auto gap-1">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap rounded-xl p-1 bg-[var(--color-surface-2)] border border-[var(--color-line)] w-full lg:w-auto gap-1">
           {tabs.map((t) => {
             const isActive = activeTab === t.id;
             return (
@@ -294,7 +294,7 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-2 ${
+                className={`min-h-[44px] px-3 py-2 rounded-lg text-xs font-mono font-medium transition-all flex items-center justify-center sm:justify-start gap-2 ${
                   isActive
                     ? 'bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/40 shadow-sm'
                     : 'text-[var(--color-text-2)] hover:text-[var(--color-text)] border border-transparent'

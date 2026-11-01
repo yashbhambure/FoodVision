@@ -46,9 +46,9 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Alternative Dish Selector Card */}
-      <div className="p-5 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-3.5">
         <div className="flex items-center gap-2.5 border-b border-[var(--color-line)] pb-3">
           <div className="p-2 rounded-xl bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)]">
             <GitCompare className="h-4 w-4" />
@@ -98,7 +98,7 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
         )}
 
         {/* Full 101-Class Dropdown Search */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
           <div className="sm:col-span-8 flex flex-col gap-1.5">
             <label className="text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-3)]">
               Or Choose from All 101 Food Categories
@@ -170,7 +170,7 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
 
       {/* Populated Contrast Results */}
       {data && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Top Comparison Metric Card */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div className="p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] text-xs font-mono">
@@ -199,7 +199,7 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
           </div>
 
           {/* Differential Heatmap Display */}
-          <div className="p-5 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-3.5">
             <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-3">
               <div>
                 <h4 className="text-sm font-semibold text-[var(--color-text)] font-mono">

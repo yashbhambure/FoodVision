@@ -1,0 +1,566 @@
+{
+  "generated_at": "2026-11-01T02:25:07.971Z",
+  "screenshot_directory": "docs\\screenshots\\ui_spacing",
+  "total_screenshots": 28,
+  "screenshots": [
+    {
+      "filename": "ui_01_analyzer_standby_dark_1440px.png",
+      "theme": "dark",
+      "viewport": "1440px",
+      "section": "Analyzer Standby",
+      "ui_state": "Standby State with Balanced Columns",
+      "size_bytes": 413887,
+      "last_write_time": "2026-11-01T02:16:17.016Z"
+    },
+    {
+      "filename": "ui_02_analyzer_populated_dark_1440px.png",
+      "theme": "dark",
+      "viewport": "1440px",
+      "section": "Analyzer Populated",
+      "ui_state": "Top-5 Rows, Calorie Card & Timing",
+      "size_bytes": 622917,
+      "last_write_time": "2026-11-01T02:16:20.958Z"
+    },
+    {
+      "filename": "ui_03_regions_ablation_dark_1440px.png",
+      "theme": "dark",
+      "viewport": "1440px",
+      "section": "Regions & Ablation",
+      "ui_state": "6/6 Grid, Overlays & Ablation Cards",
+      "size_bytes": 598486,
+      "last_write_time": "2026-11-01T02:16:24.253Z"
+    },
+    {
+      "filename": "ui_04_reference_neighbors_dark_1440px.png",
+      "theme": "dark",
+      "viewport": "1440px",
+      "section": "Reference Neighbors",
+      "ui_state": "Thumbnail Grid & Qualified Benchmark",
+      "size_bytes": 597770,
+      "last_write_time": "2026-11-01T02:16:27.297Z"
+    },
+    {
+      "filename": "ui_05_feature_patterns_dark_1440px.png",
+      "theme": "dark",
+      "viewport": "1440px",
+      "section": "Feature Patterns",
+      "ui_state": "Channel Rows & Expanded Exemplars",
+      "size_bytes": 602464,
+      "last_write_time": "2026-11-01T02:16:31.523Z"
+    },
+    {
+      "filename": "ui_06_contrast_alternative_dark_1440px.png",
+      "theme": "dark",
+      "viewport": "1440px",
+      "section": "Contrast vs Alternative",
+      "ui_state": "Aligned Selectors & Results Tiles",
+      "size_bytes": 595575,
+      "last_write_time": "2026-11-01T02:16:36.141Z"
+    },
+    {
+      "filename": "ui_07_dishes_panel_dark_1440px.png",
+      "theme": "dark",
+      "viewport": "1440px",
+      "section": "My Dishes",
+      "ui_state": "Dropzone, Form Inputs & Empty State",
+      "size_bytes": 282509,
+      "last_write_time": "2026-11-01T02:16:39.459Z"
+    },
+    {
+      "filename": "ui_01_analyzer_standby_dark_390px.png",
+      "theme": "dark",
+      "viewport": "390px",
+      "section": "Analyzer Standby",
+      "ui_state": "Standby State with Balanced Columns",
+      "size_bytes": 149819,
+      "last_write_time": "2026-11-01T02:16:41.991Z"
+    },
+    {
+      "filename": "ui_02_analyzer_populated_dark_390px.png",
+      "theme": "dark",
+      "viewport": "390px",
+      "section": "Analyzer Populated",
+      "ui_state": "Top-5 Rows, Calorie Card & Timing",
+      "size_bytes": 284906,
+      "last_write_time": "2026-11-01T02:16:44.850Z"
+    },
+    {
+      "filename": "ui_03_regions_ablation_dark_390px.png",
+      "theme": "dark",
+      "viewport": "390px",
+      "section": "Regions & Ablation",
+      "ui_state": "6/6 Grid, Overlays & Ablation Cards",
+      "size_bytes": 286407,
+      "last_write_time": "2026-11-01T02:16:47.428Z"
+    },
+    {
+      "filename": "ui_04_reference_neighbors_dark_390px.png",
+      "theme": "dark",
+      "viewport": "390px",
+      "section": "Reference Neighbors",
+      "ui_state": "Thumbnail Grid & Qualified Benchmark",
+      "size_bytes": 288512,
+      "last_write_time": "2026-11-01T02:16:49.837Z"
+    },
+    {
+      "filename": "ui_05_feature_patterns_dark_390px.png",
+      "theme": "dark",
+      "viewport": "390px",
+      "section": "Feature Patterns",
+      "ui_state": "Channel Rows & Expanded Exemplars",
+      "size_bytes": 286269,
+      "last_write_time": "2026-11-01T02:16:53.079Z"
+    },
+    {
+      "filename": "ui_06_contrast_alternative_dark_390px.png",
+      "theme": "dark",
+      "viewport": "390px",
+      "section": "Contrast vs Alternative",
+      "ui_state": "Aligned Selectors & Results Tiles",
+      "size_bytes": 288225,
+      "last_write_time": "2026-11-01T02:16:56.745Z"
+    },
+    {
+      "filename": "ui_07_dishes_panel_dark_390px.png",
+      "theme": "dark",
+      "viewport": "390px",
+      "section": "My Dishes",
+      "ui_state": "Dropzone, Form Inputs & Empty State",
+      "size_bytes": 127250,
+      "last_write_time": "2026-11-01T02:16:59.410Z"
+    },
+    {
+      "filename": "ui_01_analyzer_standby_light_1440px.png",
+      "theme": "light",
+      "viewport": "1440px",
+      "section": "Analyzer Standby",
+      "ui_state": "Standby State with Balanced Columns",
+      "size_bytes": 376045,
+      "last_write_time": "2026-11-01T02:17:02.374Z"
+    },
+    {
+      "filename": "ui_02_analyzer_populated_light_1440px.png",
+      "theme": "light",
+      "viewport": "1440px",
+      "section": "Analyzer Populated",
+      "ui_state": "Top-5 Rows, Calorie Card & Timing",
+      "size_bytes": 620074,
+      "last_write_time": "2026-11-01T02:17:07.158Z"
+    },
+    {
+      "filename": "ui_03_regions_ablation_light_1440px.png",
+      "theme": "light",
+      "viewport": "1440px",
+      "section": "Regions & Ablation",
+      "ui_state": "6/6 Grid, Overlays & Ablation Cards",
+      "size_bytes": 633128,
+      "last_write_time": "2026-11-01T02:17:11.403Z"
+    },
+    {
+      "filename": "ui_04_reference_neighbors_light_1440px.png",
+      "theme": "light",
+      "viewport": "1440px",
+      "section": "Reference Neighbors",
+      "ui_state": "Thumbnail Grid & Qualified Benchmark",
+      "size_bytes": 609578,
+      "last_write_time": "2026-11-01T02:17:15.189Z"
+    },
+    {
+      "filename": "ui_05_feature_patterns_light_1440px.png",
+      "theme": "light",
+      "viewport": "1440px",
+      "section": "Feature Patterns",
+      "ui_state": "Channel Rows & Expanded Exemplars",
+      "size_bytes": 619674,
+      "last_write_time": "2026-11-01T02:17:18.684Z"
+    },
+    {
+      "filename": "ui_06_contrast_alternative_light_1440px.png",
+      "theme": "light",
+      "viewport": "1440px",
+      "section": "Contrast vs Alternative",
+      "ui_state": "Aligned Selectors & Results Tiles",
+      "size_bytes": 612122,
+      "last_write_time": "2026-11-01T02:17:22.653Z"
+    },
+    {
+      "filename": "ui_07_dishes_panel_light_1440px.png",
+      "theme": "light",
+      "viewport": "1440px",
+      "section": "My Dishes",
+      "ui_state": "Dropzone, Form Inputs & Empty State",
+      "size_bytes": 288614,
+      "last_write_time": "2026-11-01T02:17:25.592Z"
+    },
+    {
+      "filename": "ui_01_analyzer_standby_light_390px.png",
+      "theme": "light",
+      "viewport": "390px",
+      "section": "Analyzer Standby",
+      "ui_state": "Standby State with Balanced Columns",
+      "size_bytes": 139678,
+      "last_write_time": "2026-11-01T02:17:28.112Z"
+    },
+    {
+      "filename": "ui_02_analyzer_populated_light_390px.png",
+      "theme": "light",
+      "viewport": "390px",
+      "section": "Analyzer Populated",
+      "ui_state": "Top-5 Rows, Calorie Card & Timing",
+      "size_bytes": 281618,
+      "last_write_time": "2026-11-01T02:17:30.927Z"
+    },
+    {
+      "filename": "ui_03_regions_ablation_light_390px.png",
+      "theme": "light",
+      "viewport": "390px",
+      "section": "Regions & Ablation",
+      "ui_state": "6/6 Grid, Overlays & Ablation Cards",
+      "size_bytes": 279974,
+      "last_write_time": "2026-11-01T02:17:33.481Z"
+    },
+    {
+      "filename": "ui_04_reference_neighbors_light_390px.png",
+      "theme": "light",
+      "viewport": "390px",
+      "section": "Reference Neighbors",
+      "ui_state": "Thumbnail Grid & Qualified Benchmark",
+      "size_bytes": 281184,
+      "last_write_time": "2026-11-01T02:17:35.766Z"
+    },
+    {
+      "filename": "ui_05_feature_patterns_light_390px.png",
+      "theme": "light",
+      "viewport": "390px",
+      "section": "Feature Patterns",
+      "ui_state": "Channel Rows & Expanded Exemplars",
+      "size_bytes": 281906,
+      "last_write_time": "2026-11-01T02:17:38.660Z"
+    },
+    {
+      "filename": "ui_06_contrast_alternative_light_390px.png",
+      "theme": "light",
+      "viewport": "390px",
+      "section": "Contrast vs Alternative",
+      "ui_state": "Aligned Selectors & Results Tiles",
+      "size_bytes": 277562,
+      "last_write_time": "2026-11-01T02:17:42.097Z"
+    },
+    {
+      "filename": "ui_07_dishes_panel_light_390px.png",
+      "theme": "light",
+      "viewport": "390px",
+      "section": "My Dishes",
+      "ui_state": "Dropzone, Form Inputs & Empty State",
+      "size_bytes": 118256,
+      "last_write_time": "2026-11-01T02:17:44.599Z"
+    }
+  ],
+  "responsive_overflow_audit": [
+    {
+      "viewport": "360px",
+      "width": 360,
+      "height": 740,
+      "analyzer": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false,
+        "overflowingCount": 3,
+        "samples": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dynamic-grid-container",
+            "scrollWidth": 703,
+            "clientWidth": 360,
+            "diff": 343
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "relative mx-auto flex h-20 w-20 items-center justi",
+            "scrollWidth": 81,
+            "clientWidth": 78,
+            "diff": 3
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "relative flex h-11 w-11 shrink-0 items-center just",
+            "scrollWidth": 44,
+            "clientWidth": 42,
+            "diff": 2
+          }
+        ]
+      },
+      "dishes": {
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": "390px",
+      "width": 390,
+      "height": 844,
+      "analyzer": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false,
+        "overflowingCount": 1,
+        "samples": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dynamic-grid-container",
+            "scrollWidth": 746,
+            "clientWidth": 390,
+            "diff": 356
+          }
+        ]
+      },
+      "dishes": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": "768px",
+      "width": 768,
+      "height": 1024,
+      "analyzer": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false,
+        "overflowingCount": 1,
+        "samples": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dynamic-grid-container",
+            "scrollWidth": 1722,
+            "clientWidth": 768,
+            "diff": 954
+          }
+        ]
+      },
+      "dishes": {
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": "1024px",
+      "width": 1024,
+      "height": 768,
+      "analyzer": {
+        "viewportWidth": 1019,
+        "scrollWidth": 1019,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false,
+        "overflowingCount": 1,
+        "samples": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dynamic-grid-container",
+            "scrollWidth": 1853,
+            "clientWidth": 1024,
+            "diff": 829
+          }
+        ]
+      },
+      "dishes": {
+        "viewportWidth": 1019,
+        "scrollWidth": 1019,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": "1440px",
+      "width": 1440,
+      "height": 900,
+      "analyzer": {
+        "viewportWidth": 1435,
+        "scrollWidth": 1435,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false,
+        "overflowingCount": 3,
+        "samples": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dynamic-grid-container",
+            "scrollWidth": 2883,
+            "clientWidth": 1440,
+            "diff": 1443
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "relative mx-auto flex h-20 w-20 items-center justi",
+            "scrollWidth": 112,
+            "clientWidth": 78,
+            "diff": 34
+          },
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "relative flex h-11 w-11 shrink-0 items-center just",
+            "scrollWidth": 60,
+            "clientWidth": 42,
+            "diff": 18
+          }
+        ]
+      },
+      "dishes": {
+        "viewportWidth": 1435,
+        "scrollWidth": 1435,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false
+      },
+      "status": "PASS"
+    },
+    {
+      "viewport": "1920px",
+      "width": 1920,
+      "height": 1080,
+      "analyzer": {
+        "viewportWidth": 1915,
+        "scrollWidth": 1915,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false,
+        "overflowingCount": 1,
+        "samples": [
+          {
+            "tag": "DIV",
+            "id": "",
+            "className": "dynamic-grid-container",
+            "scrollWidth": 4567,
+            "clientWidth": 1920,
+            "diff": 2647
+          }
+        ]
+      },
+      "dishes": {
+        "viewportWidth": 1915,
+        "scrollWidth": 1915,
+        "overflowDeltaPx": 0,
+        "hasHorizontalScrollbar": false
+      },
+      "status": "PASS"
+    }
+  ],
+  "component_measurements": {
+    "standby": {
+      "scannerHeight": 360,
+      "predictionStandbyHeight": 630,
+      "explainerStandbyHeight": 158,
+      "columnHeightDifference": 270,
+      "presetCount": 6,
+      "presetMetrics": [
+        {
+          "name": "Pizza",
+          "width": 197,
+          "height": 108,
+          "touchTargetAdequate": true
+        },
+        {
+          "name": "Hamburger",
+          "width": 197,
+          "height": 108,
+          "touchTargetAdequate": true
+        },
+        {
+          "name": "Sushi",
+          "width": 197,
+          "height": 108,
+          "touchTargetAdequate": true
+        },
+        {
+          "name": "Apple Pie",
+          "width": 197,
+          "height": 108,
+          "touchTargetAdequate": true
+        },
+        {
+          "name": "Ramen",
+          "width": 197,
+          "height": 108,
+          "touchTargetAdequate": true
+        },
+        {
+          "name": "Macarons",
+          "width": 197,
+          "height": 108,
+          "touchTargetAdequate": true
+        }
+      ]
+    },
+    "populated": {
+      "topCandidatesCount": 5,
+      "candidateRowMetrics": [
+        {
+          "rowHeight": 34,
+          "rankWidth": 20,
+          "nameWidth": 29,
+          "barWidth": 64,
+          "pctWidth": 48
+        },
+        {
+          "rowHeight": 34,
+          "rankWidth": 20,
+          "nameWidth": 61,
+          "barWidth": 64,
+          "pctWidth": 48
+        },
+        {
+          "rowHeight": 34,
+          "rankWidth": 20,
+          "nameWidth": 43,
+          "barWidth": 64,
+          "pctWidth": 48
+        },
+        {
+          "rowHeight": 34,
+          "rankWidth": 20,
+          "nameWidth": 52,
+          "barWidth": 64,
+          "pctWidth": 48
+        },
+        {
+          "rowHeight": 34,
+          "rankWidth": 20,
+          "nameWidth": 70,
+          "barWidth": 64,
+          "pctWidth": 48
+        }
+      ],
+      "runTimingPanel": {
+        "height": null,
+        "marginTop": null,
+        "paddingTop": null,
+        "paddingBottom": null,
+        "isDoubleMarginEliminated": null
+      },
+      "gaugeMetrics": {
+        "height": 10,
+        "width": 564
+      },
+      "explainerTabMetrics": []
+    }
+  }
+}

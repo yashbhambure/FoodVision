@@ -85,25 +85,25 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 h-full justify-between">
       {/* Scanner Main Frame */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`cyber-panel cyber-panel-glow relative flex flex-col items-center justify-center p-6 text-center transition-all min-h-[300px] sm:min-h-[340px] ${
+        className={`app-panel app-panel-glow relative flex flex-col items-center justify-center p-6 text-center transition-all flex-1 min-h-[350px] sm:min-h-[360px] ${
           isDragOver
-            ? 'border-[var(--cyber-cyan)] bg-[var(--cyber-cyan-dim)]/20 shadow-[0_0_30px_rgba(0,240,255,0.3)]'
-            : 'border-[var(--cyber-card-border)] hover:border-[var(--cyber-card-hover-border)]'
+            ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-dim)]/20 shadow-[0_0_30px_rgba(0,240,255,0.3)]'
+            : 'border-[var(--card-border)] hover:border-[var(--card-hover-border)]'
         }`}
       >
-        <div className="cyber-corner-bracket cyber-corner-tl" />
-        <div className="cyber-corner-bracket cyber-corner-tr" />
-        <div className="cyber-corner-bracket cyber-corner-bl" />
-        <div className="cyber-corner-bracket cyber-corner-br" />
+        <div className="corner-bracket corner-tl" />
+        <div className="corner-bracket corner-tr" />
+        <div className="corner-bracket corner-bl" />
+        <div className="corner-bracket corner-br" />
 
         {/* Scanline Beam during inference */}
-        {isAnalyzing && <div className="cyber-scan-beam" />}
+        {isAnalyzing && <div className="scan-beam" />}
 
         {/* Hidden inputs */}
         <input
@@ -124,22 +124,21 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
 
         {selectedPreviewUrl ? (
           /* Active Image Scanner Preview */
-          <div className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--cyber-card-border)] bg-[#05070D]">
+          <div className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--card-border)] bg-[#05070D]">
             <img
               src={selectedPreviewUrl}
               alt="Food specimen preview"
-              className="h-64 sm:h-72 w-full object-cover transition-transform duration-500 hover:scale-105"
-              style={{ width: '100%', height: 270, objectFit: 'cover', display: 'block' }}
+              className="h-64 sm:h-[280px] w-full object-cover transition-transform duration-500 hover:scale-105 block"
             />
             {/* Overlay metadata chips */}
             <div className="absolute top-2.5 left-2.5 flex items-center gap-2">
-              <span className="cyber-tag cyber-tag-cyan">
+              <span className="badge-tag badge-cyan">
                 {isAnalyzing ? 'PROCESSING SPECIMEN...' : 'SPECIMEN LOADED'}
               </span>
-              <span className="cyber-tag cyber-tag-purple">224×224 RGB</span>
+              <span className="badge-tag badge-purple">224×224 RGB</span>
             </div>
 
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between rounded-lg bg-black/75 px-3 py-1.5 backdrop-blur-md text-[11px] font-mono text-[var(--color-text-2)]">
+            <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between rounded-lg bg-black/75 px-3 py-1.5 backdrop-blur-md text-xs font-mono text-[var(--color-text-2)]">
               <span className="truncate max-w-[200px]">{selectedFileName || 'specimen.jpg'}</span>
               <span>{selectedFileSize || 'Standard Size'}</span>
             </div>
@@ -157,8 +156,8 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
         ) : (
           /* Drop Zone Empty State */
           <div className="flex flex-col items-center gap-4 max-w-sm">
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--cyber-cyan)]/40 bg-[var(--cyber-cyan-dim)] shadow-[0_0_24px_rgba(0,240,255,0.25)]">
-              <UploadCloud className="h-8 w-8 text-[var(--cyber-cyan)] animate-bounce" />
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-dim)] shadow-[0_0_24px_rgba(0,240,255,0.25)]">
+              <UploadCloud className="h-8 w-8 text-[var(--accent-cyan)] animate-bounce" />
             </div>
 
             <div>
@@ -174,7 +173,7 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="min-h-[44px] min-w-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--cyber-cyan)] to-[var(--cyber-purple)] text-black text-xs font-mono font-bold hover:opacity-95 transition-all flex items-center gap-2"
+                className="min-h-[44px] min-w-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] text-black text-xs font-mono font-semibold hover:opacity-95 transition-all flex items-center gap-2"
               >
                 <ImageIcon className="h-4 w-4" />
                 <span>SELECT IMAGE</span>
@@ -182,9 +181,9 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
               <button
                 type="button"
                 onClick={() => cameraInputRef.current?.click()}
-                className="min-h-[44px] min-w-[44px] px-4 py-2 rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-surface-2)] text-xs font-mono font-medium text-[var(--color-text)] hover:border-[var(--cyber-cyan)] transition-colors flex items-center gap-2"
+                className="min-h-[44px] min-w-[44px] px-4 py-2 rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-surface-2)] text-xs font-mono font-medium text-[var(--color-text)] hover:border-[var(--accent-cyan)] transition-colors flex items-center gap-2"
               >
-                <Camera className="h-4 w-4 text-[var(--cyber-cyan)]" />
+                <Camera className="h-4 w-4 text-[var(--accent-cyan)]" />
                 <span>CAPTURE PHOTO</span>
               </button>
             </div>
@@ -196,10 +195,10 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
       <div className="flex flex-col gap-2.5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-mono tracking-wider text-[var(--color-text-3)] flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--cyber-purple)]" />
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-purple)]" />
             VERIFIED SPECIMEN PRESETS (FOOD-101)
           </span>
-          <span className="text-[11px] font-mono text-[var(--color-text-3)]">
+          <span className="text-xs font-mono text-[var(--color-text-3)]">
             CLICK TO ANALYZE
           </span>
         </div>
@@ -210,21 +209,19 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
               key={dish.id}
               onClick={() => handleSelectSample(dish)}
               disabled={isAnalyzing}
-              className="min-h-[44px] group relative flex flex-col items-center rounded-xl border border-[var(--cyber-card-border)] bg-[var(--color-surface-1)] p-2.5 text-center transition-all hover:border-[var(--cyber-cyan)] hover:bg-[var(--cyber-cyan-dim)]/10 hover:shadow-lg disabled:opacity-50"
+              className="min-h-[44px] group relative flex flex-col items-center rounded-xl border border-[var(--card-border)] bg-[var(--color-surface-1)] p-2 sm:p-2.5 text-center transition-all hover:border-[var(--accent-cyan)] hover:bg-[var(--accent-cyan-dim)]/10 hover:shadow-lg disabled:opacity-50"
             >
-              <div
-                style={{ width: 48, height: 48, minWidth: 48, minHeight: 48, maxWidth: 48, maxHeight: 48, overflow: 'hidden', borderRadius: 8 }}
-              >
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden shrink-0">
                 <img
                   src={dish.imagePath}
                   alt={dish.name}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  className="w-full h-full object-cover block"
                 />
               </div>
-              <span className="text-xs font-medium text-[var(--color-text)] group-hover:text-[var(--cyber-cyan)] truncate max-w-full mt-1.5">
+              <span className="text-xs font-medium text-[var(--color-text)] group-hover:text-[var(--accent-cyan)] truncate max-w-full mt-1.5">
                 {dish.name}
               </span>
-              <span className="text-[10px] text-[var(--color-text-3)] font-mono">
+              <span className="text-[10px] text-[var(--color-text-3)] font-mono mt-0.5">
                 {dish.emoji} 101
               </span>
             </button>

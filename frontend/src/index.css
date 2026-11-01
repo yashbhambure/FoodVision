@@ -29,7 +29,7 @@
 :root {
   --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Colour palette (dark default) — FoodVision AI: Vision Intelligence Studio */
+  /* Colour palette (dark default) — FoodVision Design System */
   --color-bg:           #080B12;
   --color-surface-1:    #121A2A;
   --color-surface-2:    #182237;
@@ -65,6 +65,27 @@
   --sp-7:  48px;
   --sp-8:  64px;
   --sp-9:  96px;
+
+  /* Global Spacing System Scale */
+  --space-1:  4px;   /* Micro spacing (4px) */
+  --space-2:  8px;   /* Compact spacing (8px) */
+  --space-3:  12px;  /* Element spacing (12px) */
+  --space-4:  16px;  /* Standard spacing (16px) */
+  --space-5:  20px;  /* Card content spacing (20px) */
+  --space-6:  24px;  /* Section spacing (24px) */
+  --space-8:  32px;  /* Major section separation (32px) */
+  --space-10: 40px;  /* Large layout separation (40px) */
+  --space-12: 48px;  /* Page-level spacing (48px) */
+
+  /* Reusable Layout Dimension Tokens */
+  --layout-max-width: 1280px;
+  --page-padding-x:   clamp(16px, 3vw, 32px);
+  --section-spacing:  clamp(20px, 2.5vw, 28px);
+  --card-padding-lg:  clamp(20px, 2.5vw, 28px);
+  --card-padding-md:  clamp(16px, 2vw, 20px);
+  --card-padding-sm:  clamp(12px, 1.5vw, 16px);
+  --card-gap-grid:    clamp(12px, 2vw, 20px);
+  --control-min-h:    44px;
 
   /* Radii */
   --r-ctrl: 8px;
@@ -103,7 +124,7 @@
 
   /* Futuristic Sci-Fi DL Neon Tokens */
   --color-neon-cyan:    #00F0FF;
-  --color-cyber-purple: #8A2BE2;
+  --color-accent-purple: #8A2BE2;
   --color-neon-emerald: #00FFA3;
   --color-warning-amber:#FFB800;
 
@@ -115,7 +136,7 @@
 }
 
 /* -------------------------------------------------------------------------
-   LIGHT THEME OVERRIDES — Vision Intelligence Studio
+   LIGHT THEME OVERRIDES — FoodVision Design System
    ------------------------------------------------------------------------- */
 .light {
   --color-bg:           #F5F7FC;
@@ -141,7 +162,7 @@
   --grid-line: rgba(83, 69, 208, 0.04);
 
   --color-neon-cyan:    #00A8B5;
-  --color-cyber-purple: #6A1B9A;
+  --color-accent-purple: #6A1B9A;
   --color-neon-emerald: #0D6838;
   --color-warning-amber:#855100;
 
@@ -397,7 +418,7 @@ strong, b {
   align-items: center !important;
   padding: 2px 8px !important;
   border-radius: 6px !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
   line-height: 1 !important;
 }
@@ -422,7 +443,7 @@ strong, b {
   gap: 6px !important;
   padding: 4px 10px !important;
   border-radius: 6px !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   line-height: 1 !important;
   font-weight: 500 !important;
   white-space: nowrap !important;
@@ -552,8 +573,8 @@ strong, b {
   }
 }
 
-/* Cybernetic Glass Card */
-.cyber-card {
+/* Surface Card Styles */
+.surface-card {
   position: relative;
   background: #0B0F19;
   backdrop-filter: blur(16px);
@@ -566,16 +587,16 @@ strong, b {
   flex-direction: column;
 }
 
-.cyber-card-elevated {
+.surface-card-elevated {
   background: var(--glass-bg-elevated);
   border-color: var(--glass-border-cyan);
 }
 
 /* Subtle Sci-Fi Corner Bracket Accents */
-.cyber-brackets {
+.corner-brackets {
   position: relative;
 }
-.cyber-brackets::before {
+.corner-brackets::before {
   content: '';
   position: absolute;
   top: -1px;
@@ -588,7 +609,7 @@ strong, b {
   pointer-events: none;
   z-index: 2;
 }
-.cyber-brackets::after {
+.corner-brackets::after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -602,8 +623,8 @@ strong, b {
   z-index: 2;
 }
 
-/* Cybernetic Neon Glow Buttons */
-.btn-cyber-primary {
+/* Primary Button Styles */
+.btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -620,11 +641,11 @@ strong, b {
   box-shadow: 0 0 16px rgba(138, 43, 226, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition: transform var(--t-fast), box-shadow var(--t-fast);
 }
-.btn-cyber-primary:hover:not(:disabled) {
+.btn-primary:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: 0 0 24px rgba(66, 217, 232, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
-.btn-cyber-primary:disabled {
+.btn-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
@@ -1120,69 +1141,71 @@ strong, b {
 ::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 3px; }
 
 /* -------------------------------------------------------------------------
-   CYBER-GASTRONOMY VISION STYLING ENHANCEMENTS
+   VISION COMPONENT & DESIGN SYSTEM STYLING
    ------------------------------------------------------------------------- */
 :root {
-  --cyber-cyan: #00F0FF;
-  --cyber-cyan-dim: rgba(0, 240, 255, 0.15);
-  --cyber-cyan-glow: 0 0 20px rgba(0, 240, 255, 0.35);
-  --cyber-purple: #9285FF;
-  --cyber-purple-dim: rgba(146, 133, 255, 0.15);
-  --cyber-purple-glow: 0 0 20px rgba(146, 133, 255, 0.35);
-  --cyber-emerald: #10B981;
-  --cyber-amber: #F59E0B;
-  --cyber-ruby: #F87171;
-  --cyber-card-bg: rgba(18, 26, 42, 0.72);
-  --cyber-card-border: rgba(146, 133, 255, 0.18);
-  --cyber-card-hover-border: rgba(0, 240, 255, 0.45);
+  --accent-cyan: #00F0FF;
+  --accent-cyan-dim: rgba(0, 240, 255, 0.15);
+  --accent-cyan-glow: 0 0 20px rgba(0, 240, 255, 0.35);
+  --accent-purple: #9285FF;
+  --accent-purple-dim: rgba(146, 133, 255, 0.15);
+  --accent-purple-glow: 0 0 20px rgba(146, 133, 255, 0.35);
+  --accent-emerald: #10B981;
+  --accent-amber: #F59E0B;
+  --accent-ruby: #F87171;
+  --card-bg: rgba(18, 26, 42, 0.72);
+  --card-border: rgba(146, 133, 255, 0.18);
+  --card-hover-border: rgba(0, 240, 255, 0.45);
+  --color-text-accent: #00F0FF;
   --font-mono: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .light {
-  --cyber-cyan: #0088A3;
-  --cyber-cyan-dim: rgba(0, 136, 163, 0.1);
-  --cyber-cyan-glow: 0 0 15px rgba(0, 136, 163, 0.2);
-  --cyber-purple: #6B46C1;
-  --cyber-purple-dim: rgba(107, 70, 193, 0.1);
-  --cyber-purple-glow: 0 0 15px rgba(107, 70, 193, 0.2);
-  --cyber-card-bg: rgba(255, 255, 255, 0.85);
-  --cyber-card-border: rgba(107, 70, 193, 0.16);
-  --cyber-card-hover-border: rgba(0, 136, 163, 0.4);
+  --accent-cyan: #0088A3;
+  --accent-cyan-dim: rgba(0, 136, 163, 0.1);
+  --accent-cyan-glow: 0 0 15px rgba(0, 136, 163, 0.2);
+  --accent-purple: #6B46C1;
+  --accent-purple-dim: rgba(107, 70, 193, 0.1);
+  --accent-purple-glow: 0 0 15px rgba(107, 70, 193, 0.2);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(107, 70, 193, 0.16);
+  --card-hover-border: rgba(0, 136, 163, 0.4);
+  --color-text-accent: #005E73;
 }
 
-.cyber-panel {
-  background: var(--cyber-card-bg);
+.app-panel {
+  background: var(--card-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--cyber-card-border);
+  border: 1px solid var(--card-border);
   border-radius: var(--r-card);
   position: relative;
   overflow: hidden;
   transition: border-color var(--t-base) ease, box-shadow var(--t-base) ease;
 }
 
-.cyber-panel:hover {
-  border-color: var(--cyber-card-hover-border);
+.app-panel:hover {
+  border-color: var(--card-hover-border);
 }
 
-.cyber-panel-glow {
+.app-panel-glow {
   box-shadow: 0 8px 32px -8px rgba(0, 240, 255, 0.12), 0 0 1px 1px rgba(146, 133, 255, 0.15);
 }
 
-.cyber-corner-bracket {
+.corner-bracket {
   position: absolute;
   width: 8px;
   height: 8px;
-  border-color: var(--cyber-cyan);
+  border-color: var(--accent-cyan);
   pointer-events: none;
   opacity: 0.6;
 }
-.cyber-corner-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
-.cyber-corner-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
-.cyber-corner-bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
-.cyber-corner-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+.corner-tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
 
-.cyber-tag {
+.badge-tag {
   font-family: var(--font-sans);
   font-size: var(--fs-12);
   letter-spacing: 0.06em;
@@ -1194,62 +1217,62 @@ strong, b {
   gap: 5px;
 }
 
-.cyber-tag-cyan {
-  background: var(--cyber-cyan-dim);
-  color: var(--cyber-cyan);
+.badge-cyan {
+  background: var(--accent-cyan-dim);
+  color: var(--color-text-accent);
   border: 1px solid rgba(0, 240, 255, 0.3);
 }
 
-.cyber-tag-purple {
-  background: var(--cyber-purple-dim);
-  color: var(--cyber-purple);
+.badge-purple {
+  background: var(--accent-purple-dim);
+  color: var(--accent-purple);
   border: 1px solid rgba(146, 133, 255, 0.3);
 }
 
-.cyber-mono {
+.app-mono {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes cyber-scanline {
+@keyframes grid-scanline {
   0% { transform: translateY(-100%); opacity: 0; }
   50% { opacity: 0.6; }
   100% { transform: translateY(1000%); opacity: 0; }
 }
 
-.cyber-scan-beam {
+.scan-beam {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyber-cyan), transparent);
-  box-shadow: 0 0 12px var(--cyber-cyan);
-  animation: cyber-scanline 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  box-shadow: 0 0 12px var(--accent-cyan);
+  animation: grid-scanline 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
-@keyframes cyber-pulse-glow {
+@keyframes glow-pulse {
   0%, 100% { opacity: 0.4; transform: scale(1); }
   50% { opacity: 0.85; transform: scale(1.05); }
 }
 
-.cyber-pulse {
-  animation: cyber-pulse-glow 2.5s ease-in-out infinite;
+.app-pulse {
+  animation: glow-pulse 2.5s ease-in-out infinite;
 }
 
-.cyber-grid-pattern {
+.grid-pattern {
   background-image: 
     linear-gradient(to right, rgba(146, 133, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(146, 133, 255, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-.cyber-radial-vignette {
+.radial-vignette {
   background: radial-gradient(circle at 50% 20%, rgba(146, 133, 255, 0.08) 0%, transparent 70%);
 }
 
-.cyber-btn-primary {
+.btn-primary {
   background: linear-gradient(135deg, #7C3AED 0%, #2563EB 50%, #06B6D4 100%);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1258,12 +1281,12 @@ strong, b {
   transition: all var(--t-fast) ease;
 }
 
-.cyber-btn-primary:hover {
+.btn-primary:hover {
   box-shadow: 0 6px 24px rgba(6, 182, 212, 0.5);
   transform: translateY(-1px);
 }
 
-.cyber-btn-primary:active {
+.btn-primary:active {
   transform: translateY(1px);
 }
 
@@ -1272,7 +1295,7 @@ strong, b {
    ------------------------------------------------------------------------- */
 
 /* Universal Layout Utilities */
-.hidden { display: none !important; }
+.hidden { display: none; }
 .grid { display: grid; }
 .inline-grid { display: inline-grid; }
 
@@ -1435,7 +1458,7 @@ strong, b {
 .text-2xl { font-size: 24px; line-height: 32px; }
 .text-3xl { font-size: 30px; line-height: 36px; }
 
-.font-bold     { font-weight: 700; }
+.font-bold     { font-weight: 600; }
 .font-semibold { font-weight: 600; }
 .font-medium   { font-weight: 500; }
 .capitalize    { text-transform: capitalize; }
@@ -1488,34 +1511,34 @@ strong, b {
 }
 
 /* Dedicated Vision Layout Classes */
-.cyber-layout-grid {
+.app-layout-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
 @media (max-width: 1023px) {
-  .cyber-layout-grid {
+  .app-layout-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.cyber-preset-grid {
+.app-preset-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 8px;
 }
 @media (max-width: 800px) {
-  .cyber-preset-grid {
+  .app-preset-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 @media (max-width: 480px) {
-  .cyber-preset-grid {
+  .app-preset-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-.cyber-preset-thumb-box {
+.app-preset-thumb-box {
   width: 48px !important;
   height: 48px !important;
   min-width: 48px !important;
@@ -1529,14 +1552,14 @@ strong, b {
   display: block;
 }
 
-.cyber-preset-thumb-img {
+.app-preset-thumb-img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
   display: block !important;
 }
 
-.cyber-file-input-hidden {
+.app-file-input-hidden {
   display: none !important;
   visibility: hidden !important;
   position: absolute !important;
@@ -1608,7 +1631,7 @@ strong, b {
   }
 }
 
-@keyframes cyberPulseSweep {
+@keyframes glow-sweep {
   0% {
     top: -5%;
     opacity: 0;
@@ -1699,7 +1722,7 @@ strong, b {
     linear-gradient(to bottom, rgba(83, 69, 208, 0.12) 1px, transparent 1px);
 }
 
-/* Layer 3: 3D perspective cyber floor at viewport base */
+/* Layer 3: 3D perspective grid floor at viewport base */
 .dynamic-grid-perspective-floor {
   position: absolute;
   bottom: -80px;
@@ -1801,7 +1824,7 @@ strong, b {
   height: 2px;
   background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.8), rgba(146, 133, 255, 0.95), rgba(0, 240, 255, 0.8), transparent);
   box-shadow: 0 0 25px rgba(0, 240, 255, 0.8), 0 0 50px rgba(146, 133, 255, 0.5);
-  animation: cyberPulseSweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: glow-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
@@ -1867,3 +1890,13 @@ strong, b {
 
 
 
+
+
+/* STRICT TYPOGRAPHY GUARDRAILS: weights 400, 500, 600 only; min font-size 12px */
+b, strong, h1, h2, h3, h4, .font-bold, [style*="font-weight: 700"], [style*="font-weight:700"], [style*="font-weight: bold"] {
+  font-weight: 600 !important;
+}
+
+.text-\[10px\], .text-\[11px\], [style*="font-size: 10px"], [style*="font-size: 11px"], [style*="font-size:10px"], [style*="font-size:11px"], text[font-size="10"], text[font-size="11"], .recharts-cartesian-axis-tick-value {
+  font-size: 12px !important;
+}
