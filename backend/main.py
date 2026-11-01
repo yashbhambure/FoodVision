@@ -29,6 +29,7 @@ if str(_ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(_ROOT_DIR))
 
 from backend import config
+from backend.image_validator import validate_and_read_upload, validate_image_bytes
 from backend.dish_store import (
     MAX_EXAMPLES_PER_DISH,
     MAX_TAUGHT_DISHES,
@@ -115,44 +116,8 @@ async def predict_food_image(
     confidence metrics, and serving-based calorie estimations.
     Guarded with concurrency limits and bounded execution timeouts.
     """
-    if not file.filename:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="No filename provided in upload request."
-        )
-
-    # 1. Content-Type Validation
-    valid_content_types = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
-    if file.content_type and file.content_type.lower() not in valid_content_types:
-        # Fallback check on extension if MIME type is generic
-        ext = os.path.splitext(file.filename)[1].lower()
-        if ext not in (".jpg", ".jpeg", ".png", ".webp"):
-            raise HTTPException(
-                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                detail=f"Unsupported image format '{file.content_type}'. Please upload JPEG, PNG, or WebP images."
-            )
-
-    # 2. File Size and Content Reading
-    try:
-        contents = await file.read()
-    except Exception as e:
-        logger.warning("Error reading uploaded file: %s", e)
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Error reading uploaded file data."
-        )
-
-    if len(contents) > config.MAX_UPLOAD_SIZE_BYTES:
-        raise HTTPException(
-            status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", status.HTTP_413_REQUEST_ENTITY_TOO_LARGE),
-            detail=f"Uploaded file exceeds maximum limit of {config.MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB."
-        )
-
-    if len(contents) == 0:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Uploaded file is empty (0 bytes)."
-        )
+    # Layered Image Validation (MIME, magic signature, Pillow decode)
+    contents, _ = await validate_and_read_upload(file)
 
     # 3. Model Inference Execution in Threadpool with Timeout & Concurrency Guard
     try:
@@ -347,41 +312,8 @@ async def explain_food_image(
     Computes 2D Grad-CAM saliency explanation heatmap using authoritative backend.explain module.
     Default layer is features[7] (empirically selected for superior faithfulness).
     """
-    if not file.filename:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="No filename provided in explain request."
-        )
-
-    valid_content_types = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
-    valid_extensions = {".jpg", ".jpeg", ".png", ".webp"}
-    if file.content_type and file.content_type.lower() not in valid_content_types:
-        ext = os.path.splitext(file.filename or "")[1].lower()
-        if ext not in valid_extensions:
-            raise HTTPException(
-                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                detail=f"Unsupported format '{file.content_type}'. Upload JPEG, PNG, or WebP."
-            )
-
-    try:
-        contents = await file.read()
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Error reading uploaded file."
-        )
-
-    if len(contents) == 0:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Uploaded file is empty (0 bytes)."
-        )
-
-    if len(contents) > config.MAX_UPLOAD_SIZE_BYTES:
-        raise HTTPException(
-            status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", 413),
-            detail=f"Uploaded file exceeds {config.MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB limit."
-        )
+    # Layered Image Validation
+    contents, _ = await validate_and_read_upload(file)
 
     try:
         async with inference_semaphore:
@@ -413,43 +345,8 @@ async def explain_food_image(
 
 
 async def _validate_and_read_image_upload(file: UploadFile) -> bytes:
-    """Shared validator for image uploads: validates filename, MIME/extension, size, and returns bytes."""
-    if not file.filename:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="No filename provided in upload request."
-        )
-
-    valid_content_types = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
-    valid_extensions = {".jpg", ".jpeg", ".png", ".webp"}
-    if file.content_type and file.content_type.lower() not in valid_content_types:
-        ext = os.path.splitext(file.filename or "")[1].lower()
-        if ext not in valid_extensions:
-            raise HTTPException(
-                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                detail=f"Unsupported format '{file.content_type}'. Upload JPEG, PNG, or WebP."
-            )
-
-    try:
-        contents = await file.read()
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Error reading uploaded file."
-        )
-
-    if len(contents) == 0:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Uploaded file is empty (0 bytes)."
-        )
-
-    if len(contents) > config.MAX_UPLOAD_SIZE_BYTES:
-        raise HTTPException(
-            status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", 413),
-            detail=f"Uploaded file exceeds {config.MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB limit."
-        )
-
+    """Shared validator for image uploads: applies layered validation (MIME, magic signature, Pillow decode)."""
+    contents, _ = await validate_and_read_upload(file)
     return contents
 
 
@@ -717,36 +614,9 @@ async def teach_custom_dish(
             detail=f"Cannot upload more than {MAX_EXAMPLES_PER_DISH} photos at once."
         )
 
-    valid_content_types = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
-    valid_extensions = {".jpg", ".jpeg", ".png", ".webp"}
-
     embeddings = []
     for f in files:
-        if f.content_type and f.content_type.lower() not in valid_content_types:
-            ext = os.path.splitext(f.filename or "")[1].lower()
-            if ext not in valid_extensions:
-                raise HTTPException(
-                    status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                    detail=f"Unsupported format '{f.content_type}' for {f.filename}. Upload JPEG, PNG, or WebP."
-                )
-
-        try:
-            content = await f.read()
-        except Exception as e:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Error reading image {f.filename}: {e}"
-            )
-
-        if len(content) > MAX_UPLOAD_SIZE_BYTES:
-            raise HTTPException(
-                status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", status.HTTP_413_REQUEST_ENTITY_TOO_LARGE),
-                detail=f"File {f.filename} exceeds {MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB."
-            )
-
-        if len(content) == 0:
-            continue
-
+        content, _ = await validate_and_read_upload(f)
         try:
             emb = await run_in_threadpool(engine.extract_embedding_from_bytes, content)
             embeddings.append(emb)
@@ -833,36 +703,9 @@ async def add_examples_to_taught_dish(
             detail="At least one image file must be provided."
         )
 
-    valid_content_types = {"image/jpeg", "image/png", "image/webp", "image/jpg"}
-    valid_extensions = {".jpg", ".jpeg", ".png", ".webp"}
-
     embeddings = []
     for f in files:
-        if f.content_type and f.content_type.lower() not in valid_content_types:
-            ext = os.path.splitext(f.filename or "")[1].lower()
-            if ext not in valid_extensions:
-                raise HTTPException(
-                    status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                    detail=f"Unsupported format '{f.content_type}' for {f.filename}. Upload JPEG, PNG, or WebP."
-                )
-
-        try:
-            content = await f.read()
-        except Exception as e:
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Error reading image {f.filename}: {e}"
-            )
-
-        if len(content) > MAX_UPLOAD_SIZE_BYTES:
-            raise HTTPException(
-                status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", status.HTTP_413_REQUEST_ENTITY_TOO_LARGE),
-                detail=f"File {f.filename} exceeds {MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB."
-            )
-
-        if len(content) == 0:
-            continue
-
+        content, _ = await validate_and_read_upload(f)
         try:
             emb = await run_in_threadpool(engine.extract_embedding_from_bytes, content)
             embeddings.append(emb)

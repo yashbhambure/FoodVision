@@ -46,6 +46,7 @@ import {
 
 } from '@/services/api';
 
+import { validateMultipleImageFiles } from '@/utils/imageValidation';
 import type { PatchDishRequest, TaughtDishItem } from '@/types';
 
 
@@ -102,18 +103,46 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
 
 
 
+  const [isDragOverMain, setIsDragOverMain] = useState(false);
+  const [isDragOverModal, setIsDragOverModal] = useState(false);
+
+  const processIncomingFiles = async (rawFiles: File[]) => {
+    if (rawFiles.length === 0) return;
+    const { validFiles, errors } = await validateMultipleImageFiles(rawFiles);
+    if (errors.length > 0) {
+      setStatusMessage({
+        type: 'error',
+        text: errors.join(' | '),
+      });
+    }
+    if (validFiles.length > 0) {
+      const combined = [...selectedFiles, ...validFiles].slice(0, 30);
+      setSelectedFiles(combined);
+      if (errors.length === 0) {
+        setStatusMessage(null);
+      }
+    }
+  };
+
+  const processModalIncomingFiles = async (rawFiles: File[]) => {
+    if (rawFiles.length === 0) return;
+    const { validFiles, errors } = await validateMultipleImageFiles(rawFiles);
+    if (errors.length > 0) {
+      setStatusMessage({
+        type: 'error',
+        text: errors.join(' | '),
+      });
+    }
+    if (validFiles.length > 0) {
+      setExtraFiles((prev) => [...prev, ...validFiles].slice(0, 30));
+    }
+  };
+
   const handleFilesSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
-
     if (!e.target.files) return;
-
     const files = Array.from(e.target.files);
-
-    // Limit to 30 files total
-
-    const combined = [...selectedFiles, ...files].slice(0, 30);
-
-    setSelectedFiles(combined);
-
+    processIncomingFiles(files);
+    e.target.value = '';
   };
 
 
@@ -588,36 +617,39 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
 
             </label>
 
-            <div className="rounded-xl border border-dashed border-[var(--color-line-strong)] bg-[var(--color-surface-2)]/50 p-4 sm:p-5 text-center">
-
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragOverMain(true);
+              }}
+              onDragLeave={() => setIsDragOverMain(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDragOverMain(false);
+                if (e.dataTransfer.files) {
+                  processIncomingFiles(Array.from(e.dataTransfer.files));
+                }
+              }}
+              className={`rounded-xl border border-dashed transition-all p-4 sm:p-5 text-center ${
+                isDragOverMain
+                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-dim)]/20 shadow-[0_0_20px_rgba(0,240,255,0.2)]'
+                  : 'border-[var(--color-line-strong)] bg-[var(--color-surface-2)]/50'
+              }`}
+            >
               <Upload className="mx-auto h-7 w-7 text-[var(--accent-cyan)] mb-2" />
-
               <p className="text-xs text-[var(--color-text-2)] font-mono">
-
                 Drag and drop food photos here, or click to browse
-
               </p>
-
               <label className="mt-3 inline-flex min-h-[44px] min-w-[44px] items-center gap-2 px-4 py-2 rounded-xl bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/40 text-xs font-mono font-medium hover:bg-[var(--accent-cyan-dim)]/80 cursor-pointer">
-
                 <span>Select Photos ({selectedFiles.length} chosen)</span>
-
                 <input
-
                   type="file"
-
                   multiple
-
                   accept="image/jpeg,image/png,image/webp"
-
                   onChange={handleFilesSelected}
-
                   className="hidden"
-
                 />
-
               </label>
-
             </div>
 
           </div>
@@ -1240,38 +1272,41 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
 
 
 
-            <div className="rounded-xl border border-dashed border-[var(--color-line-strong)] bg-[var(--color-surface-2)]/50 p-4 sm:p-5 text-center">
-
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragOverModal(true);
+              }}
+              onDragLeave={() => setIsDragOverModal(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDragOverModal(false);
+                if (e.dataTransfer.files) {
+                  processModalIncomingFiles(Array.from(e.dataTransfer.files));
+                }
+              }}
+              className={`rounded-xl border border-dashed transition-all p-4 sm:p-5 text-center ${
+                isDragOverModal
+                  ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-dim)]/20 shadow-[0_0_20px_rgba(0,240,255,0.2)]'
+                  : 'border-[var(--color-line-strong)] bg-[var(--color-surface-2)]/50'
+              }`}
+            >
               <Upload className="mx-auto h-7 w-7 text-[var(--accent-cyan)] mb-2" />
-
               <label className="inline-flex min-h-[44px] min-w-[44px] items-center gap-2 px-4 py-2 rounded-xl bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/40 text-xs font-mono font-medium hover:bg-[var(--accent-cyan-dim)]/80 cursor-pointer">
-
                 <span>Select Photos ({extraFiles.length} chosen)</span>
-
                 <input
-
                   type="file"
-
                   multiple
-
                   accept="image/jpeg,image/png,image/webp"
-
                   onChange={(e) => {
-
                     if (e.target.files) {
-
-                      setExtraFiles(Array.from(e.target.files));
-
+                      processModalIncomingFiles(Array.from(e.target.files));
+                      e.target.value = '';
                     }
-
                   }}
-
                   className="hidden"
-
                 />
-
               </label>
-
             </div>
 
 
