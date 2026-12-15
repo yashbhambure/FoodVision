@@ -5,7 +5,9 @@
     "operating_point": "5th percentile of validation ID scores (95% ID kept)",
     "bootstrap_resamples": 1000,
     "seed": 42,
-    "created_at": "2026-10-25T12:06:05.452367+00:00"
+    "created_at": "2026-10-25T12:06:05.452367+00:00",
+    "cached_logits_sha256": "106c1e350bfdeda3f74a0973233ec12e689c34fc041e48cda98ffcf57d86ccfb",
+    "headline": "22,664 of 25,250 (89.76%) with the app's EXIF-corrected pipeline"
   },
   "best_score": {
     "metric_key": "max_logit",

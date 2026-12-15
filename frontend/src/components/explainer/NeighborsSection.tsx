@@ -11,9 +11,9 @@ interface NeighborsSectionProps {
 
 export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Top Banner: Consensus Status & Plurality Summary */}
-      <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
             className={`p-2 rounded-xl shrink-0 ${
@@ -59,7 +59,7 @@ export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
           Top-5 Cosine-Nearest Food-101 Benchmark Vectors
         </h4>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
           {data.neighbors.map((neighbor, idx) => {
             const thumbUrl = neighbor.thumbnail_url.startsWith('http')
               ? neighbor.thumbnail_url
@@ -111,7 +111,7 @@ export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
       </div>
 
       {/* Vote Distribution Breakdown */}
-      <div className="p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-3">
+      <div className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-3">
         <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-3)]">
           k=5 Plurality Distribution
         </h4>
@@ -146,7 +146,7 @@ export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
       </div>
 
       {/* Mandatory Approved Benchmark Qualification Banner */}
-      <div className="p-4 rounded-2xl bg-[var(--color-surface-2)] border border-[var(--color-line)] space-y-2">
+      <div className="p-4 sm:p-5 rounded-2xl bg-[var(--color-surface-2)] border border-[var(--color-line)] space-y-2">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-[var(--accent-cyan)]" />
           <h5 className="text-xs font-mono font-semibold text-[var(--color-text)] uppercase tracking-wider">

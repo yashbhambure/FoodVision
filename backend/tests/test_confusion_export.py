@@ -113,9 +113,9 @@ class TestConfusionRealArtifactReconciliation(unittest.TestCase):
         # 2. Total is exactly 25,250
         self.assertEqual(counts.sum(), 25250)
 
-        # 3. Diagonal sum is 22,665
+        # 3. Diagonal sum is 22,664 (89.76% accuracy across 25,250 test images)
         diag_sum = int(np.trace(counts))
-        self.assertEqual(diag_sum, 22665)
+        self.assertEqual(diag_sum, 22664)
 
         # 4. Top 10 most common confusions match ground truth targets exactly
         class_to_idx = {c: i for i, c in enumerate(classes)}

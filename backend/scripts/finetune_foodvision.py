@@ -108,7 +108,7 @@ def render_accuracy_comparison_png(baseline_acc, final_acc, baseline_top5, final
     draw = ImageDraw.Draw(img)
 
     # Title & border
-    draw.text((40, 25), "FoodVision AI - Model Accuracy Comparison (Food-101)", fill=(30, 30, 30))
+    draw.text((40, 25), "FoodVision - Model Accuracy Comparison (Food-101)", fill=(30, 30, 30))
     draw.rectangle([40, 70, img_w - 40, img_h - 70], outline=(200, 200, 205), fill=(255, 255, 255))
 
     # Gridlines for 0%, 25%, 50%, 75%, 100%

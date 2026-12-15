@@ -740,7 +740,7 @@ export const ConfusionMatrixSection: React.FC = () => {
               </h3>
               <span
                 style={{
-                  fontSize: '11px',
+                  fontSize: '12px',
                   fontWeight: 600,
                   padding: '2px 8px',
                   borderRadius: '6px',
@@ -811,20 +811,20 @@ export const ConfusionMatrixSection: React.FC = () => {
             }}
           >
             <div style={{ padding: '10px 14px', borderRadius: '6px', backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-line)' }}>
-              <span style={{ fontSize: '11px', color: 'var(--color-text-3)', display: 'block' }}>Target Split</span>
+              <span style={{ fontSize: '12px', color: 'var(--color-text-3)', display: 'block' }}>Target Split</span>
               <strong style={{ fontSize: '12px', color: 'var(--color-text)' }}>Official Food-101 Test Set</strong>
             </div>
             <div style={{ padding: '10px 14px', borderRadius: '6px', backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-line)' }}>
-              <span style={{ fontSize: '11px', color: 'var(--color-text-3)', display: 'block' }}>Sample Size</span>
+              <span style={{ fontSize: '12px', color: 'var(--color-text-3)', display: 'block' }}>Sample Size</span>
               <strong style={{ fontSize: '12px', color: 'var(--color-text)' }}>25,250 images (250 / dish)</strong>
             </div>
             <div style={{ padding: '10px 14px', borderRadius: '6px', backgroundColor: 'var(--color-surface-1)', border: '1px solid var(--color-line)' }}>
-              <span style={{ fontSize: '11px', color: 'var(--color-text-3)', display: 'block' }}>Authoritative Exporter</span>
+              <span style={{ fontSize: '12px', color: 'var(--color-text-3)', display: 'block' }}>Authoritative Exporter</span>
               <strong style={{ fontSize: '12px', color: 'var(--color-accent)' }}>backend.scripts.export_confusion</strong>
             </div>
           </div>
 
-          <div style={{ marginTop: '4px', fontSize: '11px', color: 'var(--color-text-3)' }}>
+          <div style={{ marginTop: '4px', fontSize: '12px', color: 'var(--color-text-3)' }}>
             To measure and export the official matrix, run in your terminal:
             <code
               style={{
@@ -835,7 +835,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 backgroundColor: 'var(--color-surface-1)',
                 color: 'var(--color-accent)',
                 fontFamily: 'monospace',
-                fontSize: '11px',
+                fontSize: '12px',
               }}
             >
               python -m backend.scripts.export_confusion --device cpu
@@ -843,7 +843,7 @@ export const ConfusionMatrixSection: React.FC = () => {
           </div>
         </div>
 
-        <p style={{ fontSize: '11px', color: 'var(--color-text-3)', margin: 0 }}>
+        <p style={{ fontSize: '12px', color: 'var(--color-text-3)', margin: 0 }}>
           <strong>Caption:</strong> Official test split, 25,250 images (250 per dish), foodvision_v2.pth, local CPU fp32.
         </p>
       </div>
@@ -856,13 +856,7 @@ export const ConfusionMatrixSection: React.FC = () => {
   return (
     <div
       id="confusion-matrix"
-      className="w-full flex flex-col gap-5"
-      style={{
-        padding: '24px',
-        borderRadius: '12px',
-        backgroundColor: 'var(--color-surface-1)',
-        border: '1px solid var(--color-line)',
-      }}
+      className="w-full flex flex-col gap-6 p-5 sm:p-6 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)]"
     >
       {/* Screen reader live announcer */}
       <div id={announcementId} className="sr-only" aria-live="polite" aria-atomic="true">
@@ -878,7 +872,7 @@ export const ConfusionMatrixSection: React.FC = () => {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
             <span
               style={{
-                fontSize: '11px',
+                fontSize: '12px',
                 padding: '2px 8px',
                 borderRadius: '6px',
                 backgroundColor: 'rgba(52, 211, 153, 0.12)',
@@ -899,7 +893,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 backgroundColor: 'var(--color-surface-2)',
                 border: '1px solid var(--color-ctrl-border)',
                 color: 'var(--color-text)',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: 500,
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -920,22 +914,12 @@ export const ConfusionMatrixSection: React.FC = () => {
 
       {/* Controls Bar */}
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '12px',
-          padding: '12px 16px',
-          borderRadius: '8px',
-          backgroundColor: 'var(--color-surface-2)',
-          border: '1px solid var(--color-line)',
-        }}
+        className="flex items-center justify-between flex-wrap gap-3.5 p-3.5 sm:p-4 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)]"
       >
         {/* Left: Ordering & Scale Switches */}
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
           {/* Order by */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--color-text-3)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--color-text-3)' }}>
             <span>Order:</span>
             <button
               type="button"
@@ -944,7 +928,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 height: '28px',
                 padding: '0 10px',
                 borderRadius: '6px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: orderMode === 'confusion' ? 600 : 400,
                 backgroundColor: orderMode === 'confusion' ? 'var(--color-accent)' : 'transparent',
                 color: orderMode === 'confusion' ? 'var(--color-on-accent)' : 'var(--color-text-2)',
@@ -961,7 +945,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 height: '28px',
                 padding: '0 10px',
                 borderRadius: '6px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: orderMode === 'alphabetical' ? 600 : 400,
                 backgroundColor: orderMode === 'alphabetical' ? 'var(--color-accent)' : 'transparent',
                 color: orderMode === 'alphabetical' ? 'var(--color-on-accent)' : 'var(--color-text-2)',
@@ -978,7 +962,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 height: '28px',
                 padding: '0 10px',
                 borderRadius: '6px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: orderMode === 'recall' ? 600 : 400,
                 backgroundColor: orderMode === 'recall' ? 'var(--color-accent)' : 'transparent',
                 color: orderMode === 'recall' ? 'var(--color-on-accent)' : 'var(--color-text-2)',
@@ -991,7 +975,7 @@ export const ConfusionMatrixSection: React.FC = () => {
           </div>
 
           {/* Scale mode */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--color-text-3)' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--color-text-3)' }}>
             <span>Scale:</span>
             <button
               type="button"
@@ -1000,7 +984,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 height: '28px',
                 padding: '0 8px',
                 borderRadius: '6px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: scaleMode === 'counts' ? 600 : 400,
                 backgroundColor: scaleMode === 'counts' ? 'var(--color-surface-3)' : 'transparent',
                 color: scaleMode === 'counts' ? 'var(--color-text)' : 'var(--color-text-2)',
@@ -1017,7 +1001,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 height: '28px',
                 padding: '0 8px',
                 borderRadius: '6px',
-                fontSize: '11px',
+                fontSize: '12px',
                 fontWeight: scaleMode === 'rate' ? 600 : 400,
                 backgroundColor: scaleMode === 'rate' ? 'var(--color-surface-3)' : 'transparent',
                 color: scaleMode === 'rate' ? 'var(--color-text)' : 'var(--color-text-2)',
@@ -1058,7 +1042,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 borderRadius: '6px',
                 backgroundColor: 'var(--color-surface-1)',
                 border: '1px solid var(--color-ctrl-border)',
-                fontSize: '11px',
+                fontSize: '12px',
                 color: 'var(--color-text)',
               }}
             />
@@ -1153,17 +1137,13 @@ export const ConfusionMatrixSection: React.FC = () => {
           MAIN 12-COLUMN MODULE (7fr 5fr)
           ----------------------------------------------------------------- */}
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 7fr) minmax(0, 5fr)',
-          gap: '20px',
-          alignItems: 'stretch',
-        }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
       >
         {/* Left (7 Cols): Matrix Canvas with Marginals and Legend */}
         <div
           ref={containerRef}
           onWheel={handleWheel}
+          className="lg:col-span-7"
           style={{
             position: 'relative',
             borderRadius: '10px',
@@ -1223,7 +1203,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                   boxShadow: '0 4px 12px rgba(0, 0, 0, 0.4)',
                   borderRadius: '6px',
                   padding: '6px 10px',
-                  fontSize: '11px',
+                  fontSize: '12px',
                   lineHeight: 1.4,
                   whiteSpace: 'nowrap',
                 }}
@@ -1264,7 +1244,7 @@ export const ConfusionMatrixSection: React.FC = () => {
               justifyContent: 'space-between',
               paddingTop: '12px',
               borderTop: '1px solid var(--color-line)',
-              fontSize: '11px',
+              fontSize: '12px',
               color: 'var(--color-text-3)',
               flexWrap: 'wrap',
               gap: '10px',
@@ -1298,6 +1278,7 @@ export const ConfusionMatrixSection: React.FC = () => {
 
         {/* Right (5 Cols): Top 15 Undirected Pairs & Detail Panel */}
         <div
+          className="lg:col-span-5"
           style={{
             display: 'flex',
             flexDirection: 'column',
@@ -1321,7 +1302,7 @@ export const ConfusionMatrixSection: React.FC = () => {
               <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text)' }}>
                 Most Confused Pairs (Top 15 Undirected)
               </span>
-              <span style={{ fontSize: '11px', color: 'var(--color-text-3)' }}>
+              <span style={{ fontSize: '12px', color: 'var(--color-text-3)' }}>
                 Bidirectional
               </span>
             </div>
@@ -1361,14 +1342,14 @@ export const ConfusionMatrixSection: React.FC = () => {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                      <span className="mono" style={{ fontSize: '11px', color: 'var(--color-text-3)', width: '16px' }}>
+                      <span className="mono" style={{ fontSize: '12px', color: 'var(--color-text-3)', width: '16px' }}>
                         {idx + 1}.
                       </span>
                       <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                         <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                           {formatDishName(pair.dishA)} <span style={{ color: 'var(--color-text-3)' }}>&harr;</span> {formatDishName(pair.dishB)}
                         </span>
-                        <span style={{ fontSize: '10px', color: 'var(--color-text-3)' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--color-text-3)' }}>
                           {pair.countAtoB} + {pair.countBtoA} mutual errors
                         </span>
                       </div>
@@ -1422,7 +1403,7 @@ export const ConfusionMatrixSection: React.FC = () => {
               {activeCellData && (
                 <span
                   style={{
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontWeight: 600,
                     color: 'var(--color-accent)',
                   }}
@@ -1435,7 +1416,7 @@ export const ConfusionMatrixSection: React.FC = () => {
             {activeCellData ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px' }}>
                 <div>
-                  <span style={{ color: 'var(--color-text-3)', fontSize: '11px', display: 'block' }}>
+                  <span style={{ color: 'var(--color-text-3)', fontSize: '12px', display: 'block' }}>
                     Active Dish (True Class):
                   </span>
                   <strong style={{ fontSize: '14px', color: 'var(--color-text)' }}>
@@ -1445,7 +1426,7 @@ export const ConfusionMatrixSection: React.FC = () => {
 
                 {/* 5 Most frequent wrong predictions */}
                 <div>
-                  <span style={{ color: 'var(--color-text-3)', fontSize: '11px', display: 'block', marginBottom: '4px' }}>
+                  <span style={{ color: 'var(--color-text-3)', fontSize: '12px', display: 'block', marginBottom: '4px' }}>
                     Most frequent wrong predictions:
                   </span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -1460,7 +1441,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                             padding: '4px 8px',
                             borderRadius: '4px',
                             backgroundColor: 'var(--color-surface-1)',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
                           <span style={{ color: 'var(--color-text-2)' }}>{formatDishName(item.name)}</span>
@@ -1470,14 +1451,14 @@ export const ConfusionMatrixSection: React.FC = () => {
                         </div>
                       ))
                     ) : (
-                      <span style={{ color: 'var(--color-text-3)', fontSize: '11px' }}>Zero misclassifications observed</span>
+                      <span style={{ color: 'var(--color-text-3)', fontSize: '12px' }}>Zero misclassifications observed</span>
                     )}
                   </div>
                 </div>
 
                 {/* Dishes most often mistaken for it */}
                 <div>
-                  <span style={{ color: 'var(--color-text-3)', fontSize: '11px', display: 'block', marginBottom: '4px' }}>
+                  <span style={{ color: 'var(--color-text-3)', fontSize: '12px', display: 'block', marginBottom: '4px' }}>
                     Dishes most often mistaken for {formatDishName(activeCellData.trueName)}:
                   </span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -1492,7 +1473,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                             padding: '4px 8px',
                             borderRadius: '4px',
                             backgroundColor: 'var(--color-surface-1)',
-                            fontSize: '11px',
+                            fontSize: '12px',
                           }}
                         >
                           <span style={{ color: 'var(--color-text-2)' }}>{formatDishName(item.name)}</span>
@@ -1502,7 +1483,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                         </div>
                       ))
                     ) : (
-                      <span style={{ color: 'var(--color-text-3)', fontSize: '11px' }}>Zero other dishes mistaken for it</span>
+                      <span style={{ color: 'var(--color-text-3)', fontSize: '12px' }}>Zero other dishes mistaken for it</span>
                     )}
                   </div>
                 </div>
@@ -1513,7 +1494,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                     borderRadius: '6px',
                     backgroundColor: 'var(--color-surface-1)',
                     border: '1px solid var(--color-line)',
-                    fontSize: '11px',
+                    fontSize: '12px',
                     color: 'var(--color-text-3)',
                     lineHeight: 1.4,
                   }}
@@ -1531,7 +1512,7 @@ export const ConfusionMatrixSection: React.FC = () => {
       </div>
 
       {/* Caption */}
-      <p style={{ fontSize: '11px', color: 'var(--color-text-3)', lineHeight: '16px', margin: '8px 0 0 0' }}>
+      <p style={{ fontSize: '12px', color: 'var(--color-text-3)', lineHeight: '16px', margin: '8px 0 0 0' }}>
         <strong>Caption:</strong> Official test split, 25,250 images (250 per dish), foodvision_v2.pth, local CPU fp32.
       </p>
 
@@ -1582,7 +1563,7 @@ export const ConfusionMatrixSection: React.FC = () => {
                 <h4 id="table-modal-title" style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-text)', margin: 0 }}>
                   Top 50 Most Confused Dish Pairs
                 </h4>
-                <span style={{ fontSize: '11px', color: 'var(--color-text-3)' }}>
+                <span style={{ fontSize: '12px', color: 'var(--color-text-3)' }}>
                   Accessible tabular export of empirical test confusion counts
                 </span>
               </div>
@@ -1610,7 +1591,7 @@ export const ConfusionMatrixSection: React.FC = () => {
             <div style={{ overflowY: 'auto', padding: '16px 20px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid var(--color-line)', color: 'var(--color-text-3)', fontSize: '11px' }}>
+                  <tr style={{ borderBottom: '1px solid var(--color-line)', color: 'var(--color-text-3)', fontSize: '12px' }}>
                     <th style={{ padding: '8px 6px' }}>#</th>
                     <th style={{ padding: '8px 6px' }}>Dish A</th>
                     <th style={{ padding: '8px 6px' }}>Dish B</th>

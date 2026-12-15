@@ -335,7 +335,7 @@ def build_gradio_demo():
     """Constructs the Gradio demo interface with correct Blocks context scoping."""
     if not HAS_GRADIO or gr is None:
         return None
-    with gr.Blocks(title="FoodVision AI — Deep Learning Food Recognition") as demo_obj:
+    with gr.Blocks(title="FoodVision — Deep Learning Food Recognition") as demo_obj:
         gr.HTML(uic.build_background_canvas_html())
         gr.HTML(f"<style>{uic.FULL_CSS}</style>")
         with gr.Column(elem_classes=["fv-container"]):
@@ -393,7 +393,7 @@ if __name__ == "__main__":
     import time
     import uvicorn
 
-    parser = argparse.ArgumentParser(description="FoodVision AI Backend Server")
+    parser = argparse.ArgumentParser(description="FoodVision Backend Server")
     parser.add_argument("--host", default="127.0.0.1", help="Host IP to bind (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="Port to bind (default: 8000)")
     parser.add_argument("--restart", action="store_true", help="Terminate existing process on port and restart")
@@ -416,7 +416,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     print("=" * 70)
-    print("FoodVision AI — Neural Gastronomy Intelligence")
+    print("FoodVision — Visual Food Recognition")
     print("FastAPI Backend & Custom React + TypeScript Application")
     print(f"Serving on: http://{HOST}:{PORT}")
     print("=" * 70)

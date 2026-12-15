@@ -27,15 +27,15 @@ export const MetricValue: React.FC<MetricValueProps> = ({
 }) => {
   const valueSizeClass =
     size === 'lg'
-      ? 'text-2xl sm:text-3xl font-extrabold'
+      ? 'text-2xl sm:text-3xl font-semibold'
       : size === 'sm'
-      ? 'text-base sm:text-lg font-bold'
-      : 'text-xl sm:text-2xl font-extrabold';
+      ? 'text-base sm:text-lg font-semibold'
+      : 'text-xl sm:text-2xl font-semibold';
 
   return (
     <div className={`flex flex-col justify-between ${className}`}>
       <div className="flex items-center justify-between gap-2 mb-1">
-        <span className="text-xs font-mono uppercase font-bold text-muted truncate">
+        <span className="text-xs font-mono uppercase font-semibold text-muted truncate">
           {label}
         </span>
         {icon && <span className="text-secondary shrink-0">{icon}</span>}

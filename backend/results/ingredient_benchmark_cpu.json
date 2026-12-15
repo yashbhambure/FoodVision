@@ -1,0 +1,40 @@
+{
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "logical_cpus": 8,
+    "pytorch_version": "2.14.1+cpu"
+  },
+  "model_spec": {
+    "architecture": "MobileNetV3-Large + LR-ASPP",
+    "num_classes": 104,
+    "total_parameters": 3235648,
+    "param_millions": 3.24
+  },
+  "resolutions": {
+    "256x256": {
+      "resolution": "256x256",
+      "warmup_iterations": 5,
+      "benchmark_iterations": 30,
+      "median_ms": 66.05,
+      "mean_ms": 66.68,
+      "p95_ms": 81.26,
+      "min_ms": 56.53,
+      "max_ms": 86.5,
+      "std_ms": 7.96,
+      "peak_ram_mb": 0.01
+    },
+    "320x320": {
+      "resolution": "320x320",
+      "warmup_iterations": 5,
+      "benchmark_iterations": 30,
+      "median_ms": 119.72,
+      "mean_ms": 123.97,
+      "p95_ms": 186.12,
+      "min_ms": 76.62,
+      "max_ms": 200.5,
+      "std_ms": 32.13,
+      "peak_ram_mb": 0.01
+    }
+  }
+}

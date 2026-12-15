@@ -6,6 +6,12 @@ import { ImageScanner } from '@/components/upload/ImageScanner';
 import { PredictionPanel } from '@/components/panels/PredictionPanel';
 import { RunTimingPanel } from '@/components/panels/RunTimingPanel';
 import { PatternExplainer } from '@/components/explainer/PatternExplainer';
+import { IngredientSection } from '@/components/ingredients/IngredientSection';
+import { NutritionSection } from '@/components/nutrition/NutritionSection';
+import { SubstitutionDashboard } from '@/components/substitution/SubstitutionDashboard';
+import { MultiFoodDetectionOverlay } from '@/components/predictions/MultiFoodDetectionOverlay';
+import { PortionIntelligenceCard } from '@/components/predictions/PortionIntelligenceCard';
+import { MultimodalAssistantCard } from '@/components/assistant/MultimodalAssistantCard';
 import { predictImage } from '@/services/api';
 import type { PredictionResponse } from '@/types';
 import {
@@ -89,8 +95,8 @@ function AnalyzerContent() {
   }, [sampleParam, selectedFile, handleImageSelected]);
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
         {/* Left Column: Image Scanner (Upload, Camera, Presets) */}
         <div className="lg:col-span-6 flex flex-col h-full">
           <ImageScanner
@@ -114,8 +120,57 @@ function AnalyzerContent() {
         </div>
       </div>
 
+      {/* Phase 6A/6B: Multi-Food Recognition & Object Detection Section */}
+      {selectedPreviewUrl && (
+        <section id="multi-food-detection-section" className="w-full">
+          <MultiFoodDetectionOverlay
+            imageFile={selectedFile}
+            previewUrl={selectedPreviewUrl}
+          />
+        </section>
+      )}
+
+      {/* Phase 6C: Portion Estimation & Volume Intelligence Section */}
+      {selectedFile && (
+        <section id="portion-intelligence-section" className="w-full">
+          <PortionIntelligenceCard
+            imageFile={selectedFile}
+          />
+        </section>
+      )}
+
+      {/* Ingredient Intelligence Section */}
+      {selectedFile && (
+        <IngredientSection
+          imageFile={selectedFile}
+          previewUrl={selectedPreviewUrl}
+          dishHint={prediction?.raw_class}
+        />
+      )}
+
+      {/* Smart Nutrition Intelligence Section */}
+      <NutritionSection
+        prediction={prediction}
+        isAnalyzing={isAnalyzing}
+      />
+
+      {/* Smart Food Substitution Engine Section */}
+      <SubstitutionDashboard
+        initialFoodKey={prediction?.raw_class}
+        embedded={true}
+      />
+
+      {/* Phase 6E: Multimodal Food Intelligence Assistant Section */}
+      <section id="multimodal-assistant-section" className="w-full">
+        <MultimodalAssistantCard
+          imageFile={selectedFile}
+          previewUrl={selectedPreviewUrl}
+          prediction={prediction}
+        />
+      </section>
+
       {/* Dedicated Insights / Pattern Explainer Subsection */}
-      <section id="pattern-explainer-section">
+      <section id="pattern-explainer-section" className="w-full">
         <PatternExplainer
           imageFile={selectedFile}
           previewUrl={selectedPreviewUrl}

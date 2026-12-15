@@ -1,29 +1,18 @@
 'use client';
 
-
-
 import React, { useState } from 'react';
-
+import Link from 'next/link';
 import {
-
   Flame,
-
   ShieldAlert,
-
   BarChart2,
-
   Sparkles,
-
   Info,
-
   AlertTriangle,
-
   Utensils,
-
+  BookOpen,
 } from 'lucide-react';
-
 import type { PredictionResponse } from '@/types';
-
 import { PatternExplainer } from '../explainer/PatternExplainer';
 
 
@@ -128,8 +117,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
     return (
 
       <div className="flex flex-col gap-5 h-full justify-between">
-
-        <div className="app-panel p-8 flex-1 flex flex-col items-center justify-center min-h-[350px] sm:min-h-[360px] text-center relative overflow-hidden">
+        <div className="app-panel p-5 sm:p-6 flex-1 flex flex-col items-center justify-center min-h-[350px] sm:min-h-[360px] text-center relative overflow-hidden">
 
           <div className="corner-bracket corner-tl" />
 
@@ -234,8 +222,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
     <div className="flex flex-col gap-4">
 
       {/* Result Card with Segmented Control */}
-
-      <div className="app-panel p-5 relative overflow-hidden">
+      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
 
         <div className="corner-bracket corner-tl" />
 
@@ -266,53 +253,42 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
 
           {/* Segmented Control with >= 44px touch targets */}
-
-          <div className="inline-flex rounded-xl p-1 bg-[var(--color-surface-2)] border border-[var(--color-line)] self-start sm:self-auto">
-
+          <div
+            role="tablist"
+            aria-label="Prediction analysis views"
+            className="inline-flex rounded-xl p-1 bg-[var(--color-surface-2)] border border-[var(--color-line)] self-start sm:self-auto"
+          >
             <button
-
+              id="tab-prediction"
+              role="tab"
+              aria-selected={activeSegment === 'prediction'}
+              aria-controls="panel-prediction"
               type="button"
-
               onClick={() => setActiveSegment('prediction')}
-
-              className={`min-h-[44px] flex-1 sm:flex-initial min-w-[110px] sm:min-w-[120px] px-3.5 sm:px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all text-center ${
-
+              className={`min-h-[44px] flex-1 sm:flex-initial min-w-[110px] sm:min-w-[120px] px-3.5 sm:px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all text-center cursor-pointer ${
                 activeSegment === 'prediction'
-
                   ? 'bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/40 shadow-sm'
-
                   : 'text-[var(--color-text-2)] hover:text-[var(--color-text)]'
-
               }`}
-
             >
-
               Prediction
-
             </button>
 
             <button
-
+              id="tab-why"
+              role="tab"
+              aria-selected={activeSegment === 'why'}
+              aria-controls="panel-why"
               type="button"
-
               onClick={() => setActiveSegment('why')}
-
-              className={`min-h-[44px] flex-1 sm:flex-initial min-w-[120px] sm:min-w-[140px] px-3.5 sm:px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all text-center ${
-
+              className={`min-h-[44px] flex-1 sm:flex-initial min-w-[120px] sm:min-w-[140px] px-3.5 sm:px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all text-center cursor-pointer ${
                 activeSegment === 'why'
-
                   ? 'bg-[var(--accent-purple-dim)] text-[var(--accent-purple)] border border-[var(--accent-purple)]/40 shadow-sm'
-
                   : 'text-[var(--color-text-2)] hover:text-[var(--color-text)]'
-
               }`}
-
             >
-
               Why this result
-
             </button>
-
           </div>
 
         </div>
@@ -320,10 +296,13 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
 
         {/* SEGMENT 1: PREDICTION VIEW */}
-
         {activeSegment === 'prediction' && (
-
-          <div className="space-y-5">
+          <div
+            id="panel-prediction"
+            role="tabpanel"
+            aria-labelledby="tab-prediction"
+            className="space-y-5"
+          >
 
             {/* Taught Dish Match Banner: Show BOTH Candidates */}
 
@@ -364,33 +343,36 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
                     </h3>
 
                     <p className="text-xs text-[var(--color-text-2)] mt-1">
-
                       Matched custom dish prototype (margin: +{(prediction.matched_taught_dish.margin * 100).toFixed(1)}% vs runner-up).
-
                     </p>
 
+                    {/* View Recipe & Ingredients Link */}
+                    <div className="mt-3.5 pt-3 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2">
+                      <Link
+                        href={`/dishes?viewRecipe=${encodeURIComponent(prediction.matched_taught_dish.dish_id)}`}
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-mono font-semibold hover:bg-emerald-500/30 transition-all shadow-xs"
+                      >
+                        <BookOpen className="h-4 w-4 text-emerald-400" />
+                        <span>View Saved Recipe & Ingredients</span>
+                      </Link>
 
+                      {prediction.matched_taught_dish.estimated_calories && (
+                        <span className="text-xs font-mono text-emerald-300/80">
+                          ~{prediction.matched_taught_dish.estimated_calories} kcal ({prediction.matched_taught_dish.calories_label || 'your estimate'})
+                        </span>
+                      )}
+                    </div>
 
                     {/* Show model's best known guess */}
-
                     {prediction.best_known_guess && (
-
                       <div className="mt-3 pt-3 border-t border-emerald-500/20 flex items-center justify-between text-xs">
-
                         <span className="text-[var(--color-text-3)] font-mono">
-
                           Model&apos;s best known guess:
-
                         </span>
-
                         <span className="font-semibold text-[var(--color-text)]">
-
                           {prediction.best_known_guess.class_name} ({prediction.best_known_guess.percentage})
-
                         </span>
-
                       </div>
-
                     )}
 
                   </div>
@@ -608,45 +590,25 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
 
             {/* Nutritional & Energy Estimates */}
-
             {prediction.calorie_info && (
-
-              <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex items-center justify-between gap-3">
-
+              <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-
                   <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
-
                     <Flame className="h-4 w-4" />
-
                   </div>
-
                   <div>
-
                     <span className="text-xs font-mono text-[var(--color-text-3)] block uppercase">
-
                       Estimated Energy ({prediction.calorie_info.serving || 'Standard Serving'})
-
                     </span>
-
                     <span className="text-base font-semibold text-[var(--color-text)]">
-
                       {prediction.calorie_info.calories} kcal
-
                     </span>
-
                   </div>
-
                 </div>
-
-                <span className="text-xs text-[var(--color-text-3)] font-mono max-w-[180px] text-right text-[10px] sm:text-xs">
-
+                <span className="text-xs text-[var(--color-text-3)] font-mono max-w-[180px] text-right">
                   {prediction.calorie_info.disclaimer}
-
                 </span>
-
               </div>
-
             )}
 
           </div>
@@ -657,7 +619,12 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
         {/* SEGMENT 2: WHY THIS RESULT (PATTERN EXPLAINER) */}
         {activeSegment === 'why' && (
-          <div className="space-y-4">
+          <div
+            id="panel-why"
+            role="tabpanel"
+            aria-labelledby="tab-why"
+            className="space-y-4"
+          >
             <PatternExplainer
               imageFile={imageFile || null}
               previewUrl={previewUrl || null}

@@ -1,0 +1,314 @@
+{
+  "steak <-> filet_mignon": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 0,
+    "mean_rate_pct": 0.0,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.0,
+    "draw_bootstrap_95_ci_pct": [
+      0.0,
+      0.0
+    ],
+    "draw_rates_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "tuna_tartare <-> beef_tartare": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 9,
+    "mean_rate_pct": 0.18,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.4,
+    "draw_bootstrap_95_ci_pct": [
+      0.08,
+      0.28
+    ],
+    "draw_rates_pct": [
+      0.0,
+      0.0,
+      0.4,
+      0.2,
+      0.0,
+      0.0,
+      0.2,
+      0.4,
+      0.2,
+      0.4
+    ]
+  },
+  "chocolate_mousse <-> chocolate_cake": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 7,
+    "mean_rate_pct": 0.14,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.6,
+    "draw_bootstrap_95_ci_pct": [
+      0.02,
+      0.26
+    ],
+    "draw_rates_pct": [
+      0.4,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.6,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "apple_pie <-> bread_pudding": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 0,
+    "mean_rate_pct": 0.0,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.0,
+    "draw_bootstrap_95_ci_pct": [
+      0.0,
+      0.0
+    ],
+    "draw_rates_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pho <-> ramen": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 27,
+    "mean_rate_pct": 0.54,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.8,
+    "draw_bootstrap_95_ci_pct": [
+      0.4,
+      0.66
+    ],
+    "draw_rates_pct": [
+      0.6,
+      0.6,
+      0.0,
+      0.4,
+      0.4,
+      0.8,
+      0.8,
+      0.6,
+      0.6,
+      0.6
+    ]
+  },
+  "fried_calamari <-> onion_rings": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 53,
+    "mean_rate_pct": 1.06,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 1.6,
+    "draw_bootstrap_95_ci_pct": [
+      0.76,
+      1.32
+    ],
+    "draw_rates_pct": [
+      1.0,
+      1.4,
+      1.6,
+      1.2,
+      1.6,
+      1.2,
+      0.0,
+      1.2,
+      0.6,
+      0.8
+    ]
+  },
+  "breakfast_burrito <-> chicken_quesadilla": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 3,
+    "mean_rate_pct": 0.06,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.4,
+    "draw_bootstrap_95_ci_pct": [
+      0.0,
+      0.14
+    ],
+    "draw_rates_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.4,
+      0.0
+    ]
+  },
+  "grilled_salmon <-> pork_chop": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 0,
+    "mean_rate_pct": 0.0,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.0,
+    "draw_bootstrap_95_ci_pct": [
+      0.0,
+      0.0
+    ],
+    "draw_rates_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "sashimi <-> sushi": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 2,
+    "mean_rate_pct": 0.04,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.2,
+    "draw_bootstrap_95_ci_pct": [
+      0.0,
+      0.1
+    ],
+    "draw_rates_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.0
+    ]
+  },
+  "chocolate_mousse <-> tiramisu": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 6,
+    "mean_rate_pct": 0.12,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.2,
+    "draw_bootstrap_95_ci_pct": [
+      0.06,
+      0.18
+    ],
+    "draw_rates_pct": [
+      0.2,
+      0.2,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.0,
+      0.2,
+      0.2
+    ]
+  },
+  "prime_rib <-> steak": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 15,
+    "mean_rate_pct": 0.3,
+    "min_draw_rate_pct": 0.2,
+    "max_draw_rate_pct": 0.6,
+    "draw_bootstrap_95_ci_pct": [
+      0.22,
+      0.38
+    ],
+    "draw_rates_pct": [
+      0.4,
+      0.2,
+      0.2,
+      0.2,
+      0.4,
+      0.4,
+      0.2,
+      0.2,
+      0.2,
+      0.6
+    ]
+  },
+  "cheesecake <-> strawberry_shortcake": {
+    "k": 5,
+    "tau": 0.64,
+    "delta": 0.1,
+    "total_trials": 5000,
+    "total_hijacks": 7,
+    "mean_rate_pct": 0.14,
+    "min_draw_rate_pct": 0.0,
+    "max_draw_rate_pct": 0.4,
+    "draw_bootstrap_95_ci_pct": [
+      0.06,
+      0.22
+    ],
+    "draw_rates_pct": [
+      0.4,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.0
+    ]
+  }
+}

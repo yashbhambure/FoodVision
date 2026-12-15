@@ -91,7 +91,7 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        className={`app-panel app-panel-glow relative flex flex-col items-center justify-center p-6 text-center transition-all flex-1 min-h-[350px] sm:min-h-[360px] ${
+        className={`app-panel app-panel-glow relative flex flex-col items-center justify-center p-5 sm:p-6 text-center transition-all flex-1 min-h-[350px] sm:min-h-[360px] ${
           isDragOver
             ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-dim)]/20 shadow-[0_0_30px_rgba(0,240,255,0.3)]'
             : 'border-[var(--card-border)] hover:border-[var(--card-hover-border)]'
@@ -110,6 +110,7 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
           ref={fileInputRef}
           type="file"
           accept="image/jpeg,image/png,image/webp,image/jpg"
+          aria-label="Upload food photo file"
           style={{ display: 'none' }}
           onChange={handleFileChange}
         />
@@ -118,6 +119,7 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
           type="file"
           accept="image/*"
           capture="environment"
+          aria-label="Capture food photo with camera"
           style={{ display: 'none' }}
           onChange={handleFileChange}
         />
@@ -147,7 +149,8 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="min-h-[44px] min-w-[44px] absolute top-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-lg bg-black/60 text-white backdrop-blur-md hover:bg-black/80 transition-colors"
+              aria-label="Replace current food image"
+              className="min-h-[44px] min-w-[44px] absolute top-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-lg bg-black/60 text-white backdrop-blur-md hover:bg-black/80 transition-colors cursor-pointer"
               title="Replace image"
             >
               <RefreshCw className="h-4 w-4" />
@@ -221,7 +224,7 @@ export const ImageScanner: React.FC<ImageScannerProps> = ({
               <span className="text-xs font-medium text-[var(--color-text)] group-hover:text-[var(--accent-cyan)] truncate max-w-full mt-1.5">
                 {dish.name}
               </span>
-              <span className="text-[10px] text-[var(--color-text-3)] font-mono mt-0.5">
+              <span className="text-xs text-[var(--color-text-3)] font-mono mt-0.5">
                 {dish.emoji} 101
               </span>
             </button>

@@ -264,16 +264,16 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
   const currentError = errorMap[activeTab];
 
   return (
-    <div className={`app-panel ${compact ? 'p-3.5 sm:p-4' : 'p-4 sm:p-6'} space-y-5 relative overflow-hidden`}>
+    <div className={`app-panel ${compact ? 'p-3.5 sm:p-4' : 'p-5 sm:p-6'} space-y-6 relative overflow-hidden`}>
       <div className="corner-bracket corner-tl" />
       <div className="corner-bracket corner-tr" />
       <div className="corner-bracket corner-bl" />
       <div className="corner-bracket corner-br" />
 
       {/* Header Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3.5 mb-1">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-4 mb-2">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex items-center gap-2 mb-1.5">
             <span className="badge-tag badge-cyan">MODEL INTERNALS</span>
             <span className="badge-tag badge-purple">PHASE F EXPLAINER</span>
           </div>
@@ -286,7 +286,7 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
         </div>
 
         {/* Tab Navigation (Touch-friendly >= 44px) */}
-        <div className="grid grid-cols-2 sm:flex sm:flex-wrap rounded-xl p-1 bg-[var(--color-surface-2)] border border-[var(--color-line)] w-full lg:w-auto gap-1">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap rounded-xl p-1 bg-[var(--color-surface-2)] border border-[var(--color-line)] w-full lg:w-auto gap-1.5">
           {tabs.map((t) => {
             const isActive = activeTab === t.id;
             return (

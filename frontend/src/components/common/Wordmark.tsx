@@ -39,7 +39,7 @@ export const KernelMark: React.FC<{ size?: number; className?: string }> = ({
 export const Wordmark: React.FC<WordmarkProps> = ({
   className = '',
   size = 'md',
-  showSubtitle = true,
+  showSubtitle: _showSubtitle = true,
 }) => {
   const iconSize = size === 'sm' ? 18 : size === 'lg' ? 26 : 22;
   const textSize = size === 'sm' ? 'var(--fs-14)' : size === 'lg' ? 'var(--fs-20)' : 'var(--fs-16)';
@@ -63,49 +63,18 @@ export const Wordmark: React.FC<WordmarkProps> = ({
       </div>
 
       <div className="flex flex-col text-left">
-        <div className="flex items-center gap-1.5">
-          <span
-            style={{
-              fontFamily: "'Google Sans', ui-sans-serif, system-ui, sans-serif",
-              fontWeight: 600,
-              fontSize: textSize,
-              letterSpacing: '-0.02em',
-              lineHeight: 1.2,
-              color: 'var(--color-text)',
-            }}
-          >
-            FoodVision
-          </span>
-          <span
-            style={{
-              fontSize: 'var(--fs-12)',
-              fontWeight: 600,
-              color: 'var(--color-accent)',
-              padding: '1px 5px',
-              borderRadius: '4px',
-              backgroundColor: 'var(--color-surface-2)',
-              border: '1px solid var(--color-line)',
-              lineHeight: 1.2,
-            }}
-          >
-            AI
-          </span>
-        </div>
-
-        {showSubtitle && size !== 'sm' && (
-          <span
-            style={{
-              fontSize: '11px',
-              letterSpacing: '0.04em',
-              color: 'var(--color-text-3)',
-              textTransform: 'uppercase',
-              fontWeight: 500,
-              marginTop: '2px',
-            }}
-          >
-            Food Intelligence Studio
-          </span>
-        )}
+        <span
+          style={{
+            fontFamily: "'Google Sans', ui-sans-serif, system-ui, sans-serif",
+            fontWeight: 600,
+            fontSize: textSize,
+            letterSpacing: '-0.02em',
+            lineHeight: 1.2,
+            color: 'var(--color-text)',
+          }}
+        >
+          FoodVision
+        </span>
       </div>
     </div>
   );

@@ -17,19 +17,19 @@ export const BenchmarksPanel: React.FC<BenchmarksPanelProps> = () => {
       label: 'TOP-1 TEST ACCURACY',
       value: '89.76%',
       sub: 'Official Food-101 test split (n=25,250)',
-      color: 'var(--cyber-cyan)',
+      color: 'var(--accent-cyan)',
     },
     {
       label: 'TOP-5 TEST ACCURACY',
       value: '98.18%',
       sub: 'Dish present in top 5 softmax rankings',
-      color: 'var(--cyber-emerald)',
+      color: 'var(--accent-emerald)',
     },
     {
       label: 'MACRO F1-SCORE',
       value: '89.73%',
       sub: 'Harmonic mean across all 101 dishes',
-      color: 'var(--cyber-purple)',
+      color: 'var(--accent-purple)',
     },
     {
       label: 'MACRO PRECISION',
@@ -68,21 +68,21 @@ export const BenchmarksPanel: React.FC<BenchmarksPanelProps> = () => {
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="space-y-8">
       {/* Benchmarks Overview Header */}
-      <div className="cyber-panel p-6 relative overflow-hidden">
-        <div className="cyber-corner-bracket cyber-corner-tl" />
-        <div className="cyber-corner-bracket cyber-corner-tr" />
-        <div className="cyber-corner-bracket cyber-corner-bl" />
-        <div className="cyber-corner-bracket cyber-corner-br" />
+      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
+        <div className="corner-bracket corner-tl" />
+        <div className="corner-bracket corner-tr" />
+        <div className="corner-bracket corner-bl" />
+        <div className="corner-bracket corner-br" />
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="cyber-tag cyber-tag-cyan">EMPIRICALLY VERIFIED</span>
-              <span className="cyber-tag cyber-tag-purple">N=25,250 TEST SAMPLES</span>
+              <span className="badge-tag badge-cyan">EMPIRICALLY VERIFIED</span>
+              <span className="badge-tag badge-purple">N=25,250 TEST SAMPLES</span>
             </div>
-            <h2 className="text-2xl font-bold tracking-tight text-[var(--color-text)]">
+            <h2 className="text-2xl font-semibold tracking-tight text-[var(--color-text)]">
               Food-101 Benchmark & Evaluation
             </h2>
             <p className="mt-1 text-xs text-[var(--color-text-2)] max-w-2xl leading-relaxed font-mono">
@@ -90,25 +90,25 @@ export const BenchmarksPanel: React.FC<BenchmarksPanelProps> = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 rounded-xl bg-[var(--color-surface-2)] p-3 border border-[var(--color-line)] font-mono">
-            <Award className="h-6 w-6 text-[var(--cyber-cyan)] shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-xl bg-[var(--color-surface-2)] p-3.5 border border-[var(--color-line)] font-mono">
+            <Award className="h-6 w-6 text-[var(--accent-cyan)] shrink-0" />
             <div className="text-xs">
-              <div className="font-bold text-[var(--color-text)]">STATE-OF-THE-ART</div>
-              <div className="text-[10px] text-[var(--color-text-3)]">+11.2% over ResNet-50 baseline</div>
+              <div className="font-semibold text-[var(--color-text)]">STATE-OF-THE-ART</div>
+              <div className="text-xs text-[var(--color-text-3)] mt-0.5">+11.2% over ResNet-50 baseline</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Verified Empirical Metric Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
         {verifiedMetrics.map((m) => (
           <div
             key={m.label}
-            className="cyber-panel p-4 relative overflow-hidden transition-all hover:scale-[1.01]"
+            className="app-panel p-4 sm:p-5 relative overflow-hidden transition-all hover:scale-[1.01]"
           >
             <div className="flex items-center justify-between font-mono">
-              <span className="text-[10px] font-medium tracking-wider text-[var(--color-text-3)]">
+              <span className="text-xs font-medium tracking-wider text-[var(--color-text-3)]">
                 {m.label}
               </span>
               <div
@@ -117,12 +117,12 @@ export const BenchmarksPanel: React.FC<BenchmarksPanelProps> = () => {
               />
             </div>
             <div
-              className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight font-mono"
+              className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight font-mono"
               style={{ color: m.color }}
             >
               {m.value}
             </div>
-            <p className="mt-1 text-[10px] text-[var(--color-text-3)] font-mono">
+            <p className="mt-1 text-xs text-[var(--color-text-3)] font-mono">
               {m.sub}
             </p>
           </div>
@@ -130,40 +130,40 @@ export const BenchmarksPanel: React.FC<BenchmarksPanelProps> = () => {
       </div>
 
       {/* Top Confusions */}
-      <div className="cyber-panel p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3 mb-4">
+      <div className="app-panel p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3.5 mb-5">
           <div>
-            <h3 className="text-sm font-bold text-[var(--color-text)] font-mono">
+            <h3 className="text-sm font-semibold text-[var(--color-text)] font-mono">
               Top Fine-Grained Confusions
             </h3>
-            <p className="text-[11px] text-[var(--color-text-3)] font-mono">
+            <p className="text-xs text-[var(--color-text-3)] font-mono mt-0.5">
               Most frequent error modes on the official Food-101 test set.
             </p>
           </div>
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--color-text-3)]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--color-text-3)]" />
             <input
               type="text"
               placeholder="Search confusions..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="min-h-[44px] pl-8 pr-3 py-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text)] placeholder-[var(--color-text-3)] font-mono"
+              className="min-h-[44px] pl-9 pr-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text)] placeholder-[var(--color-text-3)] font-mono focus:outline-hidden focus:border-[var(--accent-cyan)]"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs font-mono">
           {filteredConfusions.map((c) => (
             <div
               key={`${c.trueDish}-${c.predDish}`}
-              className="p-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] space-y-1"
+              className="p-3.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] space-y-1.5"
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[var(--color-text)]">
+                <span className="font-semibold text-[var(--color-text)]">
                   {c.trueDish} <span className="text-[var(--color-text-3)]">→</span> {c.predDish}
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--color-text-3)]">
+              <p className="text-xs text-[var(--color-text-3)]">
                 {c.reason}
               </p>
             </div>

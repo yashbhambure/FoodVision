@@ -1212,7 +1212,7 @@ def build_footer_html() -> str:
         '    </button>'
         '  </div>'
         '  <div>'
-        '    FoodVision AI &middot; Academic Deep Learning Project &middot; Dataset: Food-101 (ETH Zurich)'
+        '    FoodVision &middot; Academic Deep Learning Project &middot; Dataset: Food-101 (ETH Zurich)'
         '  </div>'
         '  <div style="font-size: var(--font-xs); color: var(--text-muted);">'
         '    Typeface: Google Sans, SIL OFL 1.1'

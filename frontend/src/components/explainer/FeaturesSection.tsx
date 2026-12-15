@@ -15,9 +15,9 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
   );
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Top Banner: Total Positive Attribution */}
-      <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-[var(--accent-purple-dim)] text-[var(--accent-purple)] shrink-0">
             <Cpu className="h-5 w-5" />
@@ -42,7 +42,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
       </div>
 
       {/* Feature Cards List */}
-      <div className="space-y-3.5">
+      <div className="space-y-4">
         {data.features.map((feature, rankIdx) => {
           const isExpanded = expandedFeatureIdx === feature.feature_idx;
 
@@ -61,7 +61,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
                 onClick={() =>
                   setExpandedFeatureIdx(isExpanded ? null : feature.feature_idx)
                 }
-                className="w-full p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left transition-colors hover:bg-[var(--color-surface-2)]/40"
+                className="w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left transition-colors hover:bg-[var(--color-surface-2)]"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-[var(--color-surface-2)] text-xs font-mono font-bold text-[var(--accent-purple)] border border-[var(--color-line)] shrink-0">
@@ -97,7 +97,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
 
               {/* Expanded Detail Tray */}
               {isExpanded && (
-                <div className="p-3.5 sm:p-4 border-t border-[var(--color-line)] bg-[var(--color-surface-2)]/40 space-y-3">
+                <div className="p-4 sm:p-5 border-t border-[var(--color-line)] bg-[var(--color-surface-2)] space-y-4">
                   {/* Benchmark Exemplar Photos */}
                   <div>
                     <h5 className="text-[11px] font-mono uppercase tracking-wider text-[var(--color-text-3)] mb-2.5">
@@ -168,7 +168,7 @@ export const FeaturesSection: React.FC<FeaturesSectionProps> = ({ data }) => {
       </div>
 
       {/* Mandatory Polysemantic Feature Disclaimer */}
-      <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] flex items-start gap-3">
+      <div className="p-4 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] flex items-start gap-3">
         <ShieldAlert className="h-4 w-4 text-[var(--color-text-3)] shrink-0 mt-0.5" />
         <p className="text-xs text-[var(--color-text-3)] font-mono leading-relaxed">
           <strong className="text-[var(--color-text-2)]">Polysemantic Attribution Notice:</strong> {data.disclaimer}

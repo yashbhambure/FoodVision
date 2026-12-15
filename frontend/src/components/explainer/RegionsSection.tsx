@@ -50,9 +50,9 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
         <div className="flex items-center gap-4">
           <label className="flex items-center gap-2 cursor-pointer text-[var(--color-text)]">
             <input
@@ -105,7 +105,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
       </div>
 
       {/* Main Visual Display & Region Inspector */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
         {/* Left: Image with Overlays */}
         <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-center">
           <div className="relative w-full aspect-square max-w-[420px] rounded-2xl overflow-hidden bg-black/40 border border-[var(--color-line)] shadow-lg select-none">
@@ -191,7 +191,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
 
         {/* Right: Region Details & Crop Predictions */}
         <div className="lg:col-span-6 xl:col-span-6 space-y-3.5">
-          <div className="p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)]">
+          <div className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)]">
             <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-3 mb-3">
               <div>
                 <span className="text-[10px] font-mono text-[var(--color-text-3)] uppercase tracking-wider block">
@@ -271,7 +271,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
 
       {/* Top-Region Ablation & Confidence Comparison Card */}
       {ablated && (
-        <div className="p-5 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-4">
+        <div className="p-5 sm:p-6 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--color-line)] pb-3">
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-xl bg-[var(--accent-purple-dim)] text-[var(--accent-purple)]">
@@ -299,7 +299,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs font-mono">
               <span className="text-[10px] text-[var(--color-text-3)] block uppercase">Original Confidence</span>
               <span className="text-lg font-semibold text-[var(--accent-cyan)] block mt-0.5">
@@ -350,7 +350,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
       )}
 
       {/* Prominent Mandatory Coarse-Region Disclaimer */}
-      <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] flex items-start gap-3">
+      <div className="p-4 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] flex items-start gap-3">
         <ShieldAlert className="h-4 w-4 text-[var(--color-text-3)] shrink-0 mt-0.5" />
         <p className="text-xs text-[var(--color-text-3)] font-mono leading-relaxed">
           <strong className="text-[var(--color-text-2)]">Regional Attribution Notice:</strong> {data.disclaimer}

@@ -1,7 +1,7 @@
 """
 app.py
 ======
-Root entry point for FoodVision AI.
+Root entry point for FoodVision.
 Unified single-port launcher serving both FastAPI REST endpoints and
 compiled React production frontend.
 
@@ -29,7 +29,7 @@ import uvicorn
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FoodVision AI Unified Application Server")
+    parser = argparse.ArgumentParser(description="FoodVision Unified Application Server")
     parser.add_argument("--host", default="127.0.0.1", help="Host interface to bind (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="Port to bind (default: 8000)")
     parser.add_argument(

@@ -1,0 +1,310 @@
+{
+  "/": {
+    "320px": {
+      "status": "PASS",
+      "docWidth": 320,
+      "scrollWidth": 320,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "375px": {
+      "status": "PASS",
+      "docWidth": 375,
+      "scrollWidth": 375,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "430px": {
+      "status": "PASS",
+      "docWidth": 430,
+      "scrollWidth": 430,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "768px": {
+      "status": "PASS",
+      "docWidth": 768,
+      "scrollWidth": 768,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1366px": {
+      "status": "PASS",
+      "docWidth": 1366,
+      "scrollWidth": 1366,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1920px": {
+      "status": "PASS",
+      "docWidth": 1920,
+      "scrollWidth": 1920,
+      "overflowCount": 0,
+      "overflowSample": []
+    }
+  },
+  "/analyzer": {
+    "320px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "375px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "430px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "768px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1366px": {
+      "status": "PASS",
+      "docWidth": 1366,
+      "scrollWidth": 1366,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1920px": {
+      "status": "PASS",
+      "docWidth": 1920,
+      "scrollWidth": 1920,
+      "overflowCount": 0,
+      "overflowSample": []
+    }
+  },
+  "/substitutions": {
+    "320px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "375px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "430px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "768px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1366px": {
+      "status": "PASS",
+      "docWidth": 1366,
+      "scrollWidth": 1366,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1920px": {
+      "status": "PASS",
+      "docWidth": 1920,
+      "scrollWidth": 1920,
+      "overflowCount": 0,
+      "overflowSample": []
+    }
+  },
+  "/dishes": {
+    "320px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "375px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "430px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "768px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1366px": {
+      "status": "PASS",
+      "docWidth": 1366,
+      "scrollWidth": 1366,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1920px": {
+      "status": "PASS",
+      "docWidth": 1920,
+      "scrollWidth": 1920,
+      "overflowCount": 0,
+      "overflowSample": []
+    }
+  },
+  "/history": {
+    "320px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "375px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "430px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "768px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1366px": {
+      "status": "PASS",
+      "docWidth": 1366,
+      "scrollWidth": 1366,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1920px": {
+      "status": "PASS",
+      "docWidth": 1920,
+      "scrollWidth": 1920,
+      "overflowCount": 0,
+      "overflowSample": []
+    }
+  },
+  "/insights": {
+    "320px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "375px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "430px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "768px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1366px": {
+      "status": "PASS",
+      "docWidth": 1366,
+      "scrollWidth": 1366,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1920px": {
+      "status": "PASS",
+      "docWidth": 1920,
+      "scrollWidth": 1920,
+      "overflowCount": 0,
+      "overflowSample": []
+    }
+  },
+  "/settings": {
+    "320px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "375px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "430px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "768px": {
+      "status": "PASS",
+      "docWidth": 980,
+      "scrollWidth": 980,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1366px": {
+      "status": "PASS",
+      "docWidth": 1366,
+      "scrollWidth": 1366,
+      "overflowCount": 0,
+      "overflowSample": []
+    },
+    "1920px": {
+      "status": "PASS",
+      "docWidth": 1920,
+      "scrollWidth": 1920,
+      "overflowCount": 0,
+      "overflowSample": []
+    }
+  }
+}

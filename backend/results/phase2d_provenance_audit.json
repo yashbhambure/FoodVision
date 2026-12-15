@@ -1,0 +1,270 @@
+{
+  "total_foods": 12,
+  "all_valid": true,
+  "records": [
+    {
+      "food_key": "pizza",
+      "display_name": "Cheese Pizza",
+      "food_id": "usda_fdc_170419_pizza",
+      "preparation_type": "Restaurant baked, regular crust",
+      "source_name": "USDA FoodData Central",
+      "source_id": "170419",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170419/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "slice",
+      "weights_g": {
+        "small": 75,
+        "medium": 107,
+        "large": 150
+      },
+      "regional_notes": "Commercial crust formulations, sauce acidity, and cheese blends vary widely.",
+      "cooking_variation": "Topping additions, stuffed crusts, and extra oil alter sodium and fat profiles.",
+      "optical_disclaimer": "Photographic classification identifies dish category only; optical analysis cannot measure dough density, cheese thickness, or hidden sodium.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "apple_pie",
+      "display_name": "Apple Pie",
+      "food_id": "usda_fdc_172081_apple_pie",
+      "preparation_type": "Commercially baked, double crust",
+      "source_name": "USDA FoodData Central",
+      "source_id": "172081",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172081/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "slice",
+      "weights_g": {
+        "small": 80,
+        "medium": 125,
+        "large": 165
+      },
+      "regional_notes": "All-butter crust recipes contain higher saturated fat and cholesterol than commercial vegetable-oil crusts.",
+      "cooking_variation": "Sugar glaze, caramel toppings, or ice cream additions add substantial carbohydrates.",
+      "optical_disclaimer": "Photographic inspection cannot quantify sucrose concentration or fat ratio in the pastry crust.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "french_fries",
+      "display_name": "French Fries",
+      "food_id": "usda_fdc_170108_french_fries",
+      "preparation_type": "Deep fried in vegetable oil",
+      "source_name": "USDA FoodData Central",
+      "source_id": "170108",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170108/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "order",
+      "weights_g": {
+        "small": 71,
+        "medium": 117,
+        "large": 154
+      },
+      "regional_notes": "Frying oils vary by region (canola, sunflower, palm, beef tallow).",
+      "cooking_variation": "Post-fry salting heavily influences sodium levels (ranging from 100mg to 600mg per serving).",
+      "optical_disclaimer": "Photographic analysis cannot measure oil absorption depth or surface sodium crystals.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "hamburger",
+      "display_name": "Hamburger",
+      "food_id": "usda_fdc_170001_hamburger",
+      "preparation_type": "Grilled beef patty on plain bun",
+      "source_name": "USDA FoodData Central",
+      "source_id": "170001",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170001/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "sandwich",
+      "weights_g": {
+        "small": 85,
+        "medium": 110,
+        "large": 180
+      },
+      "regional_notes": "Lean-to-fat beef ratio (80/20 vs 90/10) significantly changes total calories.",
+      "cooking_variation": "Addition of cheese, mayonnaise, bacon, or sugary sauces dramatically elevates energy density.",
+      "optical_disclaimer": "Photographic view of exterior bun cannot verify patty fat ratio or hidden sauces.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "caesar_salad",
+      "display_name": "Caesar Salad",
+      "food_id": "usda_fdc_172288_caesar_salad",
+      "preparation_type": "Fresh tossed salad with standard Caesar emulsion dressing",
+      "source_name": "USDA FoodData Central",
+      "source_id": "172288",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172288/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "bowl",
+      "weights_g": {
+        "small": 60,
+        "medium": 100,
+        "large": 180
+      },
+      "regional_notes": "Dressing formulas (egg-based vs yogurt-based vs oil-heavy) vary widely.",
+      "cooking_variation": "Dressing volume applied is the primary calorie driver: heavily dressed salads double in fat content.",
+      "optical_disclaimer": "Photographic inspection cannot measure dressing volume coated onto green leaves.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "steak",
+      "display_name": "Beef Steak (Strip Loin)",
+      "food_id": "usda_fdc_170304_steak",
+      "preparation_type": "Grilled steak, medium doneness",
+      "source_name": "USDA FoodData Central",
+      "source_id": "170304",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170304/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "steak",
+      "weights_g": {
+        "small": 115,
+        "medium": 170,
+        "large": 225
+      },
+      "regional_notes": "Marbling grade (Select, Choice, Prime, Wagyu) markedly affects intramuscular lipid percentage.",
+      "cooking_variation": "Butter basting or pan sauce finishes add significant saturated fat and calories.",
+      "optical_disclaimer": "Photographic inspection cannot determine internal marbling grade or basting fats.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "sushi",
+      "display_name": "Sushi (California Roll)",
+      "food_id": "usda_fdc_1102682_sushi",
+      "preparation_type": "Chilled sushi roll, sliced into standard maki rounds",
+      "source_name": "USDA FoodData Central",
+      "source_id": "1102682",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/1102682/nutrients",
+      "data_type": "FNDDS Survey Foods",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "pieces",
+      "weights_g": {
+        "small": 105,
+        "medium": 160,
+        "large": 215
+      },
+      "regional_notes": "Rice seasoning ratio (vinegar/sugar/salt) and avocado portion vary across chefs.",
+      "cooking_variation": "Tempura rolls or rolls drizzled with spicy mayo contain double the fat.",
+      "optical_disclaimer": "Photographic recognition identifies roll format only; soy sauce dipping alters sodium.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "chicken_curry",
+      "display_name": "Chicken Curry",
+      "food_id": "usda_fdc_1101965_chicken_curry",
+      "preparation_type": "Simmered curry with spiced gravy",
+      "source_name": "USDA FoodData Central",
+      "source_id": "1101965",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/1101965/nutrients",
+      "data_type": "FNDDS Survey Foods",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "bowl",
+      "weights_g": {
+        "small": 150,
+        "medium": 240,
+        "large": 350
+      },
+      "regional_notes": "Homestyle Indian curries rely on onion-tomato-water base; restaurant versions often add butter/cream/cashews.",
+      "cooking_variation": "Cooking oil volume (mustard oil, ghee, sunflower) significantly impacts calorie density.",
+      "optical_disclaimer": "Photographic inspection cannot determine whether gravy contains heavy cream or oil separation.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "ice_cream",
+      "display_name": "Vanilla Ice Cream",
+      "food_id": "usda_fdc_167575_ice_cream",
+      "preparation_type": "Frozen churned dairy emulsion",
+      "source_name": "USDA FoodData Central",
+      "source_id": "167575",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167575/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "scoop",
+      "weights_g": {
+        "small": 66,
+        "medium": 132,
+        "large": 198
+      },
+      "regional_notes": "Super-premium ice creams (16-18% butterfat) have higher calories (~260 kcal/100g) than low-fat soft serve.",
+      "cooking_variation": "Toppings, syrups, and waffle cones contribute additional sugar and calories.",
+      "optical_disclaimer": "Photographic inspection cannot measure dairy overrun (air content) or butterfat percentage.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "samosa",
+      "display_name": "Samosa (Potato & Pea)",
+      "food_id": "usda_fdc_1102026_samosa",
+      "preparation_type": "Deep fried savory turnover",
+      "source_name": "USDA FoodData Central",
+      "source_id": "1102026",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/1102026/nutrients",
+      "data_type": "FNDDS Survey Foods",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "piece",
+      "weights_g": {
+        "small": 50,
+        "medium": 75,
+        "large": 120
+      },
+      "regional_notes": "Indian street preparations vary in crust thickness and frying oil freshness.",
+      "cooking_variation": "Oil absorption ranges from 12% to 22% depending on frying temperature.",
+      "optical_disclaimer": "Photographic view cannot measure oil absorbed into the pastry crust or internal potato-to-pea ratio.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "falafel",
+      "display_name": "Falafel",
+      "food_id": "usda_fdc_170588_falafel",
+      "preparation_type": "Deep fried legume patties",
+      "source_name": "USDA FoodData Central",
+      "source_id": "170588",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170588/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "patties",
+      "weights_g": {
+        "small": 51,
+        "medium": 85,
+        "large": 136
+      },
+      "regional_notes": "Formulations range from 100% chickpea (Levantine) to fava bean dominant (Egyptian Ta'ameya).",
+      "cooking_variation": "Frying oil temperature governs oil uptake; baked versions contain 60% less fat.",
+      "optical_disclaimer": "Photographic inspection cannot distinguish baked versus deep-fried falafel.",
+      "audit_passed": true
+    },
+    {
+      "food_key": "edamame",
+      "display_name": "Edamame",
+      "food_id": "usda_fdc_168411_edamame",
+      "preparation_type": "Boiled in salted water",
+      "source_name": "USDA FoodData Central",
+      "source_id": "168411",
+      "source_url": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168411/nutrients",
+      "data_type": "SR Legacy",
+      "retrieval_date": "2026-11-02",
+      "verification_status": "verified_authoritative",
+      "standard_unit": "bowl",
+      "weights_g": {
+        "small": 60,
+        "medium": 120,
+        "large": 180
+      },
+      "regional_notes": "Soybean cultivar and harvest maturity alter sugar and protein concentrations.",
+      "cooking_variation": "Surface coarse salt tossed onto pods after boiling dramatically influences sodium intake.",
+      "optical_disclaimer": "Photographic inspection cannot measure salt crystals dissolved in boiling water.",
+      "audit_passed": true
+    }
+  ]
+}

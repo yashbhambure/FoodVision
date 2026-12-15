@@ -229,3 +229,4 @@ export async function validateMultipleImageFiles(files: File[]): Promise<{
 
   return { validFiles, errors };
 }
+

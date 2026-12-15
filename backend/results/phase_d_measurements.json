@@ -1,0 +1,7034 @@
+{
+  "generatedAt": "2026-10-28T05:38:56.405Z",
+  "server": "http://127.0.0.1:8000 (FastAPI production build)",
+  "viewportsTested": [
+    360,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "layoutMeasurements": {
+    "vp_360": {
+      "overview": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 360,
+        "viewportWidth": 360,
+        "containerEdges": {
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "paddingLeft": "16px",
+          "paddingRight": "16px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 12,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              513,
+              340
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 3,
+            "heights": [
+              260,
+              290,
+              268
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 9,
+        "controlsMeeting44pxCount": 9,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 173.3,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Food Photo",
+            "width": 196.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Explore Model Insights",
+            "width": 189,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Full Analytics",
+            "width": 89.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Test Pipeline",
+            "width": 87.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Randomize (n=25,250)",
+            "width": 139.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Specimen",
+            "width": 146.2,
+            "height": 46,
+            "meets44px": true
+          }
+        ]
+      },
+      "analyzer": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 360,
+        "viewportWidth": 360,
+        "containerEdges": {
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "paddingLeft": "16px",
+          "paddingRight": "16px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "20px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 27,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              642,
+              380
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 6,
+            "heights": [
+              116,
+              116,
+              116,
+              116
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 4,
+            "heights": [
+              58,
+              58,
+              58,
+              58
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 11,
+        "controlsMeeting44pxCount": 11,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 173.3,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "SELECT IMAGE",
+            "width": 143.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "CAPTURE PHOTO",
+            "width": 157.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pizza\n🍕 101",
+            "width": 104,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Hamburger\n🍔 101",
+            "width": 104,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Sushi\n🍣 101",
+            "width": 104,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Apple Pie\n🥧 101",
+            "width": 104,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Ramen\n🍜 101",
+            "width": 104,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Macarons\n🧁 101",
+            "width": 104,
+            "height": 116,
+            "meets44px": true
+          }
+        ]
+      },
+      "dishes": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 360,
+        "viewportWidth": 360,
+        "containerEdges": {
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "paddingLeft": "16px",
+          "paddingRight": "16px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "18px",
+          "24px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "6px",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 113,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              66,
+              94
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 4,
+            "heights": [
+              66,
+              66,
+              66,
+              66
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              128,
+              128
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 67,
+        "controlsMeeting44pxCount": 67,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 173.3,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. Grandma's Secret Lasagna",
+            "width": 278,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. 450",
+            "width": 278,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Teach This Dish (0 photos)",
+            "width": 180.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "history": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 360,
+        "viewportWidth": 360,
+        "containerEdges": {
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "paddingLeft": "16px",
+          "paddingRight": "16px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "18px",
+          "20px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 16,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              427,
+              351
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              130,
+              130
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              50,
+              50
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 8,
+        "controlsMeeting44pxCount": 8,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 173.3,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export CSV",
+            "width": 116.3,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "All (0)",
+            "width": 60,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Labelled (0)",
+            "width": 89.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pending (0)",
+            "width": 87.4,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "insights": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 360,
+        "viewportWidth": 360,
+        "containerEdges": {
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "paddingLeft": "16px",
+          "paddingRight": "16px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 11,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              146,
+              146,
+              182,
+              182
+            ],
+            "equalHeights": false
+          }
+        ],
+        "totalInteractiveControls": 10,
+        "controlsMeeting44pxCount": 10,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 173.3,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Performance & Benchmarks",
+            "width": 188.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Training Progression",
+            "width": 145.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Per-Class Evaluation",
+            "width": 146.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Confusion Matrix",
+            "width": 126.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Architecture Specs",
+            "width": 138.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reliability",
+            "width": 85,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Explanation Checks",
+            "width": 141.5,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "settings": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 360,
+        "viewportWidth": 360,
+        "containerEdges": {
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "paddingLeft": "16px",
+          "paddingRight": "16px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 9,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              63,
+              63,
+              63,
+              63
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              152,
+              172
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              74,
+              74
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 9,
+        "controlsMeeting44pxCount": 8,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 173.3,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "PROBE BACKEND STATUS",
+            "width": 206.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Toggle TTA",
+            "width": 48,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "Control",
+            "width": 286,
+            "height": 16,
+            "meets44px": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Obsidian Dark (Default)\nDeep b",
+            "width": 286,
+            "height": 74,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Modern Light\nCrisp high-contra",
+            "width": 286,
+            "height": 74,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reset Local History",
+            "width": 100.7,
+            "height": 66,
+            "meets44px": true
+          }
+        ]
+      }
+    },
+    "vp_768": {
+      "overview": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "viewportWidth": 768,
+        "containerEdges": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 12,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              340,
+              340
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 3,
+            "heights": [
+              290,
+              290,
+              266
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 9,
+        "controlsMeeting44pxCount": 9,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Food Photo",
+            "width": 196.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Explore Model Insights",
+            "width": 189,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Full Analytics",
+            "width": 89.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Test Pipeline",
+            "width": 87.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Randomize (n=25,250)",
+            "width": 143.4,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Specimen",
+            "width": 149.3,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "analyzer": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "viewportWidth": 768,
+        "containerEdges": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "18px",
+          "20px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 27,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              634,
+              380
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 6,
+            "heights": [
+              116,
+              116,
+              116,
+              116
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 4,
+            "heights": [
+              58,
+              58,
+              58,
+              58
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 11,
+        "controlsMeeting44pxCount": 11,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "SELECT IMAGE",
+            "width": 143.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "CAPTURE PHOTO",
+            "width": 157.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pizza\n🍕 101",
+            "width": 234.7,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Hamburger\n🍔 101",
+            "width": 234.7,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Sushi\n🍣 101",
+            "width": 234.7,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Apple Pie\n🥧 101",
+            "width": 234.7,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Ramen\n🍜 101",
+            "width": 234.7,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Macarons\n🧁 101",
+            "width": 234.7,
+            "height": 116,
+            "meets44px": true
+          }
+        ]
+      },
+      "dishes": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "viewportWidth": 768,
+        "containerEdges": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "24px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "6px",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 113,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              94,
+              94
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 4,
+            "heights": [
+              66,
+              66,
+              66,
+              66
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              109,
+              109
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 67,
+        "controlsMeeting44pxCount": 67,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. Grandma's Secret Lasagna",
+            "width": 327,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. 450",
+            "width": 327,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Teach This Dish (0 photos)",
+            "width": 180.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "history": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "viewportWidth": 768,
+        "containerEdges": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "20px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 16,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              371,
+              255
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              34,
+              34
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 8,
+        "controlsMeeting44pxCount": 8,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export CSV",
+            "width": 116.3,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "All (0)",
+            "width": 60,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Labelled (0)",
+            "width": 89.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pending (0)",
+            "width": 87.4,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "insights": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "viewportWidth": 768,
+        "containerEdges": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 11,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              122,
+              122,
+              122,
+              122
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 10,
+        "controlsMeeting44pxCount": 10,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Performance & Benchmarks",
+            "width": 188.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Training Progression",
+            "width": 145.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Per-Class Evaluation",
+            "width": 146.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Confusion Matrix",
+            "width": 126.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Architecture Specs",
+            "width": 138.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reliability",
+            "width": 85,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Explanation Checks",
+            "width": 141.5,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "settings": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 768,
+        "viewportWidth": 768,
+        "containerEdges": {
+          "left": 0,
+          "right": 768,
+          "width": 768,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 9,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              63,
+              63,
+              63,
+              63
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              172,
+              172
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              74,
+              74
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 9,
+        "controlsMeeting44pxCount": 8,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Open navigation menu",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "PROBE BACKEND STATUS",
+            "width": 177,
+            "height": 50,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Toggle TTA",
+            "width": 48,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "Control",
+            "width": 308,
+            "height": 16,
+            "meets44px": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Obsidian Dark (Default)\nDeep b",
+            "width": 333,
+            "height": 74,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Modern Light\nCrisp high-contra",
+            "width": 333,
+            "height": 74,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reset Local History",
+            "width": 159.9,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      }
+    },
+    "vp_1024": {
+      "overview": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1019,
+        "viewportWidth": 1024,
+        "containerEdges": {
+          "left": 0,
+          "right": 1019,
+          "width": 1019,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 12,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              340,
+              340
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 3,
+            "heights": [
+              306,
+              306,
+              306
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 14,
+        "controlsMeeting44pxCount": 14,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 107,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Food Photo",
+            "width": 196.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Explore Model Insights",
+            "width": 189,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Full Analytics",
+            "width": 89.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Test Pipeline",
+            "width": 87.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Randomize (n=25,250)",
+            "width": 130.3,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Specimen",
+            "width": 138,
+            "height": 46,
+            "meets44px": true
+          }
+        ]
+      },
+      "analyzer": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1019,
+        "viewportWidth": 1024,
+        "containerEdges": {
+          "left": 0,
+          "right": 1019,
+          "width": 1019,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "18px",
+          "20px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 27,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              634,
+              380
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 6,
+            "heights": [
+              116,
+              116,
+              116,
+              116
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 4,
+            "heights": [
+              58,
+              58,
+              58,
+              58
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 16,
+        "controlsMeeting44pxCount": 16,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "SELECT IMAGE",
+            "width": 143.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "CAPTURE PHOTO",
+            "width": 157.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pizza\n🍕 101",
+            "width": 153.2,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Hamburger\n🍔 101",
+            "width": 153.2,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Sushi\n🍣 101",
+            "width": 153.2,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Apple Pie\n🥧 101",
+            "width": 153.2,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Ramen\n🍜 101",
+            "width": 153.2,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Macarons\n🧁 101",
+            "width": 153.2,
+            "height": 116,
+            "meets44px": true
+          }
+        ]
+      },
+      "dishes": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1019,
+        "viewportWidth": 1024,
+        "containerEdges": {
+          "left": 0,
+          "right": 1019,
+          "width": 1019,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "24px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "6px",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 113,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              94,
+              94
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 4,
+            "heights": [
+              66,
+              66,
+              66,
+              66
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              89,
+              89
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 72,
+        "controlsMeeting44pxCount": 72,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. Grandma's Secret Lasagna",
+            "width": 452.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. 450",
+            "width": 452.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Teach This Dish (0 photos)",
+            "width": 180.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "history": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1019,
+        "viewportWidth": 1024,
+        "containerEdges": {
+          "left": 0,
+          "right": 1019,
+          "width": 1019,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "20px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 16,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              371,
+              371
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              34,
+              34
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 13,
+        "controlsMeeting44pxCount": 13,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export CSV",
+            "width": 116.3,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "All (0)",
+            "width": 60,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Labelled (0)",
+            "width": 89.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pending (0)",
+            "width": 87.4,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "insights": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1019,
+        "viewportWidth": 1024,
+        "containerEdges": {
+          "left": 0,
+          "right": 1019,
+          "width": 1019,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 11,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              122,
+              122,
+              122,
+              122
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 15,
+        "controlsMeeting44pxCount": 15,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Performance & Benchmarks",
+            "width": 188.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Training Progression",
+            "width": 145.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Per-Class Evaluation",
+            "width": 146.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Confusion Matrix",
+            "width": 126.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Architecture Specs",
+            "width": 138.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reliability",
+            "width": 85,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Explanation Checks",
+            "width": 141.5,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "settings": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1019,
+        "viewportWidth": 1024,
+        "containerEdges": {
+          "left": 0,
+          "right": 1019,
+          "width": 1019,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 9,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              63,
+              63,
+              63,
+              63
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              138,
+              138
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              62,
+              62
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 14,
+        "controlsMeeting44pxCount": 13,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "PROBE BACKEND STATUS",
+            "width": 206.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Toggle TTA",
+            "width": 48,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "Control",
+            "width": 433.5,
+            "height": 16,
+            "meets44px": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Obsidian Dark (Default)\nDeep b",
+            "width": 458.5,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Modern Light\nCrisp high-contra",
+            "width": 458.5,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reset Local History",
+            "width": 159.9,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      }
+    },
+    "vp_1440": {
+      "overview": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1435,
+        "viewportWidth": 1440,
+        "containerEdges": {
+          "left": 0,
+          "right": 1435,
+          "width": 1435,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 12,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              340,
+              340
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 3,
+            "heights": [
+              290,
+              290,
+              290
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 14,
+        "controlsMeeting44pxCount": 14,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 107,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Food Photo",
+            "width": 196.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Explore Model Insights",
+            "width": 189,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Full Analytics",
+            "width": 89.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Test Pipeline",
+            "width": 87.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Randomize (n=25,250)",
+            "width": 143.4,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Specimen",
+            "width": 149.3,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "analyzer": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1435,
+        "viewportWidth": 1440,
+        "containerEdges": {
+          "left": 0,
+          "right": 1435,
+          "width": 1435,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "18px",
+          "20px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 27,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              634,
+              380
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 6,
+            "heights": [
+              116,
+              116,
+              116,
+              116
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 4,
+            "heights": [
+              58,
+              58,
+              58,
+              58
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 16,
+        "controlsMeeting44pxCount": 16,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "SELECT IMAGE",
+            "width": 143.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "CAPTURE PHOTO",
+            "width": 157.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pizza\n🍕 101",
+            "width": 222.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Hamburger\n🍔 101",
+            "width": 222.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Sushi\n🍣 101",
+            "width": 222.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Apple Pie\n🥧 101",
+            "width": 222.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Ramen\n🍜 101",
+            "width": 222.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Macarons\n🧁 101",
+            "width": 222.5,
+            "height": 116,
+            "meets44px": true
+          }
+        ]
+      },
+      "dishes": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1435,
+        "viewportWidth": 1440,
+        "containerEdges": {
+          "left": 0,
+          "right": 1435,
+          "width": 1435,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "24px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "6px",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 113,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              94,
+              94
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 4,
+            "heights": [
+              66,
+              66,
+              66,
+              66
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              89,
+              89
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 72,
+        "controlsMeeting44pxCount": 72,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. Grandma's Secret Lasagna",
+            "width": 660.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. 450",
+            "width": 660.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Teach This Dish (0 photos)",
+            "width": 180.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "history": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1435,
+        "viewportWidth": 1440,
+        "containerEdges": {
+          "left": 0,
+          "right": 1435,
+          "width": 1435,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "20px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 16,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              371,
+              371
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              34,
+              34
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 13,
+        "controlsMeeting44pxCount": 13,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export CSV",
+            "width": 116.3,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "All (0)",
+            "width": 60,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Labelled (0)",
+            "width": 89.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pending (0)",
+            "width": 87.4,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "insights": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1435,
+        "viewportWidth": 1440,
+        "containerEdges": {
+          "left": 0,
+          "right": 1435,
+          "width": 1435,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 11,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              122,
+              122,
+              122,
+              122
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 15,
+        "controlsMeeting44pxCount": 15,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Performance & Benchmarks",
+            "width": 188.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Training Progression",
+            "width": 145.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Per-Class Evaluation",
+            "width": 146.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Confusion Matrix",
+            "width": 126.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Architecture Specs",
+            "width": 138.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reliability",
+            "width": 85,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Explanation Checks",
+            "width": 141.5,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "settings": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1435,
+        "viewportWidth": 1440,
+        "containerEdges": {
+          "left": 0,
+          "right": 1435,
+          "width": 1435,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 9,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              63,
+              63,
+              63,
+              63
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              122,
+              122
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              62,
+              62
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 14,
+        "controlsMeeting44pxCount": 13,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "PROBE BACKEND STATUS",
+            "width": 206.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Toggle TTA",
+            "width": 48,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "Control",
+            "width": 641.5,
+            "height": 16,
+            "meets44px": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Obsidian Dark (Default)\nDeep b",
+            "width": 666.5,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Modern Light\nCrisp high-contra",
+            "width": 666.5,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reset Local History",
+            "width": 159.9,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      }
+    },
+    "vp_1920": {
+      "overview": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1915,
+        "viewportWidth": 1920,
+        "containerEdges": {
+          "left": 0,
+          "right": 1915,
+          "width": 1915,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 12,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              340,
+              340
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 3,
+            "heights": [
+              290,
+              290,
+              290
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 14,
+        "controlsMeeting44pxCount": 14,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 107,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Food Photo",
+            "width": 196.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Explore Model Insights",
+            "width": 189,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Full Analytics",
+            "width": 89.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Test Pipeline",
+            "width": 87.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Randomize (n=25,250)",
+            "width": 143.4,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyze Specimen",
+            "width": 149.3,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "analyzer": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1915,
+        "viewportWidth": 1920,
+        "containerEdges": {
+          "left": 0,
+          "right": 1915,
+          "width": 1915,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "18px",
+          "20px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 27,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              634,
+              380
+            ],
+            "equalHeights": false
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 6,
+            "heights": [
+              116,
+              116,
+              116,
+              116
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 4,
+            "heights": [
+              58,
+              58,
+              58,
+              58
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 16,
+        "controlsMeeting44pxCount": 16,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "SELECT IMAGE",
+            "width": 143.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "CAPTURE PHOTO",
+            "width": 157.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pizza\n🍕 101",
+            "width": 302.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Hamburger\n🍔 101",
+            "width": 302.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Sushi\n🍣 101",
+            "width": 302.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Apple Pie\n🥧 101",
+            "width": 302.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Ramen\n🍜 101",
+            "width": 302.5,
+            "height": 116,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Macarons\n🧁 101",
+            "width": 302.5,
+            "height": 116,
+            "meets44px": true
+          }
+        ]
+      },
+      "dishes": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1915,
+        "viewportWidth": 1920,
+        "containerEdges": {
+          "left": 0,
+          "right": 1915,
+          "width": 1915,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "24px",
+          "9px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "6px",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 113,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              94,
+              94
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 4,
+            "heights": [
+              66,
+              66,
+              66,
+              66
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              70,
+              70
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 72,
+        "controlsMeeting44pxCount": 72,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. Grandma's Secret Lasagna",
+            "width": 900.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "e.g. 450",
+            "width": 900.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Teach This Dish (0 photos)",
+            "width": 180.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Delete dish",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Add Photos",
+            "width": 111.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Edit dish name or energy estim",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "history": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1915,
+        "viewportWidth": 1920,
+        "containerEdges": {
+          "left": 0,
+          "right": 1915,
+          "width": 1915,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "16px",
+          "18px",
+          "20px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "16px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 16,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 2,
+            "heights": [
+              371,
+              371
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              106,
+              106
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              34,
+              34
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 13,
+        "controlsMeeting44pxCount": 13,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export CSV",
+            "width": 116.3,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Export JSON",
+            "width": 125,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "All (0)",
+            "width": 60,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Labelled (0)",
+            "width": 89.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Pending (0)",
+            "width": 87.4,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "insights": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1915,
+        "viewportWidth": 1920,
+        "containerEdges": {
+          "left": 0,
+          "right": 1915,
+          "width": 1915,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px",
+          "30px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 11,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              122,
+              122,
+              122,
+              122
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 15,
+        "controlsMeeting44pxCount": 15,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Performance & Benchmarks",
+            "width": 188.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Training Progression",
+            "width": 145.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Per-Class Evaluation",
+            "width": 146.9,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Confusion Matrix",
+            "width": 126.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Architecture Specs",
+            "width": 138.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reliability",
+            "width": 85,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Explanation Checks",
+            "width": 141.5,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      },
+      "settings": {
+        "hasHorizontalOverflow": false,
+        "scrollWidth": 1915,
+        "viewportWidth": 1920,
+        "containerEdges": {
+          "left": 0,
+          "right": 1915,
+          "width": 1915,
+          "paddingLeft": "24px",
+          "paddingRight": "24px"
+        },
+        "distinctFontSizes": [
+          "10px",
+          "11px",
+          "12px",
+          "14px",
+          "16px",
+          "24px"
+        ],
+        "distinctFontWeights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "distinctRadii": [
+          "12px",
+          "4px",
+          "50%",
+          "8px",
+          "9999px"
+        ],
+        "textUnder12pxCount": 9,
+        "cardRows": [
+          {
+            "gridIndex": 0,
+            "cardCount": 4,
+            "heights": [
+              63,
+              63,
+              63,
+              63
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 1,
+            "cardCount": 2,
+            "heights": [
+              122,
+              122
+            ],
+            "equalHeights": true
+          },
+          {
+            "gridIndex": 2,
+            "cardCount": 2,
+            "heights": [
+              62,
+              62
+            ],
+            "equalHeights": true
+          }
+        ],
+        "totalInteractiveControls": 14,
+        "controlsMeeting44pxCount": 13,
+        "controls": [
+          {
+            "tag": "A",
+            "text": "FoodVision\nv2\nConvNeXt-Tiny [C",
+            "width": 262.1,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Overview",
+            "width": 105,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Analyzer",
+            "width": 100.8,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "My dishes",
+            "width": 109.1,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "History",
+            "width": 92.5,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Insights",
+            "width": 96.2,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "A",
+            "text": "Settings",
+            "width": 98,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Switch to light mode",
+            "width": 44,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "PROBE BACKEND STATUS",
+            "width": 206.7,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Toggle TTA",
+            "width": 48,
+            "height": 44,
+            "meets44px": true
+          },
+          {
+            "tag": "INPUT",
+            "text": "Control",
+            "width": 881.5,
+            "height": 16,
+            "meets44px": false
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Obsidian Dark (Default)\nDeep b",
+            "width": 906.5,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Modern Light\nCrisp high-contra",
+            "width": 906.5,
+            "height": 62,
+            "meets44px": true
+          },
+          {
+            "tag": "BUTTON",
+            "text": "Reset Local History",
+            "width": 159.9,
+            "height": 44,
+            "meets44px": true
+          }
+        ]
+      }
+    }
+  },
+  "touchTargets360_390": {
+    "vp_360": {
+      "overview": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "Analyze Food Photo",
+          "widthPx": 196.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "Explore Model Insights",
+          "widthPx": 189,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "text-[var(--color-text-accent)",
+          "label": "Full Analytics",
+          "widthPx": 89.9,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "text-xs font-mono text-[var(--",
+          "label": "Test Pipeline",
+          "widthPx": 87.1,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "text-[var(--color-text-accent)",
+          "label": "Randomize (n=25,250)",
+          "widthPx": 139.8,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "min-h-[44px] px-3 py-1.5 round",
+          "label": "Analyze Specimen",
+          "widthPx": 146.2,
+          "heightPx": 46,
+          "meets44px": true
+        }
+      ],
+      "analyzer": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "SELECT IMAGE",
+          "widthPx": 143.9,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "CAPTURE PHOTO",
+          "widthPx": 157.2,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Pizza 🍕 101",
+          "widthPx": 104,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Hamburger 🍔 101",
+          "widthPx": 104,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Sushi 🍣 101",
+          "widthPx": 104,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Apple Pie 🥧 101",
+          "widthPx": 104,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Ramen 🍜 101",
+          "widthPx": 104,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Macarons 🧁 101",
+          "widthPx": 104,
+          "heightPx": 116,
+          "meets44px": true
+        }
+      ],
+      "dishes": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Export JSON",
+          "widthPx": 125,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "input",
+          "identifier": "w-full min-h-[44px] px-3.5 py-",
+          "label": "Control",
+          "widthPx": 278,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "input",
+          "identifier": "w-full min-h-[44px] px-3.5 py-",
+          "label": "Control",
+          "widthPx": 278,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-5",
+          "label": "Teach This Dish (0 photos)",
+          "widthPx": 180.8,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        }
+      ],
+      "history": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Export CSV",
+          "widthPx": 116.3,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Export JSON",
+          "widthPx": 125,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[60px] px-3",
+          "label": "All (0)",
+          "widthPx": 60,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[80px] px-3",
+          "label": "Labelled (0)",
+          "widthPx": 89.7,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[80px] px-3",
+          "label": "Pending (0)",
+          "widthPx": 87.4,
+          "heightPx": 44,
+          "meets44px": true
+        }
+      ],
+      "insights": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Performance & Benchmarks",
+          "widthPx": 188.1,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Training Progression",
+          "widthPx": 145.8,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Per-Class Evaluation",
+          "widthPx": 146.9,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Confusion Matrix",
+          "widthPx": 126.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Architecture Specs",
+          "widthPx": 138.2,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Reliability",
+          "widthPx": 85,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Explanation Checks",
+          "widthPx": 141.5,
+          "heightPx": 44,
+          "meets44px": true
+        }
+      ],
+      "settings": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] flex",
+          "label": "PROBE BACKEND STATUS",
+          "widthPx": 206.7,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] rela",
+          "label": "Toggle TTA",
+          "widthPx": 48,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "input",
+          "identifier": "w-full accent-[var(--accent-cy",
+          "label": "Control",
+          "widthPx": 286,
+          "heightPx": 16,
+          "meets44px": false
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] flex items-center",
+          "label": "Obsidian Dark (Default) Deep black ",
+          "widthPx": 286,
+          "heightPx": 74,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] flex items-center",
+          "label": "Modern Light Crisp high-contrast da",
+          "widthPx": 286,
+          "heightPx": 74,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] px-3.5 py-2 round",
+          "label": "Reset Local History",
+          "widthPx": 100.7,
+          "heightPx": 66,
+          "meets44px": true
+        }
+      ]
+    },
+    "vp_390": {
+      "overview": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "Analyze Food Photo",
+          "widthPx": 196.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "Explore Model Insights",
+          "widthPx": 189,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "text-[var(--color-text-accent)",
+          "label": "Full Analytics",
+          "widthPx": 89.9,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "text-xs font-mono text-[var(--",
+          "label": "Test Pipeline",
+          "widthPx": 87.1,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "text-[var(--color-text-accent)",
+          "label": "Randomize (n=25,250)",
+          "widthPx": 143.4,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "a",
+          "identifier": "min-h-[44px] px-3 py-1.5 round",
+          "label": "Analyze Specimen",
+          "widthPx": 149.3,
+          "heightPx": 44,
+          "meets44px": true
+        }
+      ],
+      "analyzer": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "SELECT IMAGE",
+          "widthPx": 143.9,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-4",
+          "label": "CAPTURE PHOTO",
+          "widthPx": 157.2,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Pizza 🍕 101",
+          "widthPx": 114,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Hamburger 🍔 101",
+          "widthPx": 114,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Sushi 🍣 101",
+          "widthPx": 114,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Apple Pie 🥧 101",
+          "widthPx": 114,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Ramen 🍜 101",
+          "widthPx": 114,
+          "heightPx": 116,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] group relative fl",
+          "label": "Macarons 🧁 101",
+          "widthPx": 114,
+          "heightPx": 116,
+          "meets44px": true
+        }
+      ],
+      "dishes": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Export JSON",
+          "widthPx": 125,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "input",
+          "identifier": "w-full min-h-[44px] px-3.5 py-",
+          "label": "Control",
+          "widthPx": 308,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "input",
+          "identifier": "w-full min-h-[44px] px-3.5 py-",
+          "label": "Control",
+          "widthPx": 308,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-5",
+          "label": "Teach This Dish (0 photos)",
+          "widthPx": 180.8,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Add Photos",
+          "widthPx": 111.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Edit dish name or energy estimate",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2 ",
+          "label": "Delete dish",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        }
+      ],
+      "history": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Export CSV",
+          "widthPx": 116.3,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Export JSON",
+          "widthPx": 125,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[60px] px-3",
+          "label": "All (0)",
+          "widthPx": 60,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[80px] px-3",
+          "label": "Labelled (0)",
+          "widthPx": 89.7,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[80px] px-3",
+          "label": "Pending (0)",
+          "widthPx": 87.4,
+          "heightPx": 44,
+          "meets44px": true
+        }
+      ],
+      "insights": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Performance & Benchmarks",
+          "widthPx": 188.1,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Training Progression",
+          "widthPx": 145.8,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Per-Class Evaluation",
+          "widthPx": 146.9,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Confusion Matrix",
+          "widthPx": 126.5,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Architecture Specs",
+          "widthPx": 138.2,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Reliability",
+          "widthPx": 85,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] px-3",
+          "label": "Explanation Checks",
+          "widthPx": 141.5,
+          "heightPx": 44,
+          "meets44px": true
+        }
+      ],
+      "settings": [
+        {
+          "element": "a",
+          "identifier": "flex items-center gap-3 min-h-",
+          "label": "FoodVision v2 ConvNeXt-Tiny [CPU]",
+          "widthPx": 173.3,
+          "heightPx": 62,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] p-2.",
+          "label": "Switch to light mode",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "lg:hidden min-h-[44px] min-w-[",
+          "label": "Open navigation menu",
+          "widthPx": 44,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] flex",
+          "label": "PROBE BACKEND STATUS",
+          "widthPx": 206.7,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] min-w-[44px] rela",
+          "label": "Toggle TTA",
+          "widthPx": 48,
+          "heightPx": 44,
+          "meets44px": true
+        },
+        {
+          "element": "input",
+          "identifier": "w-full accent-[var(--accent-cy",
+          "label": "Control",
+          "widthPx": 316,
+          "heightPx": 16,
+          "meets44px": false
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] flex items-center",
+          "label": "Obsidian Dark (Default) Deep black ",
+          "widthPx": 316,
+          "heightPx": 74,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] flex items-center",
+          "label": "Modern Light Crisp high-contrast da",
+          "widthPx": 316,
+          "heightPx": 74,
+          "meets44px": true
+        },
+        {
+          "element": "button",
+          "identifier": "min-h-[44px] px-3.5 py-2 round",
+          "label": "Reset Local History",
+          "widthPx": 109,
+          "heightPx": 66,
+          "meets44px": true
+        }
+      ]
+    }
+  },
+  "screenshotsSummary": [
+    {
+      "filename": "overview_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\overview_dark_1440px.png",
+      "sizeBytes": 507804,
+      "lastWriteTime": "2026-10-28T05:37:10.866Z"
+    },
+    {
+      "filename": "analyzer_pizza_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\analyzer_pizza_dark_1440px.png",
+      "sizeBytes": 571577,
+      "lastWriteTime": "2026-10-28T05:37:15.425Z"
+    },
+    {
+      "filename": "gradcam_overlay_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_overlay_dark_1440px.png",
+      "sizeBytes": 703479,
+      "lastWriteTime": "2026-10-28T05:37:17.877Z"
+    },
+    {
+      "filename": "gradcam_empty_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_empty_dark_1440px.png",
+      "sizeBytes": 703578,
+      "lastWriteTime": "2026-10-28T05:37:20.321Z"
+    },
+    {
+      "filename": "unfamiliar_notice_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\unfamiliar_notice_dark_1440px.png",
+      "sizeBytes": 710126,
+      "lastWriteTime": "2026-10-28T05:37:22.395Z"
+    },
+    {
+      "filename": "my_dishes_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\my_dishes_dark_1440px.png",
+      "sizeBytes": 251948,
+      "lastWriteTime": "2026-10-28T05:37:25.120Z"
+    },
+    {
+      "filename": "history_field_test_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\history_field_test_dark_1440px.png",
+      "sizeBytes": 285892,
+      "lastWriteTime": "2026-10-28T05:37:27.780Z"
+    },
+    {
+      "filename": "dish_picker_modal_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\dish_picker_modal_dark_1440px.png",
+      "sizeBytes": 175518,
+      "lastWriteTime": "2026-10-28T05:37:29.666Z"
+    },
+    {
+      "filename": "insights_perf_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_perf_dark_1440px.png",
+      "sizeBytes": 420768,
+      "lastWriteTime": "2026-10-28T05:37:32.865Z"
+    },
+    {
+      "filename": "insights_reliability_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_reliability_dark_1440px.png",
+      "sizeBytes": 336833,
+      "lastWriteTime": "2026-10-28T05:37:34.491Z"
+    },
+    {
+      "filename": "insights_explanation_dark_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_explanation_dark_1440px.png",
+      "sizeBytes": 388711,
+      "lastWriteTime": "2026-10-28T05:37:36.610Z"
+    },
+    {
+      "filename": "overview_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\overview_dark_390px.png",
+      "sizeBytes": 211178,
+      "lastWriteTime": "2026-10-28T05:37:38.739Z"
+    },
+    {
+      "filename": "analyzer_pizza_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\analyzer_pizza_dark_390px.png",
+      "sizeBytes": 290992,
+      "lastWriteTime": "2026-10-28T05:37:42.858Z"
+    },
+    {
+      "filename": "gradcam_overlay_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_overlay_dark_390px.png",
+      "sizeBytes": 291201,
+      "lastWriteTime": "2026-10-28T05:37:45.418Z"
+    },
+    {
+      "filename": "gradcam_empty_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_empty_dark_390px.png",
+      "sizeBytes": 292098,
+      "lastWriteTime": "2026-10-28T05:37:47.034Z"
+    },
+    {
+      "filename": "unfamiliar_notice_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\unfamiliar_notice_dark_390px.png",
+      "sizeBytes": 291976,
+      "lastWriteTime": "2026-10-28T05:37:49.654Z"
+    },
+    {
+      "filename": "my_dishes_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\my_dishes_dark_390px.png",
+      "sizeBytes": 120748,
+      "lastWriteTime": "2026-10-28T05:37:52.065Z"
+    },
+    {
+      "filename": "history_field_test_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\history_field_test_dark_390px.png",
+      "sizeBytes": 126245,
+      "lastWriteTime": "2026-10-28T05:37:54.404Z"
+    },
+    {
+      "filename": "dish_picker_modal_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\dish_picker_modal_dark_390px.png",
+      "sizeBytes": 81506,
+      "lastWriteTime": "2026-10-28T05:37:57.025Z"
+    },
+    {
+      "filename": "insights_perf_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_perf_dark_390px.png",
+      "sizeBytes": 164490,
+      "lastWriteTime": "2026-10-28T05:37:59.615Z"
+    },
+    {
+      "filename": "insights_reliability_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_reliability_dark_390px.png",
+      "sizeBytes": 146278,
+      "lastWriteTime": "2026-10-28T05:38:01.295Z"
+    },
+    {
+      "filename": "insights_explanation_dark_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_explanation_dark_390px.png",
+      "sizeBytes": 136026,
+      "lastWriteTime": "2026-10-28T05:38:02.871Z"
+    },
+    {
+      "filename": "overview_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\overview_light_1440px.png",
+      "sizeBytes": 504347,
+      "lastWriteTime": "2026-10-28T05:38:05.220Z"
+    },
+    {
+      "filename": "analyzer_pizza_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\analyzer_pizza_light_1440px.png",
+      "sizeBytes": 551469,
+      "lastWriteTime": "2026-10-28T05:38:09.952Z"
+    },
+    {
+      "filename": "gradcam_overlay_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_overlay_light_1440px.png",
+      "sizeBytes": 698890,
+      "lastWriteTime": "2026-10-28T05:38:12.219Z"
+    },
+    {
+      "filename": "gradcam_empty_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_empty_light_1440px.png",
+      "sizeBytes": 700835,
+      "lastWriteTime": "2026-10-28T05:38:14.895Z"
+    },
+    {
+      "filename": "unfamiliar_notice_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\unfamiliar_notice_light_1440px.png",
+      "sizeBytes": 697628,
+      "lastWriteTime": "2026-10-28T05:38:16.973Z"
+    },
+    {
+      "filename": "my_dishes_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\my_dishes_light_1440px.png",
+      "sizeBytes": 211281,
+      "lastWriteTime": "2026-10-28T05:38:19.690Z"
+    },
+    {
+      "filename": "history_field_test_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\history_field_test_light_1440px.png",
+      "sizeBytes": 232154,
+      "lastWriteTime": "2026-10-28T05:38:22.210Z"
+    },
+    {
+      "filename": "dish_picker_modal_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\dish_picker_modal_light_1440px.png",
+      "sizeBytes": 167383,
+      "lastWriteTime": "2026-10-28T05:38:24.708Z"
+    },
+    {
+      "filename": "insights_perf_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_perf_light_1440px.png",
+      "sizeBytes": 403951,
+      "lastWriteTime": "2026-10-28T05:38:27.465Z"
+    },
+    {
+      "filename": "insights_reliability_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_reliability_light_1440px.png",
+      "sizeBytes": 337071,
+      "lastWriteTime": "2026-10-28T05:38:30.062Z"
+    },
+    {
+      "filename": "insights_explanation_light_1440px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_explanation_light_1440px.png",
+      "sizeBytes": 414488,
+      "lastWriteTime": "2026-10-28T05:38:32.705Z"
+    },
+    {
+      "filename": "overview_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\overview_light_390px.png",
+      "sizeBytes": 173866,
+      "lastWriteTime": "2026-10-28T05:38:34.451Z"
+    },
+    {
+      "filename": "analyzer_pizza_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\analyzer_pizza_light_390px.png",
+      "sizeBytes": 286564,
+      "lastWriteTime": "2026-10-28T05:38:38.533Z"
+    },
+    {
+      "filename": "gradcam_overlay_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_overlay_light_390px.png",
+      "sizeBytes": 288619,
+      "lastWriteTime": "2026-10-28T05:38:41.082Z"
+    },
+    {
+      "filename": "gradcam_empty_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\gradcam_empty_light_390px.png",
+      "sizeBytes": 288852,
+      "lastWriteTime": "2026-10-28T05:38:42.682Z"
+    },
+    {
+      "filename": "unfamiliar_notice_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\unfamiliar_notice_light_390px.png",
+      "sizeBytes": 285881,
+      "lastWriteTime": "2026-10-28T05:38:45.303Z"
+    },
+    {
+      "filename": "my_dishes_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\my_dishes_light_390px.png",
+      "sizeBytes": 112211,
+      "lastWriteTime": "2026-10-28T05:38:47.694Z"
+    },
+    {
+      "filename": "history_field_test_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\history_field_test_light_390px.png",
+      "sizeBytes": 109690,
+      "lastWriteTime": "2026-10-28T05:38:49.998Z"
+    },
+    {
+      "filename": "dish_picker_modal_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\dish_picker_modal_light_390px.png",
+      "sizeBytes": 81512,
+      "lastWriteTime": "2026-10-28T05:38:51.619Z"
+    },
+    {
+      "filename": "insights_perf_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_perf_light_390px.png",
+      "sizeBytes": 122673,
+      "lastWriteTime": "2026-10-28T05:38:54.096Z"
+    },
+    {
+      "filename": "insights_reliability_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_reliability_light_390px.png",
+      "sizeBytes": 121223,
+      "lastWriteTime": "2026-10-28T05:38:55.337Z"
+    },
+    {
+      "filename": "insights_explanation_light_390px.png",
+      "path": "D:\\FoodVision\\docs\\screenshots\\phase_d\\insights_explanation_light_390px.png",
+      "sizeBytes": 118126,
+      "lastWriteTime": "2026-10-28T05:38:56.405Z"
+    }
+  ]
+}

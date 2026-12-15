@@ -4,34 +4,36 @@
     "validation_source": "Food-101 validation split (3,787 images, seed 42, noisy training labels)",
     "evaluated_at": "2026-10-25T16:00:00Z",
     "device": "CPU (fp32)",
-    "n_bins": 15
+    "n_bins": 15,
+    "cached_logits_sha256": "106c1e350bfdeda3f74a0973233ec12e689c34fc041e48cda98ffcf57d86ccfb",
+    "headline": "22,664 of 25,250 (89.76%) with the app EXIF-corrected pipeline"
   },
   "summary": {
     "uncalibrated": {
       "temperature": 1.0,
-      "top1_accuracy": 0.897624,
-      "ece_15bins": 0.098823,
+      "top1_accuracy": 0.897584,
+      "ece_15bins": 0.098771,
       "ece_percentage": "9.88%",
-      "nll": 0.455776,
-      "brier_score": 0.160758
+      "nll": 0.455843,
+      "brier_score": 0.160784
     },
     "temperature_scaled_val": {
       "temperature": 0.787,
-      "top1_accuracy": 0.897624,
-      "ece_15bins": 0.009953,
-      "ece_percentage": "1.00%",
-      "nll": 0.376445,
-      "brier_score": 0.14689,
+      "top1_accuracy": 0.897584,
+      "ece_15bins": 0.009897,
+      "ece_percentage": "0.99%",
+      "nll": 0.376539,
+      "brier_score": 0.146933,
       "shipped_in_app": false,
       "rationale": "Validation labels (from training set) are known to be noisy, distorting the fitted temperature relative to clean test ground truth."
     },
     "oracle_test": {
       "temperature": 0.714,
-      "top1_accuracy": 0.897624,
-      "ece_15bins": 0.01124,
-      "ece_percentage": "1.12%",
-      "nll": 0.37105,
-      "brier_score": 0.147105,
+      "top1_accuracy": 0.897584,
+      "ece_15bins": 0.011297,
+      "ece_percentage": "1.13%",
+      "nll": 0.371159,
+      "brier_score": 0.147155,
       "label": "analysis only, not used"
     }
   },
@@ -84,12 +86,12 @@
         0.2,
         0.2667
       ],
-      "count": 463,
+      "count": 462,
       "mean_confidence": 0.2346,
-      "empirical_accuracy": 0.3758,
+      "empirical_accuracy": 0.3745,
       "wilson_ci_95": [
-        0.3329,
-        0.4208
+        0.3315,
+        0.4195
       ]
     },
     {
@@ -154,12 +156,12 @@
         0.5333,
         0.6
       ],
-      "count": 740,
+      "count": 741,
       "mean_confidence": 0.5667,
-      "empirical_accuracy": 0.7649,
+      "empirical_accuracy": 0.7638,
       "wilson_ci_95": [
-        0.733,
-        0.794
+        0.7319,
+        0.793
       ]
     },
     {
@@ -324,12 +326,12 @@
         0.3333,
         0.4
       ],
-      "count": 388,
+      "count": 387,
       "mean_confidence": 0.3654,
-      "empirical_accuracy": 0.3918,
+      "empirical_accuracy": 0.3902,
       "wilson_ci_95": [
-        0.3445,
-        0.4412
+        0.3429,
+        0.4396
       ]
     },
     {
@@ -408,12 +410,12 @@
         0.7333,
         0.8
       ],
-      "count": 772,
+      "count": 773,
       "mean_confidence": 0.7687,
-      "empirical_accuracy": 0.772,
+      "empirical_accuracy": 0.771,
       "wilson_ci_95": [
-        0.7411,
-        0.8002
+        0.7401,
+        0.7993
       ]
     },
     {
@@ -473,11 +475,7 @@
         0.0773,
         0.2024
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 12.7% of the time (n=110, 95% CI 7.7% to 20.2%)",
-      "wilson_ci_95_pct": [
-        "7.7%",
-        "20.2%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 12.7% of the time (n=110, 95% CI 7.7% to 20.2%)"
     },
     {
       "bin_index": 1,
@@ -492,11 +490,7 @@
         0.2316,
         0.3647
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 29.4% of the time (n=177, 95% CI 23.2% to 36.5%)",
-      "wilson_ci_95_pct": [
-        "23.2%",
-        "36.5%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 29.4% of the time (n=177, 95% CI 23.2% to 36.5%)"
     },
     {
       "bin_index": 2,
@@ -511,11 +505,7 @@
         0.2288,
         0.4013
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 30.8% of the time (n=107, 95% CI 22.9% to 40.1%)",
-      "wilson_ci_95_pct": [
-        "22.9%",
-        "40.1%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 30.8% of the time (n=107, 95% CI 22.9% to 40.1%)"
     },
     {
       "bin_index": 3,
@@ -530,11 +520,7 @@
         0.2578,
         0.4185
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 33.3% of the time (n=129, 95% CI 25.8% to 41.9%)",
-      "wilson_ci_95_pct": [
-        "25.8%",
-        "41.9%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 33.3% of the time (n=129, 95% CI 25.8% to 41.9%)"
     },
     {
       "bin_index": 4,
@@ -549,11 +535,7 @@
         0.2751,
         0.4347
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 35.1% of the time (n=134, 95% CI 27.5% to 43.5%)",
-      "wilson_ci_95_pct": [
-        "27.5%",
-        "43.5%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 35.1% of the time (n=134, 95% CI 27.5% to 43.5%)"
     },
     {
       "bin_index": 5,
@@ -568,11 +550,7 @@
         0.3399,
         0.4922
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 41.4% of the time (n=157, 95% CI 34.0% to 49.2%)",
-      "wilson_ci_95_pct": [
-        "34.0%",
-        "49.2%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 41.4% of the time (n=157, 95% CI 34.0% to 49.2%)"
     },
     {
       "bin_index": 6,
@@ -580,18 +558,14 @@
         0.26,
         0.28
       ],
-      "sample_size": 175,
-      "empirical_accuracy": 0.4114,
-      "empirical_accuracy_pct": "41.1%",
+      "sample_size": 174,
+      "empirical_accuracy": 0.408,
+      "empirical_accuracy_pct": "40.8%",
       "wilson_ci_95": [
-        0.3412,
-        0.4855
+        0.3378,
+        0.4823
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 41.1% of the time (n=175, 95% CI 34.1% to 48.6%)",
-      "wilson_ci_95_pct": [
-        "34.1%",
-        "48.6%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 40.8% of the time (n=174, 95% CI 33.8% to 48.2%)"
     },
     {
       "bin_index": 7,
@@ -606,11 +580,7 @@
         0.4122,
         0.5687
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 49.0% of the time (n=153, 95% CI 41.2% to 56.9%)",
-      "wilson_ci_95_pct": [
-        "41.2%",
-        "56.9%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 49.0% of the time (n=153, 95% CI 41.2% to 56.9%)"
     },
     {
       "bin_index": 8,
@@ -625,11 +595,7 @@
         0.3505,
         0.4982
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 42.3% of the time (n=168, 95% CI 35.1% to 49.8%)",
-      "wilson_ci_95_pct": [
-        "35.1%",
-        "49.8%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 42.3% of the time (n=168, 95% CI 35.1% to 49.8%)"
     },
     {
       "bin_index": 9,
@@ -644,11 +610,7 @@
         0.3539,
         0.5014
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 42.6% of the time (n=169, 95% CI 35.4% to 50.1%)",
-      "wilson_ci_95_pct": [
-        "35.4%",
-        "50.1%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 42.6% of the time (n=169, 95% CI 35.4% to 50.1%)"
     },
     {
       "bin_index": 10,
@@ -658,16 +620,12 @@
       ],
       "sample_size": 195,
       "empirical_accuracy": 0.5385,
-      "empirical_accuracy_pct": "53.9%",
+      "empirical_accuracy_pct": "53.8%",
       "wilson_ci_95": [
         0.4684,
         0.607
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 53.9% of the time (n=195, 95% CI 46.8% to 60.7%)",
-      "wilson_ci_95_pct": [
-        "46.8%",
-        "60.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 53.9% of the time (n=195, 95% CI 46.8% to 60.7%)"
     },
     {
       "bin_index": 11,
@@ -682,11 +640,7 @@
         0.4515,
         0.5867
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 51.9% of the time (n=206, 95% CI 45.2% to 58.7%)",
-      "wilson_ci_95_pct": [
-        "45.2%",
-        "58.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 51.9% of the time (n=206, 95% CI 45.2% to 58.7%)"
     },
     {
       "bin_index": 12,
@@ -701,11 +655,7 @@
         0.4755,
         0.6103
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 54.4% of the time (n=206, 95% CI 47.6% to 61.0%)",
-      "wilson_ci_95_pct": [
-        "47.6%",
-        "61.0%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 54.4% of the time (n=206, 95% CI 47.6% to 61.0%)"
     },
     {
       "bin_index": 13,
@@ -715,16 +665,12 @@
       ],
       "sample_size": 211,
       "empirical_accuracy": 0.5735,
-      "empirical_accuracy_pct": "57.4%",
+      "empirical_accuracy_pct": "57.3%",
       "wilson_ci_95": [
         0.506,
         0.6383
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 57.4% of the time (n=211, 95% CI 50.6% to 63.8%)",
-      "wilson_ci_95_pct": [
-        "50.6%",
-        "63.8%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 57.4% of the time (n=211, 95% CI 50.6% to 63.8%)"
     },
     {
       "bin_index": 14,
@@ -739,11 +685,7 @@
         0.5165,
         0.6495
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 58.5% of the time (n=207, 95% CI 51.7% to 65.0%)",
-      "wilson_ci_95_pct": [
-        "51.7%",
-        "65.0%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 58.5% of the time (n=207, 95% CI 51.7% to 65.0%)"
     },
     {
       "bin_index": 15,
@@ -758,11 +700,7 @@
         0.4808,
         0.6174
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 55.0% of the time (n=200, 95% CI 48.1% to 61.7%)",
-      "wilson_ci_95_pct": [
-        "48.1%",
-        "61.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 55.0% of the time (n=200, 95% CI 48.1% to 61.7%)"
     },
     {
       "bin_index": 16,
@@ -777,11 +715,7 @@
         0.5894,
         0.7163
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 65.6% of the time (n=212, 95% CI 58.9% to 71.6%)",
-      "wilson_ci_95_pct": [
-        "58.9%",
-        "71.6%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 65.6% of the time (n=212, 95% CI 58.9% to 71.6%)"
     },
     {
       "bin_index": 17,
@@ -796,11 +730,7 @@
         0.6128,
         0.732
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 67.5% of the time (n=234, 95% CI 61.3% to 73.2%)",
-      "wilson_ci_95_pct": [
-        "61.3%",
-        "73.2%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 67.5% of the time (n=234, 95% CI 61.3% to 73.2%)"
     },
     {
       "bin_index": 18,
@@ -815,11 +745,7 @@
         0.5568,
         0.6807
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 62.1% of the time (n=232, 95% CI 55.7% to 68.1%)",
-      "wilson_ci_95_pct": [
-        "55.7%",
-        "68.1%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 62.1% of the time (n=232, 95% CI 55.7% to 68.1%)"
     },
     {
       "bin_index": 19,
@@ -834,11 +760,7 @@
         0.6736,
         0.7842
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 73.3% of the time (n=243, 95% CI 67.4% to 78.4%)",
-      "wilson_ci_95_pct": [
-        "67.4%",
-        "78.4%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 73.3% of the time (n=243, 95% CI 67.4% to 78.4%)"
     },
     {
       "bin_index": 20,
@@ -853,11 +775,7 @@
         0.6678,
         0.7839
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 73.0% of the time (n=222, 95% CI 66.8% to 78.4%)",
-      "wilson_ci_95_pct": [
-        "66.8%",
-        "78.4%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 73.0% of the time (n=222, 95% CI 66.8% to 78.4%)"
     },
     {
       "bin_index": 21,
@@ -865,18 +783,14 @@
         0.56,
         0.58
       ],
-      "sample_size": 219,
-      "empirical_accuracy": 0.7763,
-      "empirical_accuracy_pct": "77.6%",
+      "sample_size": 220,
+      "empirical_accuracy": 0.7727,
+      "empirical_accuracy_pct": "77.3%",
       "wilson_ci_95": [
-        0.7166,
-        0.8264
+        0.7129,
+        0.8231
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 77.6% of the time (n=219, 95% CI 71.7% to 82.6%)",
-      "wilson_ci_95_pct": [
-        "71.7%",
-        "82.6%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 77.3% of the time (n=220, 95% CI 71.3% to 82.3%)"
     },
     {
       "bin_index": 22,
@@ -891,11 +805,7 @@
         0.7466,
         0.8503
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 80.4% of the time (n=224, 95% CI 74.7% to 85.0%)",
-      "wilson_ci_95_pct": [
-        "74.7%",
-        "85.0%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 80.4% of the time (n=224, 95% CI 74.7% to 85.0%)"
     },
     {
       "bin_index": 23,
@@ -910,11 +820,7 @@
         0.6963,
         0.8085
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 75.7% of the time (n=222, 95% CI 69.6% to 80.9%)",
-      "wilson_ci_95_pct": [
-        "69.6%",
-        "80.9%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 75.7% of the time (n=222, 95% CI 69.6% to 80.9%)"
     },
     {
       "bin_index": 24,
@@ -929,11 +835,7 @@
         0.6798,
         0.7887
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 73.8% of the time (n=248, 95% CI 68.0% to 78.9%)",
-      "wilson_ci_95_pct": [
-        "68.0%",
-        "78.9%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 73.8% of the time (n=248, 95% CI 68.0% to 78.9%)"
     },
     {
       "bin_index": 25,
@@ -948,11 +850,7 @@
         0.7486,
         0.8397
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 79.8% of the time (n=297, 95% CI 74.9% to 84.0%)",
-      "wilson_ci_95_pct": [
-        "74.9%",
-        "84.0%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 79.8% of the time (n=297, 95% CI 74.9% to 84.0%)"
     },
     {
       "bin_index": 26,
@@ -962,16 +860,12 @@
       ],
       "sample_size": 295,
       "empirical_accuracy": 0.8475,
-      "empirical_accuracy_pct": "84.8%",
+      "empirical_accuracy_pct": "84.7%",
       "wilson_ci_95": [
         0.802,
         0.884
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 84.8% of the time (n=295, 95% CI 80.2% to 88.4%)",
-      "wilson_ci_95_pct": [
-        "80.2%",
-        "88.4%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 84.8% of the time (n=295, 95% CI 80.2% to 88.4%)"
     },
     {
       "bin_index": 27,
@@ -986,11 +880,7 @@
         0.8094,
         0.8907
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 85.5% of the time (n=289, 95% CI 80.9% to 89.1%)",
-      "wilson_ci_95_pct": [
-        "80.9%",
-        "89.1%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 85.5% of the time (n=289, 95% CI 80.9% to 89.1%)"
     },
     {
       "bin_index": 28,
@@ -1005,11 +895,7 @@
         0.8292,
         0.9032
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 87.1% of the time (n=317, 95% CI 82.9% to 90.3%)",
-      "wilson_ci_95_pct": [
-        "82.9%",
-        "90.3%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 87.1% of the time (n=317, 95% CI 82.9% to 90.3%)"
     },
     {
       "bin_index": 29,
@@ -1024,11 +910,7 @@
         0.8631,
         0.9242
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 89.8% of the time (n=381, 95% CI 86.3% to 92.4%)",
-      "wilson_ci_95_pct": [
-        "86.3%",
-        "92.4%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 89.8% of the time (n=381, 95% CI 86.3% to 92.4%)"
     },
     {
       "bin_index": 30,
@@ -1043,11 +925,7 @@
         0.8617,
         0.9234
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 89.7% of the time (n=377, 95% CI 86.2% to 92.3%)",
-      "wilson_ci_95_pct": [
-        "86.2%",
-        "92.3%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 89.7% of the time (n=377, 95% CI 86.2% to 92.3%)"
     },
     {
       "bin_index": 31,
@@ -1062,11 +940,7 @@
         0.9,
         0.9465
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 92.7% of the time (n=490, 95% CI 90.0% to 94.7%)",
-      "wilson_ci_95_pct": [
-        "90.0%",
-        "94.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 92.7% of the time (n=490, 95% CI 90.0% to 94.7%)"
     },
     {
       "bin_index": 32,
@@ -1081,11 +955,7 @@
         0.901,
         0.947
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 92.7% of the time (n=495, 95% CI 90.1% to 94.7%)",
-      "wilson_ci_95_pct": [
-        "90.1%",
-        "94.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 92.7% of the time (n=495, 95% CI 90.1% to 94.7%)"
     },
     {
       "bin_index": 33,
@@ -1100,11 +970,7 @@
         0.9246,
         0.9606
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 94.5% of the time (n=622, 95% CI 92.5% to 96.1%)",
-      "wilson_ci_95_pct": [
-        "92.5%",
-        "96.1%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 94.5% of the time (n=622, 95% CI 92.5% to 96.1%)"
     },
     {
       "bin_index": 34,
@@ -1119,11 +985,7 @@
         0.9592,
         0.9823
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 97.3% of the time (n=780, 95% CI 95.9% to 98.2%)",
-      "wilson_ci_95_pct": [
-        "95.9%",
-        "98.2%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 97.3% of the time (n=780, 95% CI 95.9% to 98.2%)"
     },
     {
       "bin_index": 35,
@@ -1138,11 +1000,7 @@
         0.9652,
         0.9837
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 97.6% of the time (n=1,089, 95% CI 96.5% to 98.4%)",
-      "wilson_ci_95_pct": [
-        "96.5%",
-        "98.4%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 97.6% of the time (n=1,089, 95% CI 96.5% to 98.4%)"
     },
     {
       "bin_index": 36,
@@ -1157,11 +1015,7 @@
         0.9724,
         0.9869
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 98.1% of the time (n=1,418, 95% CI 97.2% to 98.7%)",
-      "wilson_ci_95_pct": [
-        "97.2%",
-        "98.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 98.1% of the time (n=1,418, 95% CI 97.2% to 98.7%)"
     },
     {
       "bin_index": 37,
@@ -1176,11 +1030,7 @@
         0.9824,
         0.992
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 98.8% of the time (n=2,022, 95% CI 98.2% to 99.2%)",
-      "wilson_ci_95_pct": [
-        "98.2%",
-        "99.2%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 98.8% of the time (n=2,022, 95% CI 98.2% to 99.2%)"
     },
     {
       "bin_index": 38,
@@ -1195,11 +1045,7 @@
         0.991,
         0.9966
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 99.4% of the time (n=2,871, 95% CI 99.1% to 99.7%)",
-      "wilson_ci_95_pct": [
-        "99.1%",
-        "99.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 99.4% of the time (n=2,871, 95% CI 99.1% to 99.7%)"
     },
     {
       "bin_index": 39,
@@ -1214,11 +1060,7 @@
         0.9889,
         0.9951
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 99.3% of the time (n=3,106, 95% CI 98.9% to 99.5%)",
-      "wilson_ci_95_pct": [
-        "98.9%",
-        "99.5%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 99.3% of the time (n=3,106, 95% CI 98.9% to 99.5%)"
     },
     {
       "bin_index": 40,
@@ -1233,11 +1075,7 @@
         0.9922,
         0.9974
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 99.6% of the time (n=2,684, 95% CI 99.2% to 99.7%)",
-      "wilson_ci_95_pct": [
-        "99.2%",
-        "99.7%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 99.6% of the time (n=2,684, 95% CI 99.2% to 99.7%)"
     },
     {
       "bin_index": 41,
@@ -1252,11 +1090,7 @@
         0.9949,
         0.9992
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 99.8% of the time (n=2,029, 95% CI 99.5% to 99.9%)",
-      "wilson_ci_95_pct": [
-        "99.5%",
-        "99.9%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 99.8% of the time (n=2,029, 95% CI 99.5% to 99.9%)"
     },
     {
       "bin_index": 42,
@@ -1271,11 +1105,7 @@
         0.9922,
         0.9994
       ],
-      "display_string": "In test set, predictions at ~this confidence were correct 99.8% of the time (n=928, 95% CI 99.2% to 99.9%)",
-      "wilson_ci_95_pct": [
-        "99.2%",
-        "99.9%"
-      ]
+      "display_string": "In test set, predictions at ~this confidence were correct 99.8% of the time (n=928, 95% CI 99.2% to 99.9%)"
     }
   ]
 }

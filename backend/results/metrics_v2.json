@@ -3,9 +3,12 @@
   "sample_size": 25250,
   "headline_metrics": {
     "v2_top1_test": {
-      "value": 89.77,
+      "value": 89.76,
       "unit": "%",
-      "source": "Official Food-101 test split (25,250 images), best-validation checkpoint, evaluated once on Kaggle T4 GPU"
+      "source": "22,664 of 25,250 (89.76%) with the app's EXIF-corrected pipeline. Evaluated on official Food-101 test split (25,250 images).",
+      "correct_count": 22664,
+      "total_count": 25250,
+      "headline": "22,664 of 25,250 (89.76%) with the app's EXIF-corrected pipeline"
     },
     "v2_top5_test": {
       "value": 98.18,
@@ -307,7 +310,7 @@
       },
       {
         "threshold": 0.9,
-        "coverage_pct": 46.0,
+        "coverage_pct": 46,
         "accuracy_pct": 99.5
       }
     ]
@@ -1021,5 +1024,38 @@
       "f1": 0.9461
     }
   ],
-  "confusion_matrix_url": "/api/confusion-matrix"
+  "confusion_matrix_url": "/api/confusion-matrix",
+  "cached_logits_sha256": "106c1e350bfdeda3f74a0973233ec12e689c34fc041e48cda98ffcf57d86ccfb",
+  "headline_statement": "22,664 of 25,250 (89.76%) with the app's EXIF-corrected pipeline",
+  "latency_cpu_ms": 136.24,
+  "reliability_summary": {
+    "raw_ece_pct": "9.88%",
+    "raw_brier": 0.1608,
+    "temperature_scaled_ece_pct": "0.99%",
+    "temperature_scaled_brier": 0.1469,
+    "temperature": 0.787,
+    "bins_count": 43,
+    "sample_display_string": "In test set, predictions at ~this confidence were correct 98.1% of the time (n=1,418, 95% CI 97.2% to 98.7%)"
+  },
+  "explainability_summary": {
+    "chosen_layer": "features[7]",
+    "features7_drop_pct": "19.7 pp",
+    "features7_ci": "[17.9 pp, 21.6 pp]",
+    "features7_flips_pct": "27.0%",
+    "control_least_drop_pct": "-2.6 pp",
+    "control_least_flips_pct": "2.8%",
+    "random_drop_pct": "-2.3 pp",
+    "caption": "Shows the regions that most raised this dish's score. Coarse and not proof of how the model reasons."
+  },
+  "architecture_specs": {
+    "total_parameters": 27897797,
+    "checkpoint_file": "foodvision_v2.pth",
+    "checkpoint_size_mb": 111.7,
+    "input_shape": "[1, 3, 224, 224]",
+    "embedding_dim": 768,
+    "classifier_layer": "Linear(in_features=768, out_features=101)",
+    "checkpoint_size_mib": 106.5,
+    "checkpoint_size_display": "106.5 MiB (111.7 MB)"
+  },
+  "latency_cpu_source": "Mean of 20 idle runs on CPU using pizza/1001116.jpg (min 111.19 ms, max 173.68 ms, std 15.71 ms, n=20)"
 }

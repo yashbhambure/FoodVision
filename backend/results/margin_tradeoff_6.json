@@ -1,0 +1,37 @@
+[
+  {
+    "delta": 0.1,
+    "tuning_half_match_rate_pct": 21.09,
+    "report_half_match_rate_pct": 19.62,
+    "tuning_half_hijack_rate_pct": 0.23,
+    "report_half_hijack_rate_pct": 0.2
+  },
+  {
+    "delta": 0.15,
+    "tuning_half_match_rate_pct": 18.65,
+    "report_half_match_rate_pct": 17.77,
+    "tuning_half_hijack_rate_pct": 0.06,
+    "report_half_hijack_rate_pct": 0.09
+  },
+  {
+    "delta": 0.2,
+    "tuning_half_match_rate_pct": 15.28,
+    "report_half_match_rate_pct": 14.64,
+    "tuning_half_hijack_rate_pct": 0.01,
+    "report_half_hijack_rate_pct": 0.04
+  },
+  {
+    "delta": 0.25,
+    "tuning_half_match_rate_pct": 10.8,
+    "report_half_match_rate_pct": 10.51,
+    "tuning_half_hijack_rate_pct": 0.0,
+    "report_half_hijack_rate_pct": 0.03
+  },
+  {
+    "delta": 0.3,
+    "tuning_half_match_rate_pct": 5.97,
+    "report_half_match_rate_pct": 5.69,
+    "tuning_half_hijack_rate_pct": 0.0,
+    "report_half_hijack_rate_pct": 0.03
+  }
+]

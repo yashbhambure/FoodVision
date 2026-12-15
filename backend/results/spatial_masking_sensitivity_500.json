@@ -1,0 +1,230 @@
+{
+  "metadata": {
+    "title": "FoodVision Spatial Faithfulness & Masking Sensitivity Comparison",
+    "created_at": "2026-10-31T12:52:51.404915+00:00",
+    "sample_size": 500,
+    "seed": 42,
+    "grid_size": "7x7 (features[7])",
+    "mask_fraction_cells": "20% (10 of 49 cells)",
+    "masking_methods": {
+      "zero": "Normalized values set to 0.0 (dataset mean color)",
+      "blur": "Gaussian blur replacement (kernel_size=21, sigma=10.0)"
+    }
+  },
+  "spatial_20pct_cell_deletion": {
+    "zero_replacement": {
+      "top_20pct": {
+        "mean_drop_pp": 19.72,
+        "drop_95ci": [
+          17.75,
+          21.69
+        ],
+        "std_drop": 22.51,
+        "flip_rate": 0.27,
+        "flip_rate_pct": "27.00%",
+        "flip_95ci": [
+          0.2329,
+          0.3106
+        ]
+      },
+      "least_20pct": {
+        "mean_drop_pp": -2.69,
+        "drop_95ci": [
+          -3.46,
+          -1.91
+        ],
+        "std_drop": 8.84,
+        "flip_rate": 0.022,
+        "flip_rate_pct": "2.20%",
+        "flip_95ci": [
+          0.0123,
+          0.039
+        ]
+      },
+      "random_20pct": {
+        "mean_drop_pp": 2.06,
+        "drop_95ci": [
+          1.48,
+          2.65
+        ],
+        "std_drop": 6.66,
+        "flip_rate": 0.0692,
+        "flip_rate_pct": "6.92%",
+        "flip_95ci": [
+          0.0508,
+          0.0958
+        ]
+      },
+      "top_vs_random": {
+        "diff_pp": 17.66,
+        "diff_pp_str": "+17.66 pp",
+        "paired_t_stat": 18.59,
+        "paired_t_p": 3.938174146761058e-77,
+        "wilcoxon_z": 16.48,
+        "wilcoxon_p": 5.0888684997165736e-61,
+        "cohens_dz": 0.831,
+        "p_str": "p < 0.001"
+      },
+      "top_vs_least": {
+        "diff_pp": 22.41,
+        "diff_pp_str": "+22.41 pp",
+        "paired_t_stat": 20.08,
+        "paired_t_p": 1.050200493672351e-89,
+        "wilcoxon_z": 17.09,
+        "wilcoxon_p": 1.7062467597683757e-65,
+        "cohens_dz": 0.898,
+        "p_str": "p < 0.001"
+      }
+    },
+    "blur_replacement": {
+      "top_20pct": {
+        "mean_drop_pp": 26.44,
+        "drop_95ci": [
+          24.12,
+          28.76
+        ],
+        "std_drop": 26.5,
+        "flip_rate": 0.34,
+        "flip_rate_pct": "34.00%",
+        "flip_95ci": [
+          0.2998,
+          0.3826
+        ]
+      },
+      "least_20pct": {
+        "mean_drop_pp": -0.93,
+        "drop_95ci": [
+          -1.85,
+          -0.01
+        ],
+        "std_drop": 10.5,
+        "flip_rate": 0.026,
+        "flip_rate_pct": "2.60%",
+        "flip_95ci": [
+          0.0153,
+          0.044
+        ]
+      },
+      "random_20pct": {
+        "mean_drop_pp": 6.05,
+        "drop_95ci": [
+          5.05,
+          7.04
+        ],
+        "std_drop": 11.36,
+        "flip_rate": 0.1028,
+        "flip_rate_pct": "10.28%",
+        "flip_95ci": [
+          0.0784,
+          0.1316
+        ]
+      },
+      "top_vs_random": {
+        "diff_pp": 20.39,
+        "diff_pp_str": "+20.39 pp",
+        "paired_t_stat": 19.72,
+        "paired_t_p": 1.3981757443710428e-86,
+        "wilcoxon_z": 16.75,
+        "wilcoxon_p": 5.487986590534733e-63,
+        "cohens_dz": 0.882,
+        "p_str": "p < 0.001"
+      },
+      "top_vs_least": {
+        "diff_pp": 27.37,
+        "diff_pp_str": "+27.37 pp",
+        "paired_t_stat": 22.16,
+        "paired_t_p": 7.692164527712433e-109,
+        "wilcoxon_z": 17.63,
+        "wilcoxon_p": 1.3946097899921072e-69,
+        "cohens_dz": 0.991,
+        "p_str": "p < 0.001"
+      }
+    }
+  },
+  "salient_region_hiding": {
+    "zero_replacement": {
+      "top_region": {
+        "mean_drop_pp": 22.9,
+        "drop_95ci": [
+          20.7,
+          25.1
+        ],
+        "std_drop": 25.05,
+        "flip_rate": 0.312,
+        "flip_rate_pct": "31.20%",
+        "flip_95ci": [
+          0.273,
+          0.3539
+        ]
+      },
+      "random_region": {
+        "mean_drop_pp": 2.54,
+        "drop_95ci": [
+          1.88,
+          3.2
+        ],
+        "std_drop": 7.51,
+        "flip_rate": 0.0748,
+        "flip_rate_pct": "7.48%",
+        "flip_95ci": [
+          0.0542,
+          0.1003
+        ]
+      },
+      "comparison": {
+        "diff_pp": 20.36,
+        "diff_pp_str": "+20.36 pp",
+        "paired_t_stat": 19.58,
+        "paired_t_p": 2.1637903988985798e-85,
+        "wilcoxon_z": 17.03,
+        "wilcoxon_p": 4.818171587519653e-65,
+        "cohens_dz": 0.876,
+        "p_str": "p < 0.001"
+      }
+    },
+    "blur_replacement": {
+      "top_region": {
+        "mean_drop_pp": 25.78,
+        "drop_95ci": [
+          23.41,
+          28.15
+        ],
+        "std_drop": 27.02,
+        "flip_rate": 0.336,
+        "flip_rate_pct": "33.60%",
+        "flip_95ci": [
+          0.296,
+          0.3785
+        ]
+      },
+      "random_region": {
+        "mean_drop_pp": 7.79,
+        "drop_95ci": [
+          6.65,
+          8.93
+        ],
+        "std_drop": 13.04,
+        "flip_rate": 0.12,
+        "flip_rate_pct": "12.00%",
+        "flip_95ci": [
+          0.0944,
+          0.1514
+        ]
+      },
+      "comparison": {
+        "diff_pp": 17.99,
+        "diff_pp_str": "+17.99 pp",
+        "paired_t_stat": 16.99,
+        "paired_t_p": 9.211617936943274e-65,
+        "wilcoxon_z": 14.76,
+        "wilcoxon_p": 2.5472050967356253e-49,
+        "cohens_dz": 0.76,
+        "p_str": "p < 0.001"
+      }
+    }
+  },
+  "sensitivity_conclusion": {
+    "consistent_direction": true,
+    "summary": "Both Zero and Blur masking methods confirm strong spatial faithfulness: deleting top salient cells causes statistically significant probability drops relative to random controls and least-influential controls across both methods."
+  }
+}

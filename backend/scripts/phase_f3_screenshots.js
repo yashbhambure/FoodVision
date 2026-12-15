@@ -366,3 +366,4 @@ run().catch((err) => {
   console.error('Screenshot execution error:', err);
   process.exit(1);
 });
+

@@ -1,7 +1,7 @@
 """
 backend/server_utils.py
 ========================
-Diagnostic and port-binding safety utilities for FoodVision AI.
+Diagnostic and port-binding safety utilities for FoodVision.
 Detects existing server instances on target host:port, prevents duplicate
 Uvicorn startup conflicts, and safely identifies occupying processes on Windows/Linux.
 """
@@ -83,7 +83,7 @@ def get_process_name_by_pid(pid: int) -> str:
 
 def is_foodvision_health_responding(host: str = "127.0.0.1", port: int = 8000, timeout: float = 1.5) -> bool:
     """
-    Checks if an existing, healthy FoodVision AI FastAPI instance is actively responding
+    Checks if an existing, healthy FoodVision FastAPI instance is actively responding
     on the specified host:port.
     """
     url = f"http://{host}:{port}/api/health"
@@ -179,7 +179,7 @@ def assert_single_server_startup(host: str = "127.0.0.1", port: int = 8000, auto
 
         pid_info = f"PID {conflict['pid']} ({conflict['process_name']})" if conflict['pid'] else "an existing process"
         status_note = (
-            "A healthy FoodVision AI server is already active on this port."
+            "A healthy FoodVision server is already active on this port."
             if conflict["is_foodvision_api"]
             else "Another process is occupying this port."
         )

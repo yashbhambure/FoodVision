@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     'Computer Vision',
     'ConvNeXt',
     'Food-101',
-    'Nutritional Intelligence',
+    'Nutritional Estimation',
     'Calorie Estimation',
     'Deep Learning',
   ],
@@ -71,13 +71,20 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased selection:bg-[#00F0FF]/20 selection:text-[#00F0FF] min-h-screen flex flex-col bg-[var(--color-bg,#080B12)] text-[var(--color-text,#E0E7FF)]">
+        {/* WCAG 2.2 AA: Skip to main content bypass mechanism */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-[var(--accent-purple,#9285FF)] focus:text-white focus:font-medium focus:shadow-xl focus:ring-2 focus:ring-white focus:outline-hidden"
+        >
+          Skip to main content
+        </a>
         <DynamicGrid />
         <Navbar />
-        <main className="flex-1 max-w-[1920px] w-full mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-6 relative z-10">
+        <main id="main-content" tabIndex={-1} className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 md:px-8 py-6 relative z-10 focus:outline-hidden">
           {children}
         </main>
-        <footer className="border-t border-[var(--cyber-card-border)] bg-[var(--color-surface-1)]/60 py-6 px-4 text-center text-xs text-[var(--color-text-3)] font-mono relative z-10">
-          <div className="max-w-[1920px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 md:px-8">
+        <footer className="border-t border-[var(--card-border)] bg-[var(--color-surface-1)] shadow-xs py-6 text-center text-xs text-[var(--color-text-3)] font-mono relative z-10">
+          <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 md:px-8">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-[var(--color-text-2)]">FoodVision</span>
               <span>·</span>
@@ -90,7 +97,7 @@ export default function RootLayout({
               <span>·</span>
               <span>No Cloud Uploads</span>
               <span>·</span>
-              <span className="text-[var(--cyber-cyan)]">Reliability &amp; Accuracy Verified</span>
+              <span className="text-[var(--color-text-accent)]">Reliability &amp; Accuracy Verified</span>
             </div>
           </div>
         </footer>

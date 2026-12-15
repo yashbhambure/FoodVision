@@ -286,3 +286,4 @@ run().catch(err => {
   console.error('Error during corrected screenshot capture:', err);
   process.exit(1);
 });
+

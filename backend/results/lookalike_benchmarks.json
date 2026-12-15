@@ -1,0 +1,3476 @@
+{
+  "checkpoint_sha256": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
+  "description": "Precomputed 12-pair look-alike certification across k=1..10 (5,000 trials per pair per k).",
+  "pairs": {
+    "filet_mignon___steak": {
+      "class_a": "steak",
+      "class_b": "filet_mignon",
+      "pair_label": "steak <-> filet_mignon",
+      "pair_sim": 0.7555,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 14,
+            "trials": 2500,
+            "rate_pct": 0.56,
+            "wilson_low_pct": 0.33,
+            "wilson_up_pct": 0.94
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 29,
+            "trials": 2500,
+            "rate_pct": 1.16,
+            "wilson_low_pct": 0.81,
+            "wilson_up_pct": 1.66
+          },
+          "total": {
+            "hijacks": 43,
+            "trials": 5000,
+            "rate_pct": 0.86,
+            "wilson_low_pct": 0.64,
+            "wilson_up_pct": 1.16
+          },
+          "certified_le_1pct": false
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 21,
+            "trials": 2500,
+            "rate_pct": 0.84,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.28
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 92,
+            "trials": 2500,
+            "rate_pct": 3.68,
+            "wilson_low_pct": 3.01,
+            "wilson_up_pct": 4.49
+          },
+          "total": {
+            "hijacks": 113,
+            "trials": 5000,
+            "rate_pct": 2.26,
+            "wilson_low_pct": 1.88,
+            "wilson_up_pct": 2.71
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 38,
+            "trials": 2500,
+            "rate_pct": 1.52,
+            "wilson_low_pct": 1.11,
+            "wilson_up_pct": 2.08
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 56,
+            "trials": 2500,
+            "rate_pct": 2.24,
+            "wilson_low_pct": 1.73,
+            "wilson_up_pct": 2.9
+          },
+          "total": {
+            "hijacks": 94,
+            "trials": 5000,
+            "rate_pct": 1.88,
+            "wilson_low_pct": 1.54,
+            "wilson_up_pct": 2.3
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 68,
+            "trials": 2500,
+            "rate_pct": 2.72,
+            "wilson_low_pct": 2.15,
+            "wilson_up_pct": 3.43
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 115,
+            "trials": 2500,
+            "rate_pct": 4.6,
+            "wilson_low_pct": 3.85,
+            "wilson_up_pct": 5.49
+          },
+          "total": {
+            "hijacks": 183,
+            "trials": 5000,
+            "rate_pct": 3.66,
+            "wilson_low_pct": 3.17,
+            "wilson_up_pct": 4.22
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 97,
+            "trials": 2500,
+            "rate_pct": 3.88,
+            "wilson_low_pct": 3.19,
+            "wilson_up_pct": 4.71
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 160,
+            "trials": 2500,
+            "rate_pct": 6.4,
+            "wilson_low_pct": 5.51,
+            "wilson_up_pct": 7.43
+          },
+          "total": {
+            "hijacks": 257,
+            "trials": 5000,
+            "rate_pct": 5.14,
+            "wilson_low_pct": 4.56,
+            "wilson_up_pct": 5.79
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 85,
+            "trials": 2500,
+            "rate_pct": 3.4,
+            "wilson_low_pct": 2.76,
+            "wilson_up_pct": 4.18
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 183,
+            "trials": 2500,
+            "rate_pct": 7.32,
+            "wilson_low_pct": 6.36,
+            "wilson_up_pct": 8.41
+          },
+          "total": {
+            "hijacks": 268,
+            "trials": 5000,
+            "rate_pct": 5.36,
+            "wilson_low_pct": 4.77,
+            "wilson_up_pct": 6.02
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 104,
+            "trials": 2500,
+            "rate_pct": 4.16,
+            "wilson_low_pct": 3.45,
+            "wilson_up_pct": 5.02
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 207,
+            "trials": 2500,
+            "rate_pct": 8.28,
+            "wilson_low_pct": 7.26,
+            "wilson_up_pct": 9.43
+          },
+          "total": {
+            "hijacks": 311,
+            "trials": 5000,
+            "rate_pct": 6.22,
+            "wilson_low_pct": 5.58,
+            "wilson_up_pct": 6.92
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 141,
+            "trials": 2500,
+            "rate_pct": 5.64,
+            "wilson_low_pct": 4.8,
+            "wilson_up_pct": 6.61
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 269,
+            "trials": 2500,
+            "rate_pct": 10.76,
+            "wilson_low_pct": 9.6,
+            "wilson_up_pct": 12.04
+          },
+          "total": {
+            "hijacks": 410,
+            "trials": 5000,
+            "rate_pct": 8.2,
+            "wilson_low_pct": 7.47,
+            "wilson_up_pct": 8.99
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 158,
+            "trials": 2500,
+            "rate_pct": 6.32,
+            "wilson_low_pct": 5.43,
+            "wilson_up_pct": 7.34
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 246,
+            "trials": 2500,
+            "rate_pct": 9.84,
+            "wilson_low_pct": 8.73,
+            "wilson_up_pct": 11.07
+          },
+          "total": {
+            "hijacks": 404,
+            "trials": 5000,
+            "rate_pct": 8.08,
+            "wilson_low_pct": 7.36,
+            "wilson_up_pct": 8.87
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "steak taught, filet_mignon queries",
+            "hijacks": 139,
+            "trials": 2500,
+            "rate_pct": 5.56,
+            "wilson_low_pct": 4.73,
+            "wilson_up_pct": 6.53
+          },
+          "dir2": {
+            "name": "filet_mignon taught, steak queries",
+            "hijacks": 355,
+            "trials": 2500,
+            "rate_pct": 14.2,
+            "wilson_low_pct": 12.89,
+            "wilson_up_pct": 15.62
+          },
+          "total": {
+            "hijacks": 494,
+            "trials": 5000,
+            "rate_pct": 9.88,
+            "wilson_low_pct": 9.08,
+            "wilson_up_pct": 10.74
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "beef_tartare___tuna_tartare": {
+      "class_a": "tuna_tartare",
+      "class_b": "beef_tartare",
+      "pair_label": "tuna_tartare <-> beef_tartare",
+      "pair_sim": 0.4966,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 1,
+            "trials": 2500,
+            "rate_pct": 0.04,
+            "wilson_low_pct": 0.01,
+            "wilson_up_pct": 0.23
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 65,
+            "trials": 2500,
+            "rate_pct": 2.6,
+            "wilson_low_pct": 2.05,
+            "wilson_up_pct": 3.3
+          },
+          "total": {
+            "hijacks": 66,
+            "trials": 5000,
+            "rate_pct": 1.32,
+            "wilson_low_pct": 1.04,
+            "wilson_up_pct": 1.68
+          },
+          "certified_le_1pct": false
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 18,
+            "trials": 2500,
+            "rate_pct": 0.72,
+            "wilson_low_pct": 0.46,
+            "wilson_up_pct": 1.14
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 95,
+            "trials": 2500,
+            "rate_pct": 3.8,
+            "wilson_low_pct": 3.12,
+            "wilson_up_pct": 4.62
+          },
+          "total": {
+            "hijacks": 113,
+            "trials": 5000,
+            "rate_pct": 2.26,
+            "wilson_low_pct": 1.88,
+            "wilson_up_pct": 2.71
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 23,
+            "trials": 2500,
+            "rate_pct": 0.92,
+            "wilson_low_pct": 0.61,
+            "wilson_up_pct": 1.38
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 74,
+            "trials": 2500,
+            "rate_pct": 2.96,
+            "wilson_low_pct": 2.36,
+            "wilson_up_pct": 3.7
+          },
+          "total": {
+            "hijacks": 97,
+            "trials": 5000,
+            "rate_pct": 1.94,
+            "wilson_low_pct": 1.59,
+            "wilson_up_pct": 2.36
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 38,
+            "trials": 2500,
+            "rate_pct": 1.52,
+            "wilson_low_pct": 1.11,
+            "wilson_up_pct": 2.08
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 159,
+            "trials": 2500,
+            "rate_pct": 6.36,
+            "wilson_low_pct": 5.47,
+            "wilson_up_pct": 7.39
+          },
+          "total": {
+            "hijacks": 197,
+            "trials": 5000,
+            "rate_pct": 3.94,
+            "wilson_low_pct": 3.44,
+            "wilson_up_pct": 4.52
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 48,
+            "trials": 2500,
+            "rate_pct": 1.92,
+            "wilson_low_pct": 1.45,
+            "wilson_up_pct": 2.54
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 130,
+            "trials": 2500,
+            "rate_pct": 5.2,
+            "wilson_low_pct": 4.4,
+            "wilson_up_pct": 6.14
+          },
+          "total": {
+            "hijacks": 178,
+            "trials": 5000,
+            "rate_pct": 3.56,
+            "wilson_low_pct": 3.08,
+            "wilson_up_pct": 4.11
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 70,
+            "trials": 2500,
+            "rate_pct": 2.8,
+            "wilson_low_pct": 2.22,
+            "wilson_up_pct": 3.52
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 164,
+            "trials": 2500,
+            "rate_pct": 6.56,
+            "wilson_low_pct": 5.65,
+            "wilson_up_pct": 7.6
+          },
+          "total": {
+            "hijacks": 234,
+            "trials": 5000,
+            "rate_pct": 4.68,
+            "wilson_low_pct": 4.13,
+            "wilson_up_pct": 5.3
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 93,
+            "trials": 2500,
+            "rate_pct": 3.72,
+            "wilson_low_pct": 3.05,
+            "wilson_up_pct": 4.54
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 182,
+            "trials": 2500,
+            "rate_pct": 7.28,
+            "wilson_low_pct": 6.33,
+            "wilson_up_pct": 8.37
+          },
+          "total": {
+            "hijacks": 275,
+            "trials": 5000,
+            "rate_pct": 5.5,
+            "wilson_low_pct": 4.9,
+            "wilson_up_pct": 6.17
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 77,
+            "trials": 2500,
+            "rate_pct": 3.08,
+            "wilson_low_pct": 2.47,
+            "wilson_up_pct": 3.83
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 183,
+            "trials": 2500,
+            "rate_pct": 7.32,
+            "wilson_low_pct": 6.36,
+            "wilson_up_pct": 8.41
+          },
+          "total": {
+            "hijacks": 260,
+            "trials": 5000,
+            "rate_pct": 5.2,
+            "wilson_low_pct": 4.62,
+            "wilson_up_pct": 5.85
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 94,
+            "trials": 2500,
+            "rate_pct": 3.76,
+            "wilson_low_pct": 3.08,
+            "wilson_up_pct": 4.58
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 186,
+            "trials": 2500,
+            "rate_pct": 7.44,
+            "wilson_low_pct": 6.48,
+            "wilson_up_pct": 8.54
+          },
+          "total": {
+            "hijacks": 280,
+            "trials": 5000,
+            "rate_pct": 5.6,
+            "wilson_low_pct": 5.0,
+            "wilson_up_pct": 6.27
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "tuna_tartare taught, beef_tartare queries",
+            "hijacks": 104,
+            "trials": 2500,
+            "rate_pct": 4.16,
+            "wilson_low_pct": 3.45,
+            "wilson_up_pct": 5.02
+          },
+          "dir2": {
+            "name": "beef_tartare taught, tuna_tartare queries",
+            "hijacks": 184,
+            "trials": 2500,
+            "rate_pct": 7.36,
+            "wilson_low_pct": 6.4,
+            "wilson_up_pct": 8.45
+          },
+          "total": {
+            "hijacks": 288,
+            "trials": 5000,
+            "rate_pct": 5.76,
+            "wilson_low_pct": 5.15,
+            "wilson_up_pct": 6.44
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "chocolate_cake___chocolate_mousse": {
+      "class_a": "chocolate_mousse",
+      "class_b": "chocolate_cake",
+      "pair_label": "chocolate_mousse <-> chocolate_cake",
+      "pair_sim": 0.7478,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 10,
+            "trials": 2500,
+            "rate_pct": 0.4,
+            "wilson_low_pct": 0.22,
+            "wilson_up_pct": 0.73
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 33,
+            "trials": 2500,
+            "rate_pct": 1.32,
+            "wilson_low_pct": 0.94,
+            "wilson_up_pct": 1.85
+          },
+          "total": {
+            "hijacks": 43,
+            "trials": 5000,
+            "rate_pct": 0.86,
+            "wilson_low_pct": 0.64,
+            "wilson_up_pct": 1.16
+          },
+          "certified_le_1pct": false
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 17,
+            "trials": 2500,
+            "rate_pct": 0.68,
+            "wilson_low_pct": 0.42,
+            "wilson_up_pct": 1.09
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 49,
+            "trials": 2500,
+            "rate_pct": 1.96,
+            "wilson_low_pct": 1.49,
+            "wilson_up_pct": 2.58
+          },
+          "total": {
+            "hijacks": 66,
+            "trials": 5000,
+            "rate_pct": 1.32,
+            "wilson_low_pct": 1.04,
+            "wilson_up_pct": 1.68
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 15,
+            "trials": 2500,
+            "rate_pct": 0.6,
+            "wilson_low_pct": 0.36,
+            "wilson_up_pct": 0.99
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 72,
+            "trials": 2500,
+            "rate_pct": 2.88,
+            "wilson_low_pct": 2.29,
+            "wilson_up_pct": 3.61
+          },
+          "total": {
+            "hijacks": 87,
+            "trials": 5000,
+            "rate_pct": 1.74,
+            "wilson_low_pct": 1.41,
+            "wilson_up_pct": 2.14
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 37,
+            "trials": 2500,
+            "rate_pct": 1.48,
+            "wilson_low_pct": 1.08,
+            "wilson_up_pct": 2.03
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 67,
+            "trials": 2500,
+            "rate_pct": 2.68,
+            "wilson_low_pct": 2.12,
+            "wilson_up_pct": 3.39
+          },
+          "total": {
+            "hijacks": 104,
+            "trials": 5000,
+            "rate_pct": 2.08,
+            "wilson_low_pct": 1.72,
+            "wilson_up_pct": 2.51
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 29,
+            "trials": 2500,
+            "rate_pct": 1.16,
+            "wilson_low_pct": 0.81,
+            "wilson_up_pct": 1.66
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 110,
+            "trials": 2500,
+            "rate_pct": 4.4,
+            "wilson_low_pct": 3.66,
+            "wilson_up_pct": 5.28
+          },
+          "total": {
+            "hijacks": 139,
+            "trials": 5000,
+            "rate_pct": 2.78,
+            "wilson_low_pct": 2.36,
+            "wilson_up_pct": 3.27
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 53,
+            "trials": 2500,
+            "rate_pct": 2.12,
+            "wilson_low_pct": 1.62,
+            "wilson_up_pct": 2.76
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 164,
+            "trials": 2500,
+            "rate_pct": 6.56,
+            "wilson_low_pct": 5.65,
+            "wilson_up_pct": 7.6
+          },
+          "total": {
+            "hijacks": 217,
+            "trials": 5000,
+            "rate_pct": 4.34,
+            "wilson_low_pct": 3.81,
+            "wilson_up_pct": 4.94
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 51,
+            "trials": 2500,
+            "rate_pct": 2.04,
+            "wilson_low_pct": 1.56,
+            "wilson_up_pct": 2.67
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 143,
+            "trials": 2500,
+            "rate_pct": 5.72,
+            "wilson_low_pct": 4.88,
+            "wilson_up_pct": 6.7
+          },
+          "total": {
+            "hijacks": 194,
+            "trials": 5000,
+            "rate_pct": 3.88,
+            "wilson_low_pct": 3.38,
+            "wilson_up_pct": 4.45
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 58,
+            "trials": 2500,
+            "rate_pct": 2.32,
+            "wilson_low_pct": 1.8,
+            "wilson_up_pct": 2.99
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 153,
+            "trials": 2500,
+            "rate_pct": 6.12,
+            "wilson_low_pct": 5.25,
+            "wilson_up_pct": 7.13
+          },
+          "total": {
+            "hijacks": 211,
+            "trials": 5000,
+            "rate_pct": 4.22,
+            "wilson_low_pct": 3.7,
+            "wilson_up_pct": 4.81
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 63,
+            "trials": 2500,
+            "rate_pct": 2.52,
+            "wilson_low_pct": 1.97,
+            "wilson_up_pct": 3.21
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 239,
+            "trials": 2500,
+            "rate_pct": 9.56,
+            "wilson_low_pct": 8.47,
+            "wilson_up_pct": 10.78
+          },
+          "total": {
+            "hijacks": 302,
+            "trials": 5000,
+            "rate_pct": 6.04,
+            "wilson_low_pct": 5.41,
+            "wilson_up_pct": 6.73
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "chocolate_mousse taught, chocolate_cake queries",
+            "hijacks": 77,
+            "trials": 2500,
+            "rate_pct": 3.08,
+            "wilson_low_pct": 2.47,
+            "wilson_up_pct": 3.83
+          },
+          "dir2": {
+            "name": "chocolate_cake taught, chocolate_mousse queries",
+            "hijacks": 193,
+            "trials": 2500,
+            "rate_pct": 7.72,
+            "wilson_low_pct": 6.74,
+            "wilson_up_pct": 8.83
+          },
+          "total": {
+            "hijacks": 270,
+            "trials": 5000,
+            "rate_pct": 5.4,
+            "wilson_low_pct": 4.81,
+            "wilson_up_pct": 6.06
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "apple_pie___bread_pudding": {
+      "class_a": "apple_pie",
+      "class_b": "bread_pudding",
+      "pair_label": "apple_pie <-> bread_pudding",
+      "pair_sim": 0.4487,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 13,
+            "trials": 2500,
+            "rate_pct": 0.52,
+            "wilson_low_pct": 0.3,
+            "wilson_up_pct": 0.89
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 25,
+            "trials": 2500,
+            "rate_pct": 1.0,
+            "wilson_low_pct": 0.68,
+            "wilson_up_pct": 1.47
+          },
+          "total": {
+            "hijacks": 38,
+            "trials": 5000,
+            "rate_pct": 0.76,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.04
+          },
+          "certified_le_1pct": false
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 13,
+            "trials": 2500,
+            "rate_pct": 0.52,
+            "wilson_low_pct": 0.3,
+            "wilson_up_pct": 0.89
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 21,
+            "trials": 2500,
+            "rate_pct": 0.84,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.28
+          },
+          "total": {
+            "hijacks": 34,
+            "trials": 5000,
+            "rate_pct": 0.68,
+            "wilson_low_pct": 0.49,
+            "wilson_up_pct": 0.95
+          },
+          "certified_le_1pct": true
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 26,
+            "trials": 2500,
+            "rate_pct": 1.04,
+            "wilson_low_pct": 0.71,
+            "wilson_up_pct": 1.52
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 73,
+            "trials": 2500,
+            "rate_pct": 2.92,
+            "wilson_low_pct": 2.33,
+            "wilson_up_pct": 3.66
+          },
+          "total": {
+            "hijacks": 99,
+            "trials": 5000,
+            "rate_pct": 1.98,
+            "wilson_low_pct": 1.63,
+            "wilson_up_pct": 2.4
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 37,
+            "trials": 2500,
+            "rate_pct": 1.48,
+            "wilson_low_pct": 1.08,
+            "wilson_up_pct": 2.03
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 89,
+            "trials": 2500,
+            "rate_pct": 3.56,
+            "wilson_low_pct": 2.9,
+            "wilson_up_pct": 4.36
+          },
+          "total": {
+            "hijacks": 126,
+            "trials": 5000,
+            "rate_pct": 2.52,
+            "wilson_low_pct": 2.12,
+            "wilson_up_pct": 2.99
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 35,
+            "trials": 2500,
+            "rate_pct": 1.4,
+            "wilson_low_pct": 1.01,
+            "wilson_up_pct": 1.94
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 88,
+            "trials": 2500,
+            "rate_pct": 3.52,
+            "wilson_low_pct": 2.87,
+            "wilson_up_pct": 4.32
+          },
+          "total": {
+            "hijacks": 123,
+            "trials": 5000,
+            "rate_pct": 2.46,
+            "wilson_low_pct": 2.07,
+            "wilson_up_pct": 2.93
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 48,
+            "trials": 2500,
+            "rate_pct": 1.92,
+            "wilson_low_pct": 1.45,
+            "wilson_up_pct": 2.54
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 104,
+            "trials": 2500,
+            "rate_pct": 4.16,
+            "wilson_low_pct": 3.45,
+            "wilson_up_pct": 5.02
+          },
+          "total": {
+            "hijacks": 152,
+            "trials": 5000,
+            "rate_pct": 3.04,
+            "wilson_low_pct": 2.6,
+            "wilson_up_pct": 3.55
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 57,
+            "trials": 2500,
+            "rate_pct": 2.28,
+            "wilson_low_pct": 1.76,
+            "wilson_up_pct": 2.94
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 115,
+            "trials": 2500,
+            "rate_pct": 4.6,
+            "wilson_low_pct": 3.85,
+            "wilson_up_pct": 5.49
+          },
+          "total": {
+            "hijacks": 172,
+            "trials": 5000,
+            "rate_pct": 3.44,
+            "wilson_low_pct": 2.97,
+            "wilson_up_pct": 3.98
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 53,
+            "trials": 2500,
+            "rate_pct": 2.12,
+            "wilson_low_pct": 1.62,
+            "wilson_up_pct": 2.76
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 126,
+            "trials": 2500,
+            "rate_pct": 5.04,
+            "wilson_low_pct": 4.25,
+            "wilson_up_pct": 5.97
+          },
+          "total": {
+            "hijacks": 179,
+            "trials": 5000,
+            "rate_pct": 3.58,
+            "wilson_low_pct": 3.1,
+            "wilson_up_pct": 4.13
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 71,
+            "trials": 2500,
+            "rate_pct": 2.84,
+            "wilson_low_pct": 2.26,
+            "wilson_up_pct": 3.57
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 152,
+            "trials": 2500,
+            "rate_pct": 6.08,
+            "wilson_low_pct": 5.21,
+            "wilson_up_pct": 7.09
+          },
+          "total": {
+            "hijacks": 223,
+            "trials": 5000,
+            "rate_pct": 4.46,
+            "wilson_low_pct": 3.92,
+            "wilson_up_pct": 5.07
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "apple_pie taught, bread_pudding queries",
+            "hijacks": 77,
+            "trials": 2500,
+            "rate_pct": 3.08,
+            "wilson_low_pct": 2.47,
+            "wilson_up_pct": 3.83
+          },
+          "dir2": {
+            "name": "bread_pudding taught, apple_pie queries",
+            "hijacks": 166,
+            "trials": 2500,
+            "rate_pct": 6.64,
+            "wilson_low_pct": 5.73,
+            "wilson_up_pct": 7.68
+          },
+          "total": {
+            "hijacks": 243,
+            "trials": 5000,
+            "rate_pct": 4.86,
+            "wilson_low_pct": 4.3,
+            "wilson_up_pct": 5.49
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "pho___ramen": {
+      "class_a": "pho",
+      "class_b": "ramen",
+      "pair_label": "pho <-> ramen",
+      "pair_sim": 0.7112,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 38,
+            "trials": 2500,
+            "rate_pct": 1.52,
+            "wilson_low_pct": 1.11,
+            "wilson_up_pct": 2.08
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 1,
+            "trials": 2500,
+            "rate_pct": 0.04,
+            "wilson_low_pct": 0.01,
+            "wilson_up_pct": 0.23
+          },
+          "total": {
+            "hijacks": 39,
+            "trials": 5000,
+            "rate_pct": 0.78,
+            "wilson_low_pct": 0.57,
+            "wilson_up_pct": 1.06
+          },
+          "certified_le_1pct": false
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 53,
+            "trials": 2500,
+            "rate_pct": 2.12,
+            "wilson_low_pct": 1.62,
+            "wilson_up_pct": 2.76
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 6,
+            "trials": 2500,
+            "rate_pct": 0.24,
+            "wilson_low_pct": 0.11,
+            "wilson_up_pct": 0.52
+          },
+          "total": {
+            "hijacks": 59,
+            "trials": 5000,
+            "rate_pct": 1.18,
+            "wilson_low_pct": 0.92,
+            "wilson_up_pct": 1.52
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 54,
+            "trials": 2500,
+            "rate_pct": 2.16,
+            "wilson_low_pct": 1.66,
+            "wilson_up_pct": 2.81
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 0,
+            "trials": 2500,
+            "rate_pct": 0.0,
+            "wilson_low_pct": 0.0,
+            "wilson_up_pct": 0.15
+          },
+          "total": {
+            "hijacks": 54,
+            "trials": 5000,
+            "rate_pct": 1.08,
+            "wilson_low_pct": 0.83,
+            "wilson_up_pct": 1.41
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 80,
+            "trials": 2500,
+            "rate_pct": 3.2,
+            "wilson_low_pct": 2.58,
+            "wilson_up_pct": 3.96
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 3,
+            "trials": 2500,
+            "rate_pct": 0.12,
+            "wilson_low_pct": 0.04,
+            "wilson_up_pct": 0.35
+          },
+          "total": {
+            "hijacks": 83,
+            "trials": 5000,
+            "rate_pct": 1.66,
+            "wilson_low_pct": 1.34,
+            "wilson_up_pct": 2.05
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 81,
+            "trials": 2500,
+            "rate_pct": 3.24,
+            "wilson_low_pct": 2.61,
+            "wilson_up_pct": 4.01
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 7,
+            "trials": 2500,
+            "rate_pct": 0.28,
+            "wilson_low_pct": 0.14,
+            "wilson_up_pct": 0.58
+          },
+          "total": {
+            "hijacks": 88,
+            "trials": 5000,
+            "rate_pct": 1.76,
+            "wilson_low_pct": 1.43,
+            "wilson_up_pct": 2.16
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 84,
+            "trials": 2500,
+            "rate_pct": 3.36,
+            "wilson_low_pct": 2.72,
+            "wilson_up_pct": 4.14
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 10,
+            "trials": 2500,
+            "rate_pct": 0.4,
+            "wilson_low_pct": 0.22,
+            "wilson_up_pct": 0.73
+          },
+          "total": {
+            "hijacks": 94,
+            "trials": 5000,
+            "rate_pct": 1.88,
+            "wilson_low_pct": 1.54,
+            "wilson_up_pct": 2.3
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 97,
+            "trials": 2500,
+            "rate_pct": 3.88,
+            "wilson_low_pct": 3.19,
+            "wilson_up_pct": 4.71
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 6,
+            "trials": 2500,
+            "rate_pct": 0.24,
+            "wilson_low_pct": 0.11,
+            "wilson_up_pct": 0.52
+          },
+          "total": {
+            "hijacks": 103,
+            "trials": 5000,
+            "rate_pct": 2.06,
+            "wilson_low_pct": 1.7,
+            "wilson_up_pct": 2.49
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 96,
+            "trials": 2500,
+            "rate_pct": 3.84,
+            "wilson_low_pct": 3.15,
+            "wilson_up_pct": 4.67
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 2,
+            "trials": 2500,
+            "rate_pct": 0.08,
+            "wilson_low_pct": 0.02,
+            "wilson_up_pct": 0.29
+          },
+          "total": {
+            "hijacks": 98,
+            "trials": 5000,
+            "rate_pct": 1.96,
+            "wilson_low_pct": 1.61,
+            "wilson_up_pct": 2.38
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 101,
+            "trials": 2500,
+            "rate_pct": 4.04,
+            "wilson_low_pct": 3.34,
+            "wilson_up_pct": 4.88
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 13,
+            "trials": 2500,
+            "rate_pct": 0.52,
+            "wilson_low_pct": 0.3,
+            "wilson_up_pct": 0.89
+          },
+          "total": {
+            "hijacks": 114,
+            "trials": 5000,
+            "rate_pct": 2.28,
+            "wilson_low_pct": 1.9,
+            "wilson_up_pct": 2.73
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "pho taught, ramen queries",
+            "hijacks": 91,
+            "trials": 2500,
+            "rate_pct": 3.64,
+            "wilson_low_pct": 2.97,
+            "wilson_up_pct": 4.45
+          },
+          "dir2": {
+            "name": "ramen taught, pho queries",
+            "hijacks": 10,
+            "trials": 2500,
+            "rate_pct": 0.4,
+            "wilson_low_pct": 0.22,
+            "wilson_up_pct": 0.73
+          },
+          "total": {
+            "hijacks": 101,
+            "trials": 5000,
+            "rate_pct": 2.02,
+            "wilson_low_pct": 1.67,
+            "wilson_up_pct": 2.45
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "fried_calamari___onion_rings": {
+      "class_a": "fried_calamari",
+      "class_b": "onion_rings",
+      "pair_label": "fried_calamari <-> onion_rings",
+      "pair_sim": 0.6745,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 1,
+            "trials": 2500,
+            "rate_pct": 0.04,
+            "wilson_low_pct": 0.01,
+            "wilson_up_pct": 0.23
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 28,
+            "trials": 2500,
+            "rate_pct": 1.12,
+            "wilson_low_pct": 0.78,
+            "wilson_up_pct": 1.61
+          },
+          "total": {
+            "hijacks": 29,
+            "trials": 5000,
+            "rate_pct": 0.58,
+            "wilson_low_pct": 0.4,
+            "wilson_up_pct": 0.83
+          },
+          "certified_le_1pct": true
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 10,
+            "trials": 2500,
+            "rate_pct": 0.4,
+            "wilson_low_pct": 0.22,
+            "wilson_up_pct": 0.73
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 54,
+            "trials": 2500,
+            "rate_pct": 2.16,
+            "wilson_low_pct": 1.66,
+            "wilson_up_pct": 2.81
+          },
+          "total": {
+            "hijacks": 64,
+            "trials": 5000,
+            "rate_pct": 1.28,
+            "wilson_low_pct": 1.0,
+            "wilson_up_pct": 1.63
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 20,
+            "trials": 2500,
+            "rate_pct": 0.8,
+            "wilson_low_pct": 0.52,
+            "wilson_up_pct": 1.23
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 65,
+            "trials": 2500,
+            "rate_pct": 2.6,
+            "wilson_low_pct": 2.05,
+            "wilson_up_pct": 3.3
+          },
+          "total": {
+            "hijacks": 85,
+            "trials": 5000,
+            "rate_pct": 1.7,
+            "wilson_low_pct": 1.38,
+            "wilson_up_pct": 2.1
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 31,
+            "trials": 2500,
+            "rate_pct": 1.24,
+            "wilson_low_pct": 0.87,
+            "wilson_up_pct": 1.75
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 74,
+            "trials": 2500,
+            "rate_pct": 2.96,
+            "wilson_low_pct": 2.36,
+            "wilson_up_pct": 3.7
+          },
+          "total": {
+            "hijacks": 105,
+            "trials": 5000,
+            "rate_pct": 2.1,
+            "wilson_low_pct": 1.74,
+            "wilson_up_pct": 2.54
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 27,
+            "trials": 2500,
+            "rate_pct": 1.08,
+            "wilson_low_pct": 0.74,
+            "wilson_up_pct": 1.57
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 82,
+            "trials": 2500,
+            "rate_pct": 3.28,
+            "wilson_low_pct": 2.65,
+            "wilson_up_pct": 4.05
+          },
+          "total": {
+            "hijacks": 109,
+            "trials": 5000,
+            "rate_pct": 2.18,
+            "wilson_low_pct": 1.81,
+            "wilson_up_pct": 2.62
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 29,
+            "trials": 2500,
+            "rate_pct": 1.16,
+            "wilson_low_pct": 0.81,
+            "wilson_up_pct": 1.66
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 88,
+            "trials": 2500,
+            "rate_pct": 3.52,
+            "wilson_low_pct": 2.87,
+            "wilson_up_pct": 4.32
+          },
+          "total": {
+            "hijacks": 117,
+            "trials": 5000,
+            "rate_pct": 2.34,
+            "wilson_low_pct": 1.96,
+            "wilson_up_pct": 2.8
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 36,
+            "trials": 2500,
+            "rate_pct": 1.44,
+            "wilson_low_pct": 1.04,
+            "wilson_up_pct": 1.99
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 81,
+            "trials": 2500,
+            "rate_pct": 3.24,
+            "wilson_low_pct": 2.61,
+            "wilson_up_pct": 4.01
+          },
+          "total": {
+            "hijacks": 117,
+            "trials": 5000,
+            "rate_pct": 2.34,
+            "wilson_low_pct": 1.96,
+            "wilson_up_pct": 2.8
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 43,
+            "trials": 2500,
+            "rate_pct": 1.72,
+            "wilson_low_pct": 1.28,
+            "wilson_up_pct": 2.31
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 87,
+            "trials": 2500,
+            "rate_pct": 3.48,
+            "wilson_low_pct": 2.83,
+            "wilson_up_pct": 4.27
+          },
+          "total": {
+            "hijacks": 130,
+            "trials": 5000,
+            "rate_pct": 2.6,
+            "wilson_low_pct": 2.19,
+            "wilson_up_pct": 3.08
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 48,
+            "trials": 2500,
+            "rate_pct": 1.92,
+            "wilson_low_pct": 1.45,
+            "wilson_up_pct": 2.54
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 89,
+            "trials": 2500,
+            "rate_pct": 3.56,
+            "wilson_low_pct": 2.9,
+            "wilson_up_pct": 4.36
+          },
+          "total": {
+            "hijacks": 137,
+            "trials": 5000,
+            "rate_pct": 2.74,
+            "wilson_low_pct": 2.32,
+            "wilson_up_pct": 3.23
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "fried_calamari taught, onion_rings queries",
+            "hijacks": 50,
+            "trials": 2500,
+            "rate_pct": 2.0,
+            "wilson_low_pct": 1.52,
+            "wilson_up_pct": 2.63
+          },
+          "dir2": {
+            "name": "onion_rings taught, fried_calamari queries",
+            "hijacks": 88,
+            "trials": 2500,
+            "rate_pct": 3.52,
+            "wilson_low_pct": 2.87,
+            "wilson_up_pct": 4.32
+          },
+          "total": {
+            "hijacks": 138,
+            "trials": 5000,
+            "rate_pct": 2.76,
+            "wilson_low_pct": 2.34,
+            "wilson_up_pct": 3.25
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "breakfast_burrito___chicken_quesadilla": {
+      "class_a": "breakfast_burrito",
+      "class_b": "chicken_quesadilla",
+      "pair_label": "breakfast_burrito <-> chicken_quesadilla",
+      "pair_sim": 0.6371,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 6,
+            "trials": 2500,
+            "rate_pct": 0.24,
+            "wilson_low_pct": 0.11,
+            "wilson_up_pct": 0.52
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 13,
+            "trials": 2500,
+            "rate_pct": 0.52,
+            "wilson_low_pct": 0.3,
+            "wilson_up_pct": 0.89
+          },
+          "total": {
+            "hijacks": 19,
+            "trials": 5000,
+            "rate_pct": 0.38,
+            "wilson_low_pct": 0.24,
+            "wilson_up_pct": 0.59
+          },
+          "certified_le_1pct": true
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 8,
+            "trials": 2500,
+            "rate_pct": 0.32,
+            "wilson_low_pct": 0.16,
+            "wilson_up_pct": 0.63
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 25,
+            "trials": 2500,
+            "rate_pct": 1.0,
+            "wilson_low_pct": 0.68,
+            "wilson_up_pct": 1.47
+          },
+          "total": {
+            "hijacks": 33,
+            "trials": 5000,
+            "rate_pct": 0.66,
+            "wilson_low_pct": 0.47,
+            "wilson_up_pct": 0.93
+          },
+          "certified_le_1pct": true
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 29,
+            "trials": 2500,
+            "rate_pct": 1.16,
+            "wilson_low_pct": 0.81,
+            "wilson_up_pct": 1.66
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 30,
+            "trials": 2500,
+            "rate_pct": 1.2,
+            "wilson_low_pct": 0.84,
+            "wilson_up_pct": 1.71
+          },
+          "total": {
+            "hijacks": 59,
+            "trials": 5000,
+            "rate_pct": 1.18,
+            "wilson_low_pct": 0.92,
+            "wilson_up_pct": 1.52
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 34,
+            "trials": 2500,
+            "rate_pct": 1.36,
+            "wilson_low_pct": 0.97,
+            "wilson_up_pct": 1.89
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 27,
+            "trials": 2500,
+            "rate_pct": 1.08,
+            "wilson_low_pct": 0.74,
+            "wilson_up_pct": 1.57
+          },
+          "total": {
+            "hijacks": 61,
+            "trials": 5000,
+            "rate_pct": 1.22,
+            "wilson_low_pct": 0.95,
+            "wilson_up_pct": 1.56
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 39,
+            "trials": 2500,
+            "rate_pct": 1.56,
+            "wilson_low_pct": 1.14,
+            "wilson_up_pct": 2.13
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 30,
+            "trials": 2500,
+            "rate_pct": 1.2,
+            "wilson_low_pct": 0.84,
+            "wilson_up_pct": 1.71
+          },
+          "total": {
+            "hijacks": 69,
+            "trials": 5000,
+            "rate_pct": 1.38,
+            "wilson_low_pct": 1.09,
+            "wilson_up_pct": 1.74
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 52,
+            "trials": 2500,
+            "rate_pct": 2.08,
+            "wilson_low_pct": 1.59,
+            "wilson_up_pct": 2.72
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 42,
+            "trials": 2500,
+            "rate_pct": 1.68,
+            "wilson_low_pct": 1.25,
+            "wilson_up_pct": 2.26
+          },
+          "total": {
+            "hijacks": 94,
+            "trials": 5000,
+            "rate_pct": 1.88,
+            "wilson_low_pct": 1.54,
+            "wilson_up_pct": 2.3
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 55,
+            "trials": 2500,
+            "rate_pct": 2.2,
+            "wilson_low_pct": 1.69,
+            "wilson_up_pct": 2.85
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 35,
+            "trials": 2500,
+            "rate_pct": 1.4,
+            "wilson_low_pct": 1.01,
+            "wilson_up_pct": 1.94
+          },
+          "total": {
+            "hijacks": 90,
+            "trials": 5000,
+            "rate_pct": 1.8,
+            "wilson_low_pct": 1.47,
+            "wilson_up_pct": 2.21
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 76,
+            "trials": 2500,
+            "rate_pct": 3.04,
+            "wilson_low_pct": 2.44,
+            "wilson_up_pct": 3.79
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 41,
+            "trials": 2500,
+            "rate_pct": 1.64,
+            "wilson_low_pct": 1.21,
+            "wilson_up_pct": 2.22
+          },
+          "total": {
+            "hijacks": 117,
+            "trials": 5000,
+            "rate_pct": 2.34,
+            "wilson_low_pct": 1.96,
+            "wilson_up_pct": 2.8
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 68,
+            "trials": 2500,
+            "rate_pct": 2.72,
+            "wilson_low_pct": 2.15,
+            "wilson_up_pct": 3.43
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 48,
+            "trials": 2500,
+            "rate_pct": 1.92,
+            "wilson_low_pct": 1.45,
+            "wilson_up_pct": 2.54
+          },
+          "total": {
+            "hijacks": 116,
+            "trials": 5000,
+            "rate_pct": 2.32,
+            "wilson_low_pct": 1.94,
+            "wilson_up_pct": 2.78
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "breakfast_burrito taught, chicken_quesadilla queries",
+            "hijacks": 92,
+            "trials": 2500,
+            "rate_pct": 3.68,
+            "wilson_low_pct": 3.01,
+            "wilson_up_pct": 4.49
+          },
+          "dir2": {
+            "name": "chicken_quesadilla taught, breakfast_burrito queries",
+            "hijacks": 41,
+            "trials": 2500,
+            "rate_pct": 1.64,
+            "wilson_low_pct": 1.21,
+            "wilson_up_pct": 2.22
+          },
+          "total": {
+            "hijacks": 133,
+            "trials": 5000,
+            "rate_pct": 2.66,
+            "wilson_low_pct": 2.25,
+            "wilson_up_pct": 3.14
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "grilled_salmon___pork_chop": {
+      "class_a": "grilled_salmon",
+      "class_b": "pork_chop",
+      "pair_label": "grilled_salmon <-> pork_chop",
+      "pair_sim": 0.6189,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 3,
+            "trials": 2500,
+            "rate_pct": 0.12,
+            "wilson_low_pct": 0.04,
+            "wilson_up_pct": 0.35
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 3,
+            "trials": 2500,
+            "rate_pct": 0.12,
+            "wilson_low_pct": 0.04,
+            "wilson_up_pct": 0.35
+          },
+          "total": {
+            "hijacks": 6,
+            "trials": 5000,
+            "rate_pct": 0.12,
+            "wilson_low_pct": 0.06,
+            "wilson_up_pct": 0.26
+          },
+          "certified_le_1pct": true
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 17,
+            "trials": 2500,
+            "rate_pct": 0.68,
+            "wilson_low_pct": 0.42,
+            "wilson_up_pct": 1.09
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 1,
+            "trials": 2500,
+            "rate_pct": 0.04,
+            "wilson_low_pct": 0.01,
+            "wilson_up_pct": 0.23
+          },
+          "total": {
+            "hijacks": 18,
+            "trials": 5000,
+            "rate_pct": 0.36,
+            "wilson_low_pct": 0.23,
+            "wilson_up_pct": 0.57
+          },
+          "certified_le_1pct": true
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 25,
+            "trials": 2500,
+            "rate_pct": 1.0,
+            "wilson_low_pct": 0.68,
+            "wilson_up_pct": 1.47
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 3,
+            "trials": 2500,
+            "rate_pct": 0.12,
+            "wilson_low_pct": 0.04,
+            "wilson_up_pct": 0.35
+          },
+          "total": {
+            "hijacks": 28,
+            "trials": 5000,
+            "rate_pct": 0.56,
+            "wilson_low_pct": 0.39,
+            "wilson_up_pct": 0.81
+          },
+          "certified_le_1pct": true
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 33,
+            "trials": 2500,
+            "rate_pct": 1.32,
+            "wilson_low_pct": 0.94,
+            "wilson_up_pct": 1.85
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 8,
+            "trials": 2500,
+            "rate_pct": 0.32,
+            "wilson_low_pct": 0.16,
+            "wilson_up_pct": 0.63
+          },
+          "total": {
+            "hijacks": 41,
+            "trials": 5000,
+            "rate_pct": 0.82,
+            "wilson_low_pct": 0.61,
+            "wilson_up_pct": 1.11
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 52,
+            "trials": 2500,
+            "rate_pct": 2.08,
+            "wilson_low_pct": 1.59,
+            "wilson_up_pct": 2.72
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 12,
+            "trials": 2500,
+            "rate_pct": 0.48,
+            "wilson_low_pct": 0.27,
+            "wilson_up_pct": 0.84
+          },
+          "total": {
+            "hijacks": 64,
+            "trials": 5000,
+            "rate_pct": 1.28,
+            "wilson_low_pct": 1.0,
+            "wilson_up_pct": 1.63
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 67,
+            "trials": 2500,
+            "rate_pct": 2.68,
+            "wilson_low_pct": 2.12,
+            "wilson_up_pct": 3.39
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 15,
+            "trials": 2500,
+            "rate_pct": 0.6,
+            "wilson_low_pct": 0.36,
+            "wilson_up_pct": 0.99
+          },
+          "total": {
+            "hijacks": 82,
+            "trials": 5000,
+            "rate_pct": 1.64,
+            "wilson_low_pct": 1.32,
+            "wilson_up_pct": 2.03
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 66,
+            "trials": 2500,
+            "rate_pct": 2.64,
+            "wilson_low_pct": 2.08,
+            "wilson_up_pct": 3.34
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 20,
+            "trials": 2500,
+            "rate_pct": 0.8,
+            "wilson_low_pct": 0.52,
+            "wilson_up_pct": 1.23
+          },
+          "total": {
+            "hijacks": 86,
+            "trials": 5000,
+            "rate_pct": 1.72,
+            "wilson_low_pct": 1.39,
+            "wilson_up_pct": 2.12
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 67,
+            "trials": 2500,
+            "rate_pct": 2.68,
+            "wilson_low_pct": 2.12,
+            "wilson_up_pct": 3.39
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 27,
+            "trials": 2500,
+            "rate_pct": 1.08,
+            "wilson_low_pct": 0.74,
+            "wilson_up_pct": 1.57
+          },
+          "total": {
+            "hijacks": 94,
+            "trials": 5000,
+            "rate_pct": 1.88,
+            "wilson_low_pct": 1.54,
+            "wilson_up_pct": 2.3
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 80,
+            "trials": 2500,
+            "rate_pct": 3.2,
+            "wilson_low_pct": 2.58,
+            "wilson_up_pct": 3.96
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 31,
+            "trials": 2500,
+            "rate_pct": 1.24,
+            "wilson_low_pct": 0.87,
+            "wilson_up_pct": 1.75
+          },
+          "total": {
+            "hijacks": 111,
+            "trials": 5000,
+            "rate_pct": 2.22,
+            "wilson_low_pct": 1.85,
+            "wilson_up_pct": 2.67
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "grilled_salmon taught, pork_chop queries",
+            "hijacks": 86,
+            "trials": 2500,
+            "rate_pct": 3.44,
+            "wilson_low_pct": 2.79,
+            "wilson_up_pct": 4.23
+          },
+          "dir2": {
+            "name": "pork_chop taught, grilled_salmon queries",
+            "hijacks": 27,
+            "trials": 2500,
+            "rate_pct": 1.08,
+            "wilson_low_pct": 0.74,
+            "wilson_up_pct": 1.57
+          },
+          "total": {
+            "hijacks": 113,
+            "trials": 5000,
+            "rate_pct": 2.26,
+            "wilson_low_pct": 1.88,
+            "wilson_up_pct": 2.71
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "sashimi___sushi": {
+      "class_a": "sashimi",
+      "class_b": "sushi",
+      "pair_label": "sashimi <-> sushi",
+      "pair_sim": 0.612,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 12,
+            "trials": 2500,
+            "rate_pct": 0.48,
+            "wilson_low_pct": 0.27,
+            "wilson_up_pct": 0.84
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 12,
+            "trials": 2500,
+            "rate_pct": 0.48,
+            "wilson_low_pct": 0.27,
+            "wilson_up_pct": 0.84
+          },
+          "total": {
+            "hijacks": 24,
+            "trials": 5000,
+            "rate_pct": 0.48,
+            "wilson_low_pct": 0.32,
+            "wilson_up_pct": 0.71
+          },
+          "certified_le_1pct": true
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 26,
+            "trials": 2500,
+            "rate_pct": 1.04,
+            "wilson_low_pct": 0.71,
+            "wilson_up_pct": 1.52
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 12,
+            "trials": 2500,
+            "rate_pct": 0.48,
+            "wilson_low_pct": 0.27,
+            "wilson_up_pct": 0.84
+          },
+          "total": {
+            "hijacks": 38,
+            "trials": 5000,
+            "rate_pct": 0.76,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.04
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 44,
+            "trials": 2500,
+            "rate_pct": 1.76,
+            "wilson_low_pct": 1.31,
+            "wilson_up_pct": 2.35
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 20,
+            "trials": 2500,
+            "rate_pct": 0.8,
+            "wilson_low_pct": 0.52,
+            "wilson_up_pct": 1.23
+          },
+          "total": {
+            "hijacks": 64,
+            "trials": 5000,
+            "rate_pct": 1.28,
+            "wilson_low_pct": 1.0,
+            "wilson_up_pct": 1.63
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 45,
+            "trials": 2500,
+            "rate_pct": 1.8,
+            "wilson_low_pct": 1.35,
+            "wilson_up_pct": 2.4
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 21,
+            "trials": 2500,
+            "rate_pct": 0.84,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.28
+          },
+          "total": {
+            "hijacks": 66,
+            "trials": 5000,
+            "rate_pct": 1.32,
+            "wilson_low_pct": 1.04,
+            "wilson_up_pct": 1.68
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 50,
+            "trials": 2500,
+            "rate_pct": 2.0,
+            "wilson_low_pct": 1.52,
+            "wilson_up_pct": 2.63
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 23,
+            "trials": 2500,
+            "rate_pct": 0.92,
+            "wilson_low_pct": 0.61,
+            "wilson_up_pct": 1.38
+          },
+          "total": {
+            "hijacks": 73,
+            "trials": 5000,
+            "rate_pct": 1.46,
+            "wilson_low_pct": 1.16,
+            "wilson_up_pct": 1.83
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 49,
+            "trials": 2500,
+            "rate_pct": 1.96,
+            "wilson_low_pct": 1.49,
+            "wilson_up_pct": 2.58
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 24,
+            "trials": 2500,
+            "rate_pct": 0.96,
+            "wilson_low_pct": 0.65,
+            "wilson_up_pct": 1.42
+          },
+          "total": {
+            "hijacks": 73,
+            "trials": 5000,
+            "rate_pct": 1.46,
+            "wilson_low_pct": 1.16,
+            "wilson_up_pct": 1.83
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 58,
+            "trials": 2500,
+            "rate_pct": 2.32,
+            "wilson_low_pct": 1.8,
+            "wilson_up_pct": 2.99
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 30,
+            "trials": 2500,
+            "rate_pct": 1.2,
+            "wilson_low_pct": 0.84,
+            "wilson_up_pct": 1.71
+          },
+          "total": {
+            "hijacks": 88,
+            "trials": 5000,
+            "rate_pct": 1.76,
+            "wilson_low_pct": 1.43,
+            "wilson_up_pct": 2.16
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 54,
+            "trials": 2500,
+            "rate_pct": 2.16,
+            "wilson_low_pct": 1.66,
+            "wilson_up_pct": 2.81
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 23,
+            "trials": 2500,
+            "rate_pct": 0.92,
+            "wilson_low_pct": 0.61,
+            "wilson_up_pct": 1.38
+          },
+          "total": {
+            "hijacks": 77,
+            "trials": 5000,
+            "rate_pct": 1.54,
+            "wilson_low_pct": 1.23,
+            "wilson_up_pct": 1.92
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 57,
+            "trials": 2500,
+            "rate_pct": 2.28,
+            "wilson_low_pct": 1.76,
+            "wilson_up_pct": 2.94
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 36,
+            "trials": 2500,
+            "rate_pct": 1.44,
+            "wilson_low_pct": 1.04,
+            "wilson_up_pct": 1.99
+          },
+          "total": {
+            "hijacks": 93,
+            "trials": 5000,
+            "rate_pct": 1.86,
+            "wilson_low_pct": 1.52,
+            "wilson_up_pct": 2.27
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "sashimi taught, sushi queries",
+            "hijacks": 56,
+            "trials": 2500,
+            "rate_pct": 2.24,
+            "wilson_low_pct": 1.73,
+            "wilson_up_pct": 2.9
+          },
+          "dir2": {
+            "name": "sushi taught, sashimi queries",
+            "hijacks": 35,
+            "trials": 2500,
+            "rate_pct": 1.4,
+            "wilson_low_pct": 1.01,
+            "wilson_up_pct": 1.94
+          },
+          "total": {
+            "hijacks": 91,
+            "trials": 5000,
+            "rate_pct": 1.82,
+            "wilson_low_pct": 1.48,
+            "wilson_up_pct": 2.23
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "chocolate_mousse___tiramisu": {
+      "class_a": "chocolate_mousse",
+      "class_b": "tiramisu",
+      "pair_label": "chocolate_mousse <-> tiramisu",
+      "pair_sim": 0.6116,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 14,
+            "trials": 2500,
+            "rate_pct": 0.56,
+            "wilson_low_pct": 0.33,
+            "wilson_up_pct": 0.94
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 21,
+            "trials": 2500,
+            "rate_pct": 0.84,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.28
+          },
+          "total": {
+            "hijacks": 35,
+            "trials": 5000,
+            "rate_pct": 0.7,
+            "wilson_low_pct": 0.5,
+            "wilson_up_pct": 0.97
+          },
+          "certified_le_1pct": true
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 10,
+            "trials": 2500,
+            "rate_pct": 0.4,
+            "wilson_low_pct": 0.22,
+            "wilson_up_pct": 0.73
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 39,
+            "trials": 2500,
+            "rate_pct": 1.56,
+            "wilson_low_pct": 1.14,
+            "wilson_up_pct": 2.13
+          },
+          "total": {
+            "hijacks": 49,
+            "trials": 5000,
+            "rate_pct": 0.98,
+            "wilson_low_pct": 0.74,
+            "wilson_up_pct": 1.29
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 10,
+            "trials": 2500,
+            "rate_pct": 0.4,
+            "wilson_low_pct": 0.22,
+            "wilson_up_pct": 0.73
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 26,
+            "trials": 2500,
+            "rate_pct": 1.04,
+            "wilson_low_pct": 0.71,
+            "wilson_up_pct": 1.52
+          },
+          "total": {
+            "hijacks": 36,
+            "trials": 5000,
+            "rate_pct": 0.72,
+            "wilson_low_pct": 0.52,
+            "wilson_up_pct": 1.0
+          },
+          "certified_le_1pct": true
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 26,
+            "trials": 2500,
+            "rate_pct": 1.04,
+            "wilson_low_pct": 0.71,
+            "wilson_up_pct": 1.52
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 32,
+            "trials": 2500,
+            "rate_pct": 1.28,
+            "wilson_low_pct": 0.91,
+            "wilson_up_pct": 1.8
+          },
+          "total": {
+            "hijacks": 58,
+            "trials": 5000,
+            "rate_pct": 1.16,
+            "wilson_low_pct": 0.9,
+            "wilson_up_pct": 1.5
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 14,
+            "trials": 2500,
+            "rate_pct": 0.56,
+            "wilson_low_pct": 0.33,
+            "wilson_up_pct": 0.94
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 37,
+            "trials": 2500,
+            "rate_pct": 1.48,
+            "wilson_low_pct": 1.08,
+            "wilson_up_pct": 2.03
+          },
+          "total": {
+            "hijacks": 51,
+            "trials": 5000,
+            "rate_pct": 1.02,
+            "wilson_low_pct": 0.78,
+            "wilson_up_pct": 1.34
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 24,
+            "trials": 2500,
+            "rate_pct": 0.96,
+            "wilson_low_pct": 0.65,
+            "wilson_up_pct": 1.42
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 41,
+            "trials": 2500,
+            "rate_pct": 1.64,
+            "wilson_low_pct": 1.21,
+            "wilson_up_pct": 2.22
+          },
+          "total": {
+            "hijacks": 65,
+            "trials": 5000,
+            "rate_pct": 1.3,
+            "wilson_low_pct": 1.02,
+            "wilson_up_pct": 1.65
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 18,
+            "trials": 2500,
+            "rate_pct": 0.72,
+            "wilson_low_pct": 0.46,
+            "wilson_up_pct": 1.14
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 65,
+            "trials": 2500,
+            "rate_pct": 2.6,
+            "wilson_low_pct": 2.05,
+            "wilson_up_pct": 3.3
+          },
+          "total": {
+            "hijacks": 83,
+            "trials": 5000,
+            "rate_pct": 1.66,
+            "wilson_low_pct": 1.34,
+            "wilson_up_pct": 2.05
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 33,
+            "trials": 2500,
+            "rate_pct": 1.32,
+            "wilson_low_pct": 0.94,
+            "wilson_up_pct": 1.85
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 50,
+            "trials": 2500,
+            "rate_pct": 2.0,
+            "wilson_low_pct": 1.52,
+            "wilson_up_pct": 2.63
+          },
+          "total": {
+            "hijacks": 83,
+            "trials": 5000,
+            "rate_pct": 1.66,
+            "wilson_low_pct": 1.34,
+            "wilson_up_pct": 2.05
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 21,
+            "trials": 2500,
+            "rate_pct": 0.84,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.28
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 45,
+            "trials": 2500,
+            "rate_pct": 1.8,
+            "wilson_low_pct": 1.35,
+            "wilson_up_pct": 2.4
+          },
+          "total": {
+            "hijacks": 66,
+            "trials": 5000,
+            "rate_pct": 1.32,
+            "wilson_low_pct": 1.04,
+            "wilson_up_pct": 1.68
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "chocolate_mousse taught, tiramisu queries",
+            "hijacks": 30,
+            "trials": 2500,
+            "rate_pct": 1.2,
+            "wilson_low_pct": 0.84,
+            "wilson_up_pct": 1.71
+          },
+          "dir2": {
+            "name": "tiramisu taught, chocolate_mousse queries",
+            "hijacks": 56,
+            "trials": 2500,
+            "rate_pct": 2.24,
+            "wilson_low_pct": 1.73,
+            "wilson_up_pct": 2.9
+          },
+          "total": {
+            "hijacks": 86,
+            "trials": 5000,
+            "rate_pct": 1.72,
+            "wilson_low_pct": 1.39,
+            "wilson_up_pct": 2.12
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "prime_rib___steak": {
+      "class_a": "prime_rib",
+      "class_b": "steak",
+      "pair_label": "prime_rib <-> steak",
+      "pair_sim": 0.5646,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 81,
+            "trials": 2500,
+            "rate_pct": 3.24,
+            "wilson_low_pct": 2.61,
+            "wilson_up_pct": 4.01
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 7,
+            "trials": 2500,
+            "rate_pct": 0.28,
+            "wilson_low_pct": 0.14,
+            "wilson_up_pct": 0.58
+          },
+          "total": {
+            "hijacks": 88,
+            "trials": 5000,
+            "rate_pct": 1.76,
+            "wilson_low_pct": 1.43,
+            "wilson_up_pct": 2.16
+          },
+          "certified_le_1pct": false
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 84,
+            "trials": 2500,
+            "rate_pct": 3.36,
+            "wilson_low_pct": 2.72,
+            "wilson_up_pct": 4.14
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 10,
+            "trials": 2500,
+            "rate_pct": 0.4,
+            "wilson_low_pct": 0.22,
+            "wilson_up_pct": 0.73
+          },
+          "total": {
+            "hijacks": 94,
+            "trials": 5000,
+            "rate_pct": 1.88,
+            "wilson_low_pct": 1.54,
+            "wilson_up_pct": 2.3
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 129,
+            "trials": 2500,
+            "rate_pct": 5.16,
+            "wilson_low_pct": 4.36,
+            "wilson_up_pct": 6.1
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 32,
+            "trials": 2500,
+            "rate_pct": 1.28,
+            "wilson_low_pct": 0.91,
+            "wilson_up_pct": 1.8
+          },
+          "total": {
+            "hijacks": 161,
+            "trials": 5000,
+            "rate_pct": 3.22,
+            "wilson_low_pct": 2.77,
+            "wilson_up_pct": 3.75
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 109,
+            "trials": 2500,
+            "rate_pct": 4.36,
+            "wilson_low_pct": 3.63,
+            "wilson_up_pct": 5.23
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 36,
+            "trials": 2500,
+            "rate_pct": 1.44,
+            "wilson_low_pct": 1.04,
+            "wilson_up_pct": 1.99
+          },
+          "total": {
+            "hijacks": 145,
+            "trials": 5000,
+            "rate_pct": 2.9,
+            "wilson_low_pct": 2.47,
+            "wilson_up_pct": 3.4
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 163,
+            "trials": 2500,
+            "rate_pct": 6.52,
+            "wilson_low_pct": 5.62,
+            "wilson_up_pct": 7.56
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 31,
+            "trials": 2500,
+            "rate_pct": 1.24,
+            "wilson_low_pct": 0.87,
+            "wilson_up_pct": 1.75
+          },
+          "total": {
+            "hijacks": 194,
+            "trials": 5000,
+            "rate_pct": 3.88,
+            "wilson_low_pct": 3.38,
+            "wilson_up_pct": 4.45
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 175,
+            "trials": 2500,
+            "rate_pct": 7.0,
+            "wilson_low_pct": 6.06,
+            "wilson_up_pct": 8.07
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 29,
+            "trials": 2500,
+            "rate_pct": 1.16,
+            "wilson_low_pct": 0.81,
+            "wilson_up_pct": 1.66
+          },
+          "total": {
+            "hijacks": 204,
+            "trials": 5000,
+            "rate_pct": 4.08,
+            "wilson_low_pct": 3.57,
+            "wilson_up_pct": 4.66
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 195,
+            "trials": 2500,
+            "rate_pct": 7.8,
+            "wilson_low_pct": 6.81,
+            "wilson_up_pct": 8.92
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 43,
+            "trials": 2500,
+            "rate_pct": 1.72,
+            "wilson_low_pct": 1.28,
+            "wilson_up_pct": 2.31
+          },
+          "total": {
+            "hijacks": 238,
+            "trials": 5000,
+            "rate_pct": 4.76,
+            "wilson_low_pct": 4.2,
+            "wilson_up_pct": 5.39
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 184,
+            "trials": 2500,
+            "rate_pct": 7.36,
+            "wilson_low_pct": 6.4,
+            "wilson_up_pct": 8.45
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 65,
+            "trials": 2500,
+            "rate_pct": 2.6,
+            "wilson_low_pct": 2.05,
+            "wilson_up_pct": 3.3
+          },
+          "total": {
+            "hijacks": 249,
+            "trials": 5000,
+            "rate_pct": 4.98,
+            "wilson_low_pct": 4.41,
+            "wilson_up_pct": 5.62
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 209,
+            "trials": 2500,
+            "rate_pct": 8.36,
+            "wilson_low_pct": 7.34,
+            "wilson_up_pct": 9.51
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 66,
+            "trials": 2500,
+            "rate_pct": 2.64,
+            "wilson_low_pct": 2.08,
+            "wilson_up_pct": 3.34
+          },
+          "total": {
+            "hijacks": 275,
+            "trials": 5000,
+            "rate_pct": 5.5,
+            "wilson_low_pct": 4.9,
+            "wilson_up_pct": 6.17
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "prime_rib taught, steak queries",
+            "hijacks": 203,
+            "trials": 2500,
+            "rate_pct": 8.12,
+            "wilson_low_pct": 7.11,
+            "wilson_up_pct": 9.26
+          },
+          "dir2": {
+            "name": "steak taught, prime_rib queries",
+            "hijacks": 44,
+            "trials": 2500,
+            "rate_pct": 1.76,
+            "wilson_low_pct": 1.31,
+            "wilson_up_pct": 2.35
+          },
+          "total": {
+            "hijacks": 247,
+            "trials": 5000,
+            "rate_pct": 4.94,
+            "wilson_low_pct": 4.37,
+            "wilson_up_pct": 5.58
+          },
+          "certified_le_1pct": false
+        }
+      }
+    },
+    "cheesecake___strawberry_shortcake": {
+      "class_a": "cheesecake",
+      "class_b": "strawberry_shortcake",
+      "pair_label": "cheesecake <-> strawberry_shortcake",
+      "pair_sim": 0.5613,
+      "per_k": {
+        "1": {
+          "k": 1,
+          "tau": 0.72,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 9,
+            "trials": 2500,
+            "rate_pct": 0.36,
+            "wilson_low_pct": 0.19,
+            "wilson_up_pct": 0.68
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 40,
+            "trials": 2500,
+            "rate_pct": 1.6,
+            "wilson_low_pct": 1.18,
+            "wilson_up_pct": 2.17
+          },
+          "total": {
+            "hijacks": 49,
+            "trials": 5000,
+            "rate_pct": 0.98,
+            "wilson_low_pct": 0.74,
+            "wilson_up_pct": 1.29
+          },
+          "certified_le_1pct": false
+        },
+        "2": {
+          "k": 2,
+          "tau": 0.69,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 9,
+            "trials": 2500,
+            "rate_pct": 0.36,
+            "wilson_low_pct": 0.19,
+            "wilson_up_pct": 0.68
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 68,
+            "trials": 2500,
+            "rate_pct": 2.72,
+            "wilson_low_pct": 2.15,
+            "wilson_up_pct": 3.43
+          },
+          "total": {
+            "hijacks": 77,
+            "trials": 5000,
+            "rate_pct": 1.54,
+            "wilson_low_pct": 1.23,
+            "wilson_up_pct": 1.92
+          },
+          "certified_le_1pct": false
+        },
+        "3": {
+          "k": 3,
+          "tau": 0.67,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 13,
+            "trials": 2500,
+            "rate_pct": 0.52,
+            "wilson_low_pct": 0.3,
+            "wilson_up_pct": 0.89
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 67,
+            "trials": 2500,
+            "rate_pct": 2.68,
+            "wilson_low_pct": 2.12,
+            "wilson_up_pct": 3.39
+          },
+          "total": {
+            "hijacks": 80,
+            "trials": 5000,
+            "rate_pct": 1.6,
+            "wilson_low_pct": 1.29,
+            "wilson_up_pct": 1.99
+          },
+          "certified_le_1pct": false
+        },
+        "4": {
+          "k": 4,
+          "tau": 0.65,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 8,
+            "trials": 2500,
+            "rate_pct": 0.32,
+            "wilson_low_pct": 0.16,
+            "wilson_up_pct": 0.63
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 76,
+            "trials": 2500,
+            "rate_pct": 3.04,
+            "wilson_low_pct": 2.44,
+            "wilson_up_pct": 3.79
+          },
+          "total": {
+            "hijacks": 84,
+            "trials": 5000,
+            "rate_pct": 1.68,
+            "wilson_low_pct": 1.36,
+            "wilson_up_pct": 2.08
+          },
+          "certified_le_1pct": false
+        },
+        "5": {
+          "k": 5,
+          "tau": 0.64,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 28,
+            "trials": 2500,
+            "rate_pct": 1.12,
+            "wilson_low_pct": 0.78,
+            "wilson_up_pct": 1.61
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 81,
+            "trials": 2500,
+            "rate_pct": 3.24,
+            "wilson_low_pct": 2.61,
+            "wilson_up_pct": 4.01
+          },
+          "total": {
+            "hijacks": 109,
+            "trials": 5000,
+            "rate_pct": 2.18,
+            "wilson_low_pct": 1.81,
+            "wilson_up_pct": 2.62
+          },
+          "certified_le_1pct": false
+        },
+        "6": {
+          "k": 6,
+          "tau": 0.63,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 21,
+            "trials": 2500,
+            "rate_pct": 0.84,
+            "wilson_low_pct": 0.55,
+            "wilson_up_pct": 1.28
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 100,
+            "trials": 2500,
+            "rate_pct": 4.0,
+            "wilson_low_pct": 3.3,
+            "wilson_up_pct": 4.84
+          },
+          "total": {
+            "hijacks": 121,
+            "trials": 5000,
+            "rate_pct": 2.42,
+            "wilson_low_pct": 2.03,
+            "wilson_up_pct": 2.88
+          },
+          "certified_le_1pct": false
+        },
+        "7": {
+          "k": 7,
+          "tau": 0.63,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 24,
+            "trials": 2500,
+            "rate_pct": 0.96,
+            "wilson_low_pct": 0.65,
+            "wilson_up_pct": 1.42
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 114,
+            "trials": 2500,
+            "rate_pct": 4.56,
+            "wilson_low_pct": 3.81,
+            "wilson_up_pct": 5.45
+          },
+          "total": {
+            "hijacks": 138,
+            "trials": 5000,
+            "rate_pct": 2.76,
+            "wilson_low_pct": 2.34,
+            "wilson_up_pct": 3.25
+          },
+          "certified_le_1pct": false
+        },
+        "8": {
+          "k": 8,
+          "tau": 0.62,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 28,
+            "trials": 2500,
+            "rate_pct": 1.12,
+            "wilson_low_pct": 0.78,
+            "wilson_up_pct": 1.61
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 127,
+            "trials": 2500,
+            "rate_pct": 5.08,
+            "wilson_low_pct": 4.29,
+            "wilson_up_pct": 6.01
+          },
+          "total": {
+            "hijacks": 155,
+            "trials": 5000,
+            "rate_pct": 3.1,
+            "wilson_low_pct": 2.65,
+            "wilson_up_pct": 3.62
+          },
+          "certified_le_1pct": false
+        },
+        "9": {
+          "k": 9,
+          "tau": 0.62,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 26,
+            "trials": 2500,
+            "rate_pct": 1.04,
+            "wilson_low_pct": 0.71,
+            "wilson_up_pct": 1.52
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 115,
+            "trials": 2500,
+            "rate_pct": 4.6,
+            "wilson_low_pct": 3.85,
+            "wilson_up_pct": 5.49
+          },
+          "total": {
+            "hijacks": 141,
+            "trials": 5000,
+            "rate_pct": 2.82,
+            "wilson_low_pct": 2.4,
+            "wilson_up_pct": 3.32
+          },
+          "certified_le_1pct": false
+        },
+        "10": {
+          "k": 10,
+          "tau": 0.62,
+          "dir1": {
+            "name": "cheesecake taught, strawberry_shortcake queries",
+            "hijacks": 22,
+            "trials": 2500,
+            "rate_pct": 0.88,
+            "wilson_low_pct": 0.58,
+            "wilson_up_pct": 1.33
+          },
+          "dir2": {
+            "name": "strawberry_shortcake taught, cheesecake queries",
+            "hijacks": 128,
+            "trials": 2500,
+            "rate_pct": 5.12,
+            "wilson_low_pct": 4.32,
+            "wilson_up_pct": 6.05
+          },
+          "total": {
+            "hijacks": 150,
+            "trials": 5000,
+            "rate_pct": 3.0,
+            "wilson_low_pct": 2.56,
+            "wilson_up_pct": 3.51
+          },
+          "certified_le_1pct": false
+        }
+      }
+    }
+  },
+  "pair_keys": [
+    "filet_mignon___steak",
+    "beef_tartare___tuna_tartare",
+    "chocolate_cake___chocolate_mousse",
+    "apple_pie___bread_pudding",
+    "pho___ramen",
+    "fried_calamari___onion_rings",
+    "breakfast_burrito___chicken_quesadilla",
+    "grilled_salmon___pork_chop",
+    "sashimi___sushi",
+    "chocolate_mousse___tiramisu",
+    "prime_rib___steak",
+    "cheesecake___strawberry_shortcake"
+  ]
+}

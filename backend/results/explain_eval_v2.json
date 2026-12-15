@@ -14,7 +14,9 @@
     "csv_timestamp": "2026-10-27T03:51:57.981020+00:00",
     "csv_rows": 4000,
     "metric_unit": "Absolute percentage points (pp) drop in target-class softmax probability",
-    "statistical_methods": "Paired two-sided t-test and Wilcoxon signed-rank test (normal approximation with continuity and tie correction)"
+    "statistical_methods": "Paired two-sided t-test and Wilcoxon signed-rank test (normal approximation with continuity and tie correction)",
+    "cached_logits_sha256": "106c1e350bfdeda3f74a0973233ec12e689c34fc041e48cda98ffcf57d86ccfb",
+    "headline": "22,664 of 25,250 (89.76%) with the app's EXIF-corrected pipeline"
   },
   "chosen_default_layer": "features[7]",
   "ui_wording_recommendation": "Shows the regions that most raised this dish's score. Coarse and not proof of how the model reasons.",

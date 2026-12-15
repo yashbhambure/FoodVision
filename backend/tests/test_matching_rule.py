@@ -13,6 +13,7 @@ Unit tests for few-shot matching rule maths and gating logic:
 """
 
 from pathlib import Path
+import csv
 import tempfile
 import unittest
 import numpy as np
@@ -160,6 +161,54 @@ class TestMatchingRule(unittest.TestCase):
             active_checkpoint_sha256=wrong_sha,
         )
         self.assertIsNone(match, "Matching must be disabled on checkpoint hash mismatch.")
+
+    def test_fewshot_loo_match_rates_recomputation(self):
+        """
+        Recomputes few-shot LOO match rates directly from backend/results/fewshot_loo_episodes.csv.
+        Asserts:
+        - 3,000 total episodes (30 held-out classes x 10 support draws for k=1..10).
+        - Exactly 250 queries per episode (no zero-query episodes).
+        - Micro-average (total matches / total queries) equals macro-average over episodes.
+        - Exact rates: k=1: 5.15% (~5.2%), k=3: 11.97% (~12.0%), k=5: 17.89% (~17.9%), k=10: 24.41% (~24.4%).
+        """
+        csv_path = Path("backend/results/fewshot_loo_episodes.csv")
+        self.assertTrue(csv_path.is_file(), "fewshot_loo_episodes.csv must exist.")
+
+        with open(csv_path, "r", encoding="utf-8") as f:
+            reader = list(csv.DictReader(f))
+
+        self.assertEqual(len(reader), 3000, "Must contain exactly 3,000 episodes.")
+
+        # Group by k
+        by_k = {}
+        for row in reader:
+            k = int(row["k"])
+            queries = int(row["test_queries"])
+            matches = int(row["matches"])
+            self.assertEqual(queries, 250, "Every episode must have exactly 250 queries.")
+            if k not in by_k:
+                by_k[k] = {"queries": 0, "matches": 0, "episode_rates": []}
+            by_k[k]["queries"] += queries
+            by_k[k]["matches"] += matches
+            by_k[k]["episode_rates"].append(matches / queries)
+
+        # Expected rounded percentages displayed in UI
+        expected_ui = {
+            1: 5.2,
+            3: 12.0,
+            5: 17.9,
+            10: 24.4,
+        }
+
+        for k, exp_pct in expected_ui.items():
+            k_stats = by_k[k]
+            micro_rate = (k_stats["matches"] / k_stats["queries"]) * 100
+            macro_rate = (sum(k_stats["episode_rates"]) / len(k_stats["episode_rates"])) * 100
+            
+            # Micro and macro must match within floating precision
+            self.assertAlmostEqual(micro_rate, macro_rate, places=4)
+            # Rounded rate must equal UI displayed percentage
+            self.assertEqual(round(micro_rate, 1), exp_pct)
 
 
 if __name__ == "__main__":

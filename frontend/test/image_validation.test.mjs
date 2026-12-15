@@ -54,3 +54,4 @@ test('rejects arbitrary binary data', () => {
   assert.equal(sniffImageFormatFromHeader(binHeader), null);
   assert.equal(detectUnsupportedFormat(binHeader), null);
 });
+

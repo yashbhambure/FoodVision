@@ -152,7 +152,7 @@ def run_export(
         raise FileNotFoundError(f"Images directory not found at: {images_dir}")
 
     print("=" * 60)
-    print("FOODVISION AI: CONFUSION MATRIX & PREDICTION EXPORT")
+    print("FoodVision: CONFUSION MATRIX & PREDICTION EXPORT")
     print("=" * 60)
     print(f"Start time : {datetime.datetime.now(datetime.timezone.utc).isoformat()}")
     print(f"Model file : {model_path} ({model_path.stat().st_size / (1024 * 1024):.1f} MB)")

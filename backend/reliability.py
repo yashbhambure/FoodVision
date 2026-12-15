@@ -16,6 +16,18 @@ EXPECTED_CHECKPOINT_SHA256 = "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb6
 MAX_LOGIT_OOD_THRESHOLD = 4.7534
 
 
+def wilson_score_interval(successes: int, total: int, confidence: float = 0.95) -> Tuple[float, float]:
+    """Computes exact Wilson score confidence interval for a binomial proportion."""
+    if total == 0:
+        return 0.0, 0.0
+    z = 1.959963984540054  # 95% confidence standard normal quantile
+    p = successes / total
+    denom = 1.0 + (z**2) / total
+    centre = (p + (z**2) / (2.0 * total)) / denom
+    spread = (z * ((p * (1.0 - p) + (z**2) / (4.0 * total)) / total) ** 0.5) / denom
+    return max(0.0, centre - spread), min(1.0, centre + spread)
+
+
 def round_pct(val: float) -> str:
     """
     Rounds a float proportion (e.g. 0.4185) to 1 decimal percentage string (e.g. '41.9%')

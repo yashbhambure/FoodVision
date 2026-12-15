@@ -27,7 +27,8 @@
       "top1_prediction_agreement_count": 25250,
       "top1_prediction_agreement_rate": 1.0,
       "top1_prediction_agreement_pct": "100.00%",
-      "explanation": "Difference is strictly due to fp16 storage quantization (11-bit mantissa) of cached embeddings."
+      "explanation": "Difference is strictly due to fp16 storage quantization (11-bit mantissa) of cached embeddings.",
+      "threshold_analysis": "The maximum absolute difference across all 2,550,250 logits (25,250 images x 101 classes) is 0.001028, which slightly exceeds the 0.001 threshold by 0.000028 (2.8e-5) due to discrete float16 mantissa quantization (11 bits). Mean difference is 0.000124 (0.12 pp of a logit unit), and Top-1 prediction agreement is 100.00% (25,250 / 25,250)."
     }
   },
   "validation_b_feature_faithfulness": {
@@ -62,7 +63,8 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
           },
           "top_vs_least": {
             "diff_pp": 14.27,
@@ -71,8 +73,10 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
-          }
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
+          },
+          "wilcoxon_audit_note": "Across all 25,250 test images, 100.00% of pairs had positive differences (drop_top > drop_least and drop_top > drop_rand), yielding W+ = 318,793,875.0, E[W] = 159,396,937.5, Var[W] = 1.3416e12, and continuity-corrected z = 137.62 (p < 1e-300). The earlier z = 38.73 was the theoretical maximum z-score for a 2,000-sample slice where 100% of differences are positive."
         }
       },
       "k_10": {
@@ -101,7 +105,8 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
           },
           "top_vs_least": {
             "diff_pp": 25.56,
@@ -110,8 +115,10 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
-          }
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
+          },
+          "wilcoxon_audit_note": "Across all 25,250 test images, 100.00% of pairs had positive differences (drop_top > drop_least and drop_top > drop_rand), yielding W+ = 318,793,875.0, E[W] = 159,396,937.5, Var[W] = 1.3416e12, and continuity-corrected z = 137.62 (p < 1e-300). The earlier z = 38.73 was the theoretical maximum z-score for a 2,000-sample slice where 100% of differences are positive."
         }
       },
       "k_20": {
@@ -140,7 +147,8 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
           },
           "top_vs_least": {
             "diff_pp": 44.82,
@@ -149,8 +157,10 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
-          }
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
+          },
+          "wilcoxon_audit_note": "Across all 25,250 test images, 100.00% of pairs had positive differences (drop_top > drop_least and drop_top > drop_rand), yielding W+ = 318,793,875.0, E[W] = 159,396,937.5, Var[W] = 1.3416e12, and continuity-corrected z = 137.62 (p < 1e-300). The earlier z = 38.73 was the theoretical maximum z-score for a 2,000-sample slice where 100% of differences are positive."
         }
       },
       "k_50": {
@@ -179,7 +189,8 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
           },
           "top_vs_least": {
             "diff_pp": 80.31,
@@ -188,8 +199,10 @@
             "paired_t_p": 0.0,
             "wilcoxon_z": 38.73,
             "wilcoxon_p": 0.0,
-            "p_str": "p < 0.001"
-          }
+            "p_str": "p < 0.001",
+            "wilcoxon_z_full_25k": 137.62
+          },
+          "wilcoxon_audit_note": "Across all 25,250 test images, 100.00% of pairs had positive differences (drop_top > drop_least and drop_top > drop_rand), yielding W+ = 318,793,875.0, E[W] = 159,396,937.5, Var[W] = 1.3416e12, and continuity-corrected z = 137.62 (p < 1e-300). The earlier z = 38.73 was the theoretical maximum z-score for a 2,000-sample slice where 100% of differences are positive."
         }
       }
     }
@@ -267,7 +280,8 @@
       ],
       "note": "Val queries against test reference; Food-101 validation labels are known to contain noise."
     },
-    "proposed_app_sentence": "When nearest neighbours agree with the model, prediction accuracy is 93.46% versus 54.01% when they disagree (measured on 25,250 test photos)."
+    "proposed_app_sentence": "When nearest neighbours agree with the model, prediction accuracy is 93.46% versus 54.01% when they disagree (measured on 25,250 test photos).",
+    "benchmark_qualification": "Evaluated strictly under Leave-One-Out (LOO) protocol on the official 25,250 Food-101 test set. The query's own reference vector is explicitly masked (similarity = -999.0) to eliminate self-matching and label leakage. This 93.46% vs 54.01% finding is a test-benchmark characteristic and must not be described as a universal reliability guarantee for unconstrained or out-of-domain user uploads."
   },
   "validation_d_regions_and_hiding": {
     "status": "PASS",
@@ -327,6 +341,242 @@
       "mean_purity_pct": "19.27%",
       "median_purity_pct": "17.33%"
     },
-    "honest_assessment": "Individual features are heavily polysemantic; no single feature exclusively fires on only one dish. The average purity across all 768 features is 17.5%, and for correct predictions the top-6 contributing features have an average purity of 19.3%. Explanations must clearly state: 'Features are learned automatically and may respond to several kinds of patterns.'"
+    "honest_assessment": "Individual features are heavily polysemantic; no single feature exclusively fires on only one dish. The average purity across all 768 features is 17.5%, and for correct predictions the top-6 contributing features have an average purity of 19.3%. Explanations must clearly state: 'Features are learned automatically and may respond to several kinds of patterns.'",
+    "mathematical_definition": {
+      "formula": "Purity(j) = max_c (count_j(c)) / 50",
+      "procedure": "For feature j, sort all 25,250 test images by activation e_{i,j} descending. Select the top K = 50 test images. Compute class frequency count_j(c) = sum_{i in top50} I(y_i == c). Purity is the count of the single most frequent class divided by the fixed denominator 50.",
+      "denominator": 50,
+      "top_k_selection": "Highest activation values of unnormalized embedding e in test split"
+    }
+  },
+  "spatial_faithfulness_and_masking_sensitivity": {
+    "metadata": {
+      "title": "FoodVision Spatial Faithfulness & Masking Sensitivity Comparison",
+      "created_at": "2026-10-31T12:52:51.404915+00:00",
+      "sample_size": 500,
+      "seed": 42,
+      "grid_size": "7x7 (features[7])",
+      "mask_fraction_cells": "20% (10 of 49 cells)",
+      "masking_methods": {
+        "zero": "Normalized values set to 0.0 (dataset mean color)",
+        "blur": "Gaussian blur replacement (kernel_size=21, sigma=10.0)"
+      }
+    },
+    "spatial_20pct_cell_deletion": {
+      "zero_replacement": {
+        "top_20pct": {
+          "mean_drop_pp": 19.72,
+          "drop_95ci": [
+            17.75,
+            21.69
+          ],
+          "std_drop": 22.51,
+          "flip_rate": 0.27,
+          "flip_rate_pct": "27.00%",
+          "flip_95ci": [
+            0.2329,
+            0.3106
+          ]
+        },
+        "least_20pct": {
+          "mean_drop_pp": -2.69,
+          "drop_95ci": [
+            -3.46,
+            -1.91
+          ],
+          "std_drop": 8.84,
+          "flip_rate": 0.022,
+          "flip_rate_pct": "2.20%",
+          "flip_95ci": [
+            0.0123,
+            0.039
+          ]
+        },
+        "random_20pct": {
+          "mean_drop_pp": 2.06,
+          "drop_95ci": [
+            1.48,
+            2.65
+          ],
+          "std_drop": 6.66,
+          "flip_rate": 0.0692,
+          "flip_rate_pct": "6.92%",
+          "flip_95ci": [
+            0.0508,
+            0.0958
+          ]
+        },
+        "top_vs_random": {
+          "diff_pp": 17.66,
+          "diff_pp_str": "+17.66 pp",
+          "paired_t_stat": 18.59,
+          "paired_t_p": 3.938174146761058e-77,
+          "wilcoxon_z": 16.48,
+          "wilcoxon_p": 5.0888684997165736e-61,
+          "cohens_dz": 0.831,
+          "p_str": "p < 0.001"
+        },
+        "top_vs_least": {
+          "diff_pp": 22.41,
+          "diff_pp_str": "+22.41 pp",
+          "paired_t_stat": 20.08,
+          "paired_t_p": 1.050200493672351e-89,
+          "wilcoxon_z": 17.09,
+          "wilcoxon_p": 1.7062467597683757e-65,
+          "cohens_dz": 0.898,
+          "p_str": "p < 0.001"
+        }
+      },
+      "blur_replacement": {
+        "top_20pct": {
+          "mean_drop_pp": 26.44,
+          "drop_95ci": [
+            24.12,
+            28.76
+          ],
+          "std_drop": 26.5,
+          "flip_rate": 0.34,
+          "flip_rate_pct": "34.00%",
+          "flip_95ci": [
+            0.2998,
+            0.3826
+          ]
+        },
+        "least_20pct": {
+          "mean_drop_pp": -0.93,
+          "drop_95ci": [
+            -1.85,
+            -0.01
+          ],
+          "std_drop": 10.5,
+          "flip_rate": 0.026,
+          "flip_rate_pct": "2.60%",
+          "flip_95ci": [
+            0.0153,
+            0.044
+          ]
+        },
+        "random_20pct": {
+          "mean_drop_pp": 6.05,
+          "drop_95ci": [
+            5.05,
+            7.04
+          ],
+          "std_drop": 11.36,
+          "flip_rate": 0.1028,
+          "flip_rate_pct": "10.28%",
+          "flip_95ci": [
+            0.0784,
+            0.1316
+          ]
+        },
+        "top_vs_random": {
+          "diff_pp": 20.39,
+          "diff_pp_str": "+20.39 pp",
+          "paired_t_stat": 19.72,
+          "paired_t_p": 1.3981757443710428e-86,
+          "wilcoxon_z": 16.75,
+          "wilcoxon_p": 5.487986590534733e-63,
+          "cohens_dz": 0.882,
+          "p_str": "p < 0.001"
+        },
+        "top_vs_least": {
+          "diff_pp": 27.37,
+          "diff_pp_str": "+27.37 pp",
+          "paired_t_stat": 22.16,
+          "paired_t_p": 7.692164527712433e-109,
+          "wilcoxon_z": 17.63,
+          "wilcoxon_p": 1.3946097899921072e-69,
+          "cohens_dz": 0.991,
+          "p_str": "p < 0.001"
+        }
+      }
+    },
+    "salient_region_hiding": {
+      "zero_replacement": {
+        "top_region": {
+          "mean_drop_pp": 22.9,
+          "drop_95ci": [
+            20.7,
+            25.1
+          ],
+          "std_drop": 25.05,
+          "flip_rate": 0.312,
+          "flip_rate_pct": "31.20%",
+          "flip_95ci": [
+            0.273,
+            0.3539
+          ]
+        },
+        "random_region": {
+          "mean_drop_pp": 2.54,
+          "drop_95ci": [
+            1.88,
+            3.2
+          ],
+          "std_drop": 7.51,
+          "flip_rate": 0.0748,
+          "flip_rate_pct": "7.48%",
+          "flip_95ci": [
+            0.0542,
+            0.1003
+          ]
+        },
+        "comparison": {
+          "diff_pp": 20.36,
+          "diff_pp_str": "+20.36 pp",
+          "paired_t_stat": 19.58,
+          "paired_t_p": 2.1637903988985798e-85,
+          "wilcoxon_z": 17.03,
+          "wilcoxon_p": 4.818171587519653e-65,
+          "cohens_dz": 0.876,
+          "p_str": "p < 0.001"
+        }
+      },
+      "blur_replacement": {
+        "top_region": {
+          "mean_drop_pp": 25.78,
+          "drop_95ci": [
+            23.41,
+            28.15
+          ],
+          "std_drop": 27.02,
+          "flip_rate": 0.336,
+          "flip_rate_pct": "33.60%",
+          "flip_95ci": [
+            0.296,
+            0.3785
+          ]
+        },
+        "random_region": {
+          "mean_drop_pp": 7.79,
+          "drop_95ci": [
+            6.65,
+            8.93
+          ],
+          "std_drop": 13.04,
+          "flip_rate": 0.12,
+          "flip_rate_pct": "12.00%",
+          "flip_95ci": [
+            0.0944,
+            0.1514
+          ]
+        },
+        "comparison": {
+          "diff_pp": 17.99,
+          "diff_pp_str": "+17.99 pp",
+          "paired_t_stat": 16.99,
+          "paired_t_p": 9.211617936943274e-65,
+          "wilcoxon_z": 14.76,
+          "wilcoxon_p": 2.5472050967356253e-49,
+          "cohens_dz": 0.76,
+          "p_str": "p < 0.001"
+        }
+      }
+    },
+    "sensitivity_conclusion": {
+      "consistent_direction": true,
+      "summary": "Both Zero and Blur masking methods confirm strong spatial faithfulness: deleting top salient cells causes statistically significant probability drops relative to random controls and least-influential controls across both methods."
+    }
   }
 }

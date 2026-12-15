@@ -203,3 +203,4 @@ async def validate_and_read_upload(file: UploadFile) -> Tuple[bytes, str]:
         declared_content_type=file.content_type,
         max_size_bytes=config.MAX_UPLOAD_SIZE_BYTES,
     )
+

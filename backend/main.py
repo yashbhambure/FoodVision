@@ -13,15 +13,26 @@ import os
 from pathlib import Path
 
 from typing import Any, Dict, List, Optional
-from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile, status
+from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 import json
+import mimetypes
 import random
 import sys
+
+# Ensure strict MIME types for static frontend assets on Windows
+mimetypes.add_type("text/css", ".css")
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("application/javascript", ".mjs")
+mimetypes.add_type("font/ttf", ".ttf")
+mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("application/json", ".json")
 
 # Ensure project root is in sys.path when executed directly
 _ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -37,6 +48,27 @@ from backend.dish_store import (
     dish_store,
 )
 from backend.inference import engine
+from backend.services.ingredient_service import ingredient_service
+from backend.services.nutrition_service import (
+    CatalogLoadError,
+    FoodNotFoundError,
+    InvalidServingError,
+    get_nutrition_service,
+)
+from backend.schemas.nutrition import (
+    NutritionEstimateRequest,
+    NutritionEstimateResponse,
+    NutritionReferenceRecord,
+)
+from backend.routers.substitutions import router as substitutions_router
+from backend.routers.discovery import router as discovery_router
+from backend.routers.nutrition import router as nutrition_intelligence_router
+from backend.routers.recognition_v3 import router as recognition_v3_router
+from backend.routers.segmentation_v3 import router as segmentation_v3_router
+from backend.routers.portion_v3 import router as portion_v3_router
+from backend.routers.ingredients_v3 import router as ingredients_v3_router
+from backend.routers.assistant_v3 import router as assistant_v3_router
+from backend.routers.nutrition_v3 import router as nutrition_v3_router
 from backend.schemas import (
     BenchmarkResponse,
     ConfusionResponse,
@@ -49,6 +81,7 @@ from backend.schemas import (
     ExportDishesResponse,
     HealthResponse,
     ImportDishesResponse,
+    IngredientAnalysisResponse,
     MetricsResponse,
     ModelInfoResponse,
     PatchDishRequest,
@@ -57,7 +90,16 @@ from backend.schemas import (
     TaughtDishItem,
     TaughtDishListResponse,
     TeachDishResponse,
+    CustomDishRecipe,
+    SaveRecipeRequest,
+    SaveRecipeResponse,
+    GenerateRecipeRequest,
+    GenerateRecipeResponse,
+    CalculateNutritionRequest,
+    CalculateNutritionResponse,
 )
+from backend.services.recipe_nutrition_service import calculate_recipe_nutrition
+from backend.services.recipe_ai_service import generate_recipe_suggestion
 
 logger = logging.getLogger("foodvision.api")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
@@ -88,9 +130,49 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=config.CORS_ORIGINS,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def static_cache_and_css_fallback_middleware(request: Request, call_next):
+    """
+    Prevents stale browser HTML cache across Next.js rebuilds and recovers
+    gracefully if an already-open tab requests a superseded CSS asset hash.
+    """
+    response = await call_next(request)
+    path = request.url.path
+
+    # If a stale cached HTML page requests an old CSS hash that was replaced by a rebuild,
+    # serve the current compiled stylesheet so the UI never renders unstyled.
+    if response.status_code == 404 and path.startswith("/_next/static/css/") and path.endswith(".css"):
+        css_dir = config.ROOT_DIR / "frontend" / "dist" / "_next" / "static" / "css"
+        if css_dir.is_dir():
+            css_files = sorted(css_dir.glob("*.css"))
+            if css_files:
+                return FileResponse(
+                    path=str(css_files[0]),
+                    media_type="text/css; charset=utf-8",
+                    headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+                )
+
+    if path.startswith("/_next/static/") and response.status_code == 200:
+        response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
+    elif not path.startswith("/api/"):
+        content_type = response.headers.get("content-type", "")
+        if (
+            "text/html" in content_type
+            or path == "/"
+            or path.endswith("/")
+            or path.endswith(".html")
+            or path.endswith(".txt")
+        ):
+            response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+            response.headers["Pragma"] = "no-cache"
+            response.headers["Expires"] = "0"
+
+    return response
 
 
 @app.get("/api/health", response_model=HealthResponse)
@@ -589,11 +671,16 @@ async def list_taught_dishes():
 async def teach_custom_dish(
     name: str = Form(..., description="Name of the custom dish (e.g. Grandma's Meatloaf)"),
     estimated_calories: Optional[int] = Form(None, description="Optional calorie estimate labelled 'your estimate'"),
+    description: Optional[str] = Form(None, description="Optional dish description"),
+    cuisine: Optional[str] = Form(None, description="Optional culinary style or cuisine"),
+    servings: Optional[int] = Form(None, description="Optional default servings count"),
+    recipe_json: Optional[str] = Form(None, description="Optional JSON-serialized CustomDishRecipe"),
     files: List[UploadFile] = File(..., description="1 to 30 sample photos of the dish"),
 ):
     """
     Teaches a new custom dish or adds reference examples to an existing dish.
     Embeddings (768-dim) are extracted and photos are immediately discarded (never saved to disk).
+    A lightweight preview thumbnail is isolated to disk without embedding in JSON.
     Dishes are bound to the active checkpoint SHA-256.
     """
     if not name or not name.strip():
@@ -614,9 +701,25 @@ async def teach_custom_dish(
             detail=f"Cannot upload more than {MAX_EXAMPLES_PER_DISH} photos at once."
         )
 
+    recipe_dict = None
+    if recipe_json:
+        try:
+            parsed_recipe = json.loads(recipe_json)
+            # Validate through Pydantic
+            recipe_obj = CustomDishRecipe(**parsed_recipe)
+            recipe_dict = recipe_obj.model_dump()
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Invalid recipe_json: {e}"
+            )
+
     embeddings = []
-    for f in files:
+    first_image_bytes = None
+    for idx, f in enumerate(files):
         content, _ = await validate_and_read_upload(f)
+        if idx == 0:
+            first_image_bytes = content
         try:
             emb = await run_in_threadpool(engine.extract_embedding_from_bytes, content)
             embeddings.append(emb)
@@ -638,7 +741,15 @@ async def teach_custom_dish(
             new_embeddings=embeddings,
             active_checkpoint_sha256=engine.checkpoint_sha256,
             estimated_calories=estimated_calories,
+            description=description,
+            cuisine=cuisine,
+            servings=servings,
+            recipe=recipe_dict,
         )
+        if first_image_bytes:
+            dish_store.save_thumbnail(dish_info["id"], first_image_bytes)
+            dish_info["has_thumbnail"] = True
+
         return TeachDishResponse(
             success=True,
             dish=TaughtDishItem(**dish_info),
@@ -651,10 +762,98 @@ async def teach_custom_dish(
         )
 
 
+# =====================================================================
+# RECIPE GENERATION & NUTRITION APIS (Fixed trailing-slash & method support)
+# =====================================================================
+
+@app.post("/api/dishes/recipe/generate", response_model=GenerateRecipeResponse)
+@app.post("/api/dishes/recipe/generate/", response_model=GenerateRecipeResponse, include_in_schema=False)
+async def generate_recipe_suggestion_endpoint(payload: GenerateRecipeRequest):
+    """
+    Generates an intelligent recipe draft for a dish using Google Gemini (if configured)
+    or offline culinary heuristic templates.
+    Accepts both /api/dishes/recipe/generate and /api/dishes/recipe/generate/.
+    """
+    if not payload.dish_name or not payload.dish_name.strip():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Dish name cannot be blank."
+        )
+
+    try:
+        suggested = generate_recipe_suggestion(
+            dish_name=payload.dish_name,
+            cuisine=payload.cuisine,
+            description=payload.description,
+            servings=payload.servings,
+            key_ingredients=payload.key_ingredients,
+            dietary_preferences=getattr(payload, "dietary_preferences", None),
+        )
+        return GenerateRecipeResponse(
+            success=True,
+            suggested_recipe=suggested,
+            recipe=suggested,
+            provider_name=suggested.provenance.source_name or "FoodVision Recipe Assistant",
+            model_name=suggested.provenance.model_name,
+            message="Recipe draft generated successfully."
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Recipe generation failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Recipe generation error: {e}"
+        )
+
+
+@app.api_route("/api/dishes/recipe/generate", methods=["GET", "PUT", "DELETE", "PATCH", "HEAD"], include_in_schema=False)
+@app.api_route("/api/dishes/recipe/generate/", methods=["GET", "PUT", "DELETE", "PATCH", "HEAD"], include_in_schema=False)
+async def generate_recipe_suggestion_unsupported_methods(request: Request):
+    """Explicitly catches unsupported HTTP methods on /api/dishes/recipe/generate and returns HTTP 405."""
+    raise HTTPException(
+        status_code=status.HTTP_405_METHOD_NOT_ALLOWED,
+        detail=f"Method {request.method} not allowed for /api/dishes/recipe/generate. AI-Assisted Recipe Generation requires HTTP POST with a JSON body.",
+        headers={"Allow": "POST, OPTIONS"},
+    )
+
+
+@app.post("/api/dishes/recipe/calculate-nutrition", response_model=CalculateNutritionResponse)
+@app.post("/api/dishes/recipe/calculate-nutrition/", response_model=CalculateNutritionResponse, include_in_schema=False)
+async def calculate_recipe_nutrition_endpoint(payload: CalculateNutritionRequest):
+    """Calculates approximate nutritional breakdown for custom recipe ingredients."""
+    try:
+        nutrition = calculate_recipe_nutrition(
+            ingredients=payload.ingredients,
+            servings=payload.servings
+        )
+        return CalculateNutritionResponse(
+            success=True,
+            nutrition=nutrition,
+            servings=payload.servings
+        )
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Calculation error: {e}"
+        )
+
+
+@app.api_route("/api/dishes/recipe/calculate-nutrition", methods=["GET", "PUT", "DELETE", "PATCH", "HEAD"], include_in_schema=False)
+@app.api_route("/api/dishes/recipe/calculate-nutrition/", methods=["GET", "PUT", "DELETE", "PATCH", "HEAD"], include_in_schema=False)
+async def calculate_recipe_nutrition_unsupported_methods(request: Request):
+    """Explicitly catches unsupported HTTP methods on /api/dishes/recipe/calculate-nutrition and returns HTTP 405."""
+    raise HTTPException(
+        status_code=status.HTTP_405_METHOD_NOT_ALLOWED,
+        detail=f"Method {request.method} not allowed for /api/dishes/recipe/calculate-nutrition. Recipe nutrition calculation requires HTTP POST with a JSON body.",
+        headers={"Allow": "POST, OPTIONS"},
+    )
+
+
 @app.patch("/api/dishes/{dish_id}", response_model=TeachDishResponse)
 async def patch_taught_dish(dish_id: str, payload: PatchDishRequest):
     """
-    Updates a custom dish's name or estimated calories.
+    Updates a custom dish's name, estimated calories, or basic metadata.
     Calories are stored and labelled as 'your estimate'.
     """
     try:
@@ -662,6 +861,9 @@ async def patch_taught_dish(dish_id: str, payload: PatchDishRequest):
             dish_id=dish_id,
             name=payload.name,
             estimated_calories=payload.estimated_calories,
+            description=payload.description,
+            cuisine=payload.cuisine,
+            servings=payload.servings,
         )
         return TeachDishResponse(
             success=True,
@@ -704,8 +906,11 @@ async def add_examples_to_taught_dish(
         )
 
     embeddings = []
-    for f in files:
+    first_image_bytes = None
+    for idx, f in enumerate(files):
         content, _ = await validate_and_read_upload(f)
+        if idx == 0:
+            first_image_bytes = content
         try:
             emb = await run_in_threadpool(engine.extract_embedding_from_bytes, content)
             embeddings.append(emb)
@@ -727,6 +932,9 @@ async def add_examples_to_taught_dish(
             new_embeddings=embeddings,
             active_checkpoint_sha256=engine.checkpoint_sha256,
         )
+        if first_image_bytes and not dish_store.get_thumbnail_path(dish_id):
+            dish_store.save_thumbnail(dish_id, first_image_bytes)
+
         return TeachDishResponse(
             success=True,
             dish=TaughtDishItem(**dish_info),
@@ -742,6 +950,107 @@ async def add_examples_to_taught_dish(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=str(ve)
         )
+
+
+@app.get("/api/dishes/{dish_id}")
+async def get_taught_dish_details(dish_id: str):
+    """Retrieves full dish record including structured recipe."""
+    dish = dish_store.get_dish(dish_id)
+    if not dish:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Taught dish '{dish_id}' not found."
+        )
+    all_dishes = dish_store.get_all_dishes(engine.checkpoint_sha256)
+    item = next((d for d in all_dishes if d["id"] == dish_id), None)
+    if not item:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Taught dish '{dish_id}' not found in active catalog."
+        )
+    return {
+        **item,
+        "recipe": dish.get("recipe"),
+    }
+
+
+@app.get("/api/dishes/{dish_id}/recipe")
+@app.get("/api/dishes/{dish_id}/recipe/", include_in_schema=False)
+async def get_dish_recipe_endpoint(dish_id: str):
+    """Retrieves structured recipe for dish."""
+    recipe = dish_store.get_recipe(dish_id)
+    if not recipe:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"No recipe found for dish '{dish_id}'."
+        )
+    return {
+        "success": True,
+        "dish_id": dish_id,
+        "recipe": recipe,
+    }
+
+
+@app.put("/api/dishes/{dish_id}/recipe", response_model=SaveRecipeResponse)
+@app.put("/api/dishes/{dish_id}/recipe/", response_model=SaveRecipeResponse, include_in_schema=False)
+@app.post("/api/dishes/{dish_id}/recipe", response_model=SaveRecipeResponse, include_in_schema=False)
+@app.post("/api/dishes/{dish_id}/recipe/", response_model=SaveRecipeResponse, include_in_schema=False)
+async def save_dish_recipe_endpoint(dish_id: str, payload: SaveRecipeRequest):
+    """
+    Saves or updates structured recipe for a custom dish.
+    Supports both PUT and POST methods with or without trailing slash.
+    Guarantees that prototype embeddings and active checkpoint SHA-256 are never invalidated.
+    """
+    dish = dish_store.get_dish(dish_id)
+    if not dish:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Taught dish '{dish_id}' not found."
+        )
+    try:
+        saved = dish_store.save_recipe(dish_id, payload.recipe.model_dump())
+        return SaveRecipeResponse(
+            success=True,
+            dish_id=dish_id,
+            recipe=CustomDishRecipe(**saved),
+            message=f"Recipe for '{dish['name']}' saved successfully."
+        )
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Could not save recipe: {e}"
+        )
+
+
+@app.delete("/api/dishes/{dish_id}/recipe")
+@app.delete("/api/dishes/{dish_id}/recipe/", include_in_schema=False)
+async def delete_dish_recipe_endpoint(dish_id: str):
+    """Removes recipe from custom dish while preserving learned prototypes."""
+    dish = dish_store.get_dish(dish_id)
+    if not dish:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Taught dish '{dish_id}' not found."
+        )
+    dish_store.delete_recipe(dish_id)
+    return {
+        "success": True,
+        "dish_id": dish_id,
+        "message": f"Recipe for dish '{dish_id}' removed successfully."
+    }
+
+
+@app.get("/api/dishes/{dish_id}/thumbnail")
+async def get_dish_thumbnail_endpoint(dish_id: str):
+    """Serves the isolated reference thumbnail image for custom dish."""
+    thumb_path = dish_store.get_thumbnail_path(dish_id)
+    if not thumb_path or not thumb_path.is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Thumbnail image not found."
+        )
+    media_type = "image/webp" if thumb_path.suffix == ".webp" else "image/jpeg"
+    return FileResponse(thumb_path, media_type=media_type)
 
 
 @app.delete("/api/dishes/{dish_id}", response_model=DeleteDishResponse)
@@ -784,6 +1093,149 @@ async def import_dishes(payload: dict = Body(...)):
         )
 
 
+
+
+
+
+# ---- Phase 1: Ingredient Intelligence Additive Endpoint ----
+
+@app.post("/api/ingredients/analyze", response_model=IngredientAnalysisResponse)
+async def analyze_ingredients_endpoint(
+    file: UploadFile = File(..., description="Uploaded food photo (JPEG, PNG, WEBP)"),
+):
+    """
+    Analyzes visible ingredients in a food photo using MobileNetV3-Large + LR-ASPP
+    semantic segmentation trained on FoodSeg103.
+    Reuses layered image validation (MIME, magic signature, Pillow decode).
+    Returns detected ingredient items, confidence scores, pixel shares, and transparent RGBA PNG overlay.
+    """
+    contents = await _validate_and_read_image_upload(file)
+    try:
+        async with inference_semaphore:
+            return await asyncio.wait_for(
+                run_in_threadpool(ingredient_service.analyze_image, contents),
+                timeout=config.INFERENCE_TIMEOUT_SECONDS * 2,
+            )
+    except asyncio.TimeoutError:
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="Ingredient analysis request timed out."
+        )
+    except ValueError as ve:
+        raise HTTPException(
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
+            detail=str(ve)
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /api/ingredients/analyze: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while analyzing food ingredients."
+        )
+
+
+# ---- Phase 2: Smart Nutrition Intelligence Additive Endpoints ----
+
+@app.post("/api/nutrition/estimate", response_model=NutritionEstimateResponse)
+async def estimate_nutrition_endpoint(
+    request: NutritionEstimateRequest,
+):
+    """
+    Calculates deterministic serving-scaled nutritional values for a dish
+    using verified laboratory reference data (USDA FoodData Central and ICMR-NIN).
+    """
+    service = get_nutrition_service()
+    try:
+        return await run_in_threadpool(service.estimate_nutrition, request)
+    except FoodNotFoundError as fe:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(fe),
+        )
+    except InvalidServingError as ise:
+        raise HTTPException(
+            status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422),
+            detail=str(ise),
+        )
+    except CatalogLoadError as cle:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Nutrition reference catalog unavailable: {cle}",
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /api/nutrition/estimate: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while estimating nutritional values.",
+        )
+
+
+@app.get("/api/nutrition/reference/{food_key}", response_model=NutritionReferenceRecord)
+async def get_nutrition_reference_endpoint(
+    food_key: str,
+):
+    """
+    Retrieves the laboratory reference record for a dish, including
+    exact specimen description, preparation method, serving assumptions,
+    per-100g nutrient assays, and citation provenance.
+    """
+    service = get_nutrition_service()
+    try:
+        record = await run_in_threadpool(service.get_reference, food_key)
+        if not record:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Nutritional reference not found for '{food_key}'.",
+            )
+        return record
+    except HTTPException:
+        raise
+    except CatalogLoadError as cle:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Nutrition reference catalog unavailable: {cle}",
+        )
+    except Exception as e:
+        logger.exception("Unexpected error in /api/nutrition/reference: %s", e)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Internal error while retrieving nutrition reference.",
+        )
+
+
+@app.get("/api/nutrition/foods")
+async def list_nutrition_foods_endpoint():
+    """Returns list of supported dishes with nutritional reference data."""
+    service = get_nutrition_service()
+    return {"foods": service.list_supported_foods()}
+
+
+# ---- Phase 3: Smart Food Substitution Additive Router ----
+app.include_router(substitutions_router)
+
+# ---- Phase 4: Visual Similarity Search & Food Discovery Additive Router ----
+app.include_router(discovery_router)
+
+# ---- Phase 5: Personalized Nutrition Intelligence Additive Router ----
+app.include_router(nutrition_intelligence_router)
+
+# ---- Phase 6A: Multi-Food Recognition & Detection Additive Router ----
+app.include_router(recognition_v3_router)
+
+# ---- Phase 6B: Food Segmentation & Visual Isolation Additive Router ----
+app.include_router(segmentation_v3_router)
+
+# ---- Phase 6C: Portion Estimation & Volume Intelligence Additive Router ----
+app.include_router(portion_v3_router)
+
+# ---- Phase 6D: Ingredient Intelligence & Recipe Understanding Additive Router ----
+app.include_router(ingredients_v3_router)
+
+# ---- Phase 6E: Multimodal Food Intelligence Assistant Additive Router ----
+app.include_router(assistant_v3_router)
+
+# ---- Phase 6F: Advanced Personalized Nutrition Intelligence Additive Router ----
+app.include_router(nutrition_v3_router)
 
 
 # Serve React production build if available

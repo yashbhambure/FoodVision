@@ -26,6 +26,7 @@ class TestUploadStatusCodes(unittest.TestCase):
     def setUpClass(cls):
         cls.client = TestClient(app)
         engine.load()
+        dish_store.clear()
 
         # Generate a small valid JPEG for setup
         buf = io.BytesIO()

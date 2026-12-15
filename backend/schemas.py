@@ -3,8 +3,13 @@ Pydantic response models and data contracts for FoodVision API.
 Strict validation and complete field coverage for frontend integration.
 """
 
+import os
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
+
+# Enable backend.schemas package namespace for submodules (e.g. backend.schemas.nutrition)
+__path__ = [str(Path(__file__).parent / "schemas")]
 
 
 class HealthResponse(BaseModel):
@@ -62,6 +67,7 @@ class MatchedTaughtDish(BaseModel):
     example_count: int
     estimated_calories: Optional[int] = None
     calories_label: Optional[str] = None
+    has_recipe: Optional[bool] = False
 
 
 class PredictionResponse(BaseModel):
@@ -335,6 +341,17 @@ class TaughtDishItem(BaseModel):
     risk_note: Optional[str] = None
     estimated_calories: Optional[int] = None
     calories_label: Optional[str] = None
+    has_recipe: bool = False
+    ingredient_count: int = 0
+    step_count: int = 0
+    cuisine: Optional[str] = None
+    servings: Optional[int] = None
+    category: Optional[str] = None
+    prep_time_minutes: Optional[int] = None
+    cook_time_minutes: Optional[int] = None
+    dietary_flags: list[str] = []
+    has_thumbnail: bool = False
+    description: Optional[str] = None
 
 
 class TaughtDishListResponse(BaseModel):
@@ -354,6 +371,9 @@ class TeachDishResponse(BaseModel):
 class PatchDishRequest(BaseModel):
     name: Optional[str] = None
     estimated_calories: Optional[int] = None
+    cuisine: Optional[str] = None
+    description: Optional[str] = None
+    servings: Optional[int] = None
 
 
 class DeleteDishResponse(BaseModel):
@@ -363,7 +383,7 @@ class DeleteDishResponse(BaseModel):
 
 
 class ExportDishesResponse(BaseModel):
-    schema_version: str = "2.0.0"
+    schema_version: str = "2.1.0"
     checkpoint_sha256: str
     exported_at: str
     dish_count: int
@@ -388,3 +408,72 @@ class RandomTestSampleResponse(BaseModel):
     source: str = "cached_test_benchmark"
     split: str = "Food-101 Official Test Split (n=25,250)"
     note: str = "Predictions and confidences reflect verified official 25,250-image test benchmark evaluation; phone photos usually look different."
+
+
+# ---- Phase 1: Ingredient Intelligence Schemas ----
+
+class BoundingBox(BaseModel):
+    ymin: float = Field(..., description="Top boundary [0.0, 1.0]")
+    xmin: float = Field(..., description="Left boundary [0.0, 1.0]")
+    ymax: float = Field(..., description="Bottom boundary [0.0, 1.0]")
+    xmax: float = Field(..., description="Right boundary [0.0, 1.0]")
+
+
+class DetectedIngredient(BaseModel):
+    id: int = Field(..., description="FoodSeg103 ingredient category ID")
+    name: str = Field(..., description="Raw ingredient label name")
+    display_name: str = Field(..., description="Human-readable title case display name")
+    category: str = Field(..., description="High-level food group category")
+    color: str = Field(..., description="Distinct hex color code for mask overlay")
+    confidence: float = Field(..., description="Mean softmax confidence across detected mask pixels")
+    confidence_percentage: str = Field(..., description="Formatted confidence percentage")
+    pixel_count: int = Field(..., description="Total pixel count occupied by ingredient")
+    area_share: float = Field(..., description="Fraction of image area occupied [0.0, 1.0]")
+    area_percentage: str = Field(..., description="Formatted area percentage")
+    bbox: BoundingBox = Field(..., description="Normalized bounding box enclosing ingredient")
+
+
+class IngredientAnalysisResponse(BaseModel):
+    success: bool = True
+    checkpoint_available: bool = Field(True, description="False if model checkpoint is missing or requires training")
+    training_required: bool = Field(False, description="True if external GPU training is required")
+    message: str = Field(..., description="Status message or training guidance")
+    detected_ingredients: List[DetectedIngredient] = Field(default_factory=list, description="List of visually detected ingredients")
+    overlay_png_base64: Optional[str] = Field(None, description="Base64 data URI of transparent RGBA PNG segmentation overlay")
+    total_detected_count: int = Field(0, description="Number of detected ingredients")
+    inference_time_ms: float = Field(0.0, description="Forward pass latency in ms")
+    stage_timings_ms: Optional[Dict[str, float]] = Field(None, description="Detailed stage timings: preprocess, forward, postprocess")
+    disclaimer: str = Field(
+        "Identifies visible surface ingredients from pixel patterns. Optical analysis cannot detect "
+        "dissolved seasonings, salt, sugar, cooking oils, or hidden spices. This is not an allergen-free guarantee.",
+        description="Scientific limitation disclaimer",
+    )
+
+
+# ---- Phase 2: Smart Nutrition Intelligence Schemas (Re-exported from backend.schemas.nutrition) ----
+from backend.schemas.nutrition import (
+    NutrientValues,
+    ProvenanceInfo,
+    ServingAssumptions,
+    NutritionReferenceRecord,
+    NutritionEstimateRequest,
+    NutritionEstimateResponse,
+    calculate_serving_nutrients,
+)
+
+# ---- Custom Dish Learning & Recipe Intelligence Schemas ----
+from backend.schemas.custom_recipe import (
+    RecipeIngredient,
+    RecipeStep,
+    RecipeProvenance,
+    RecipeNutritionEstimate,
+    CustomDishRecipe,
+    SaveRecipeRequest,
+    SaveRecipeResponse,
+    GenerateRecipeRequest,
+    GenerateRecipeResponse,
+    CalculateNutritionRequest,
+    CalculateNutritionResponse,
+    SUPPORTED_RECIPE_UNITS,
+)
+

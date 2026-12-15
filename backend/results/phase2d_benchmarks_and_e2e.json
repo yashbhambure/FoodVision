@@ -1,0 +1,115 @@
+{
+  "benchmarks": {
+    "catalog_initialization_cold": {
+      "unit": "ms",
+      "iterations": 30,
+      "mean_ms": 1.511,
+      "median_ms": 1.489,
+      "p95_ms": 2.068,
+      "min_ms": 1.16,
+      "max_ms": 2.217
+    },
+    "post_nutrition_estimate": {
+      "unit": "ms",
+      "iterations": 120,
+      "mean_ms": 6.436,
+      "median_ms": 5.71,
+      "p95_ms": 9.437,
+      "min_ms": 3.995,
+      "max_ms": 52.78
+    },
+    "get_nutrition_reference": {
+      "unit": "ms",
+      "iterations": 100,
+      "mean_ms": 5.545,
+      "median_ms": 5.395,
+      "p95_ms": 7.333,
+      "min_ms": 4.214,
+      "max_ms": 10.186
+    },
+    "get_nutrition_foods": {
+      "unit": "ms",
+      "iterations": 100,
+      "mean_ms": 4.755,
+      "median_ms": 4.264,
+      "p95_ms": 7.792,
+      "min_ms": 3.373,
+      "max_ms": 13.228
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "name": "Supported dish recognition & retrieval (Pizza)",
+      "status": "PASS",
+      "details": "Status 200, calories=284.6"
+    },
+    {
+      "scenario_id": 2,
+      "name": "Medium serving tier verification",
+      "status": "PASS",
+      "details": "serving_size='medium', serving_weight_g=107.0"
+    },
+    {
+      "scenario_id": 3,
+      "name": "Small serving tier verification",
+      "status": "PASS",
+      "details": "serving_size='small', weight=75.0g, calories=199.5"
+    },
+    {
+      "scenario_id": 4,
+      "name": "Large serving tier verification",
+      "status": "PASS",
+      "details": "serving_size='large', weight=150.0g, calories=399.0"
+    },
+    {
+      "scenario_id": 5,
+      "name": "Custom serving tier verification (250g)",
+      "status": "PASS",
+      "details": "serving_size='custom', weight=250.0g, calories=665.0"
+    },
+    {
+      "scenario_id": 6,
+      "name": "Changing serving size repeatedly (Samosa: 50 -> 75 -> 120 -> 75 -> 50 -> 120)",
+      "status": "PASS",
+      "details": "Weights observed: [50.0, 75.0, 120.0, 75.0, 50.0, 120.0]"
+    },
+    {
+      "scenario_id": 7,
+      "name": "Rapid consecutive serving changes (Steak custom series)",
+      "status": "PASS",
+      "details": "All 6 rapid successive requests responded with 200 OK and exact requested weights."
+    },
+    {
+      "scenario_id": 8,
+      "name": "Out-of-order response safety (Client sequence guard simulation)",
+      "status": "PASS",
+      "details": "Latest committed sequence=5, stale arrivals cleanly discarded=2."
+    },
+    {
+      "scenario_id": 9,
+      "name": "Unsupported dish handling (Pad Thai -> 404 Graceful Degradation)",
+      "status": "PASS",
+      "details": "Status 404, detail: 'Nutritional reference not found for 'pad_thai'. Supported di...'"
+    },
+    {
+      "scenario_id": 10,
+      "name": "Reference lookup for uncatalogued dish (nonexistent_dish_xyz -> 404)",
+      "status": "PASS",
+      "details": "Status=404, prediction pipeline remains isolated."
+    },
+    {
+      "scenario_id": 11,
+      "name": "Invalid custom weight boundary validation (0g, -15g, 2500g, None)",
+      "status": "PASS",
+      "details": "All 4 boundary violations rejected with HTTP 422 Unprocessable Entity."
+    },
+    {
+      "scenario_id": 12,
+      "name": "Retry recovery after failed request (404 -> 200 OK)",
+      "status": "PASS",
+      "details": "Clean retry recovery returning valid payload for Pizza."
+    }
+  ],
+  "all_scenarios_passed": true
+}

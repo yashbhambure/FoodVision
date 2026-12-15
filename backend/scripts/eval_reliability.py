@@ -183,21 +183,23 @@ def build_merged_lookup_table(
         else:
             merged.append(curr)
 
+    from backend.reliability import generate_reliability_string
+
     lookup_table = []
     for idx, b in enumerate(merged):
         acc = b["correct"] / b["count"] if b["count"] > 0 else 0.0
         low_ci, high_ci = wilson_score_interval(b["correct"], b["count"])
+        r_acc = round(acc, 4)
+        r_low = round(low_ci, 4)
+        r_high = round(high_ci, 4)
         lookup_table.append({
             "bin_index": idx,
             "confidence_range": [round(b["low"], 3), round(b["high"], 3)],
             "sample_size": b["count"],
-            "empirical_accuracy": round(acc, 4),
+            "empirical_accuracy": r_acc,
             "empirical_accuracy_pct": f"{acc * 100:.1f}%",
-            "wilson_ci_95": [round(low_ci, 4), round(high_ci, 4)],
-            "display_string": (
-                f"In the test set, predictions at about this confidence were correct "
-                f"{acc * 100:.1f}% of the time (n = {b['count']:,}, 95% CI {low_ci * 100:.1f}% to {high_ci * 100:.1f}%)"
-            ),
+            "wilson_ci_95": [r_low, r_high],
+            "display_string": generate_reliability_string(r_acc, b["count"], r_low, r_high),
         })
 
     return lookup_table

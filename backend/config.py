@@ -1,7 +1,7 @@
 """
 backend/config.py
 =================
-Production-hardened configuration settings for FoodVision AI FastAPI service.
+Production-hardened configuration settings for FoodVision FastAPI service.
 All parameters can be tuned via environment variables with safe defaults.
 """
 
@@ -13,10 +13,20 @@ from typing import List
 BACKEND_DIR = Path(__file__).resolve().parent   # backend/ directory
 ROOT_DIR = BACKEND_DIR.parent                    # project root (for data/)
 MODEL_FILE = os.getenv("FOODVISION_MODEL_FILE", "foodvision_v2.pth")
+# Load local .env if available
+try:
+    from dotenv import load_dotenv
+    if (ROOT_DIR / ".env").is_file():
+        load_dotenv(ROOT_DIR / ".env")
+    elif (BACKEND_DIR / ".env").is_file():
+        load_dotenv(BACKEND_DIR / ".env")
+except ImportError:
+    pass
 MODEL_PATH = BACKEND_DIR / MODEL_FILE
 CALORIES_PATH = BACKEND_DIR / "calories.csv"
 METRICS_PATH = BACKEND_DIR / "per_class_metrics.csv"
 FONTS_DIR = BACKEND_DIR / "assets" / "fonts"
+NUTRITION_DB_PATH = BACKEND_DIR / "data" / "foodvision_user.db"
 
 # Inference parameters
 LOW_CONF_THRESHOLD = 0.40

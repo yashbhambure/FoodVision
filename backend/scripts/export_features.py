@@ -288,7 +288,7 @@ def run_feature_export(
 ):
     logger = setup_logger()
     logger.info("=" * 60)
-    logger.info("FOODVISION AI: FEATURE & LOGIT EXTRACTION ENGINE")
+    logger.info("FoodVision: FEATURE & LOGIT EXTRACTION ENGINE")
     logger.info("=" * 60)
     logger.info(f"Model path: {model_path}")
     logger.info(f"Device: {device} (fp32 execution)")

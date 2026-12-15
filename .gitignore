@@ -42,3 +42,12 @@ scratch/
 # Local environment variables
 .env
 .env.local
+
+# Local SQLite databases & journals (Phase 5)
+*.db
+*.db-wal
+*.db-shm
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/foodvision_user.db*

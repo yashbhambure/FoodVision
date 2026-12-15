@@ -55,6 +55,7 @@ export interface MatchedTaughtDish {
   example_count: number;
   estimated_calories?: number | null;
   calories_label?: string | null;
+  has_recipe?: boolean;
 }
 
 export interface PredictionResponse {
@@ -119,6 +120,18 @@ export interface TaughtDishItem {
   risk_note?: string | null;
   estimated_calories?: number | null;
   calories_label?: string | null;
+  has_recipe?: boolean;
+  ingredient_count?: number;
+  step_count?: number;
+  cuisine?: string | null;
+  servings?: number | null;
+  category?: string | null;
+  prep_time_minutes?: number | null;
+  cook_time_minutes?: number | null;
+  dietary_flags?: string[];
+  has_thumbnail?: boolean;
+  description?: string | null;
+  recipe?: CustomDishRecipe | null;
 }
 
 export interface TaughtDishListResponse {
@@ -138,6 +151,145 @@ export interface TeachDishResponse {
 export interface PatchDishRequest {
   name?: string;
   estimated_calories?: number | null;
+  cuisine?: string | null;
+  description?: string | null;
+  servings?: number | null;
+}
+
+// ---------------------------------------------------------------------------
+// Custom Dish Learning & Recipe Intelligence Types (FoodVision AI v3.0)
+// ---------------------------------------------------------------------------
+
+export type RecipeMeasurementUnit =
+  | 'g'
+  | 'kg'
+  | 'ml'
+  | 'litre'
+  | 'teaspoon'
+  | 'tablespoon'
+  | 'cup'
+  | 'piece'
+  | 'slice'
+  | 'pinch'
+  | 'to taste';
+
+export const SUPPORTED_RECIPE_UNITS: RecipeMeasurementUnit[] = [
+  'g',
+  'kg',
+  'ml',
+  'litre',
+  'teaspoon',
+  'tablespoon',
+  'cup',
+  'piece',
+  'slice',
+  'pinch',
+  'to taste',
+];
+
+export interface RecipeIngredient {
+  id?: string;
+  name: string;
+  quantity: number;
+  unit: RecipeMeasurementUnit | string;
+  preparation_notes?: string | null;
+  order?: number;
+}
+
+export interface RecipeStep {
+  step_number: number;
+  title?: string | null;
+  instructions: string;
+  duration_minutes?: number | null;
+  cooking_temperature?: string | null;
+  cooking_notes?: string | null;
+  stage: 'preparation' | 'cooking';
+}
+
+export interface RecipeProvenance {
+  source_type: 'manual' | 'ai_suggested' | 'verified_reference';
+  source_name?: string | null;
+  source_url?: string | null;
+  retrieval_date?: string | null;
+  attribution?: string | null;
+  is_ai_generated: boolean;
+  model_name?: string | null;
+}
+
+export interface RecipeNutritionEstimate {
+  calories_kcal?: number | null;
+  protein_g?: number | null;
+  carbohydrates_g?: number | null;
+  fat_g?: number | null;
+  fiber_g?: number | null;
+  sodium_mg?: number | null;
+  servings: number;
+  completeness: 'complete' | 'partial' | 'unassayed';
+  assayed_ingredients_count: number;
+  total_ingredients_count: number;
+  disclaimer: string;
+}
+
+export interface CustomDishRecipe {
+  dish_name: string;
+  description?: string | null;
+  cuisine?: string | null;
+  category?: string | null;
+  prep_time_minutes?: number | null;
+  cook_time_minutes?: number | null;
+  servings: number;
+  ingredients: RecipeIngredient[];
+  preparation_steps: RecipeStep[];
+  cooking_steps: RecipeStep[];
+  steps?: RecipeStep[];
+  cooking_tips?: string[];
+  dietary_flags?: string[];
+  dietary_info?: Record<string, boolean | null> | null;
+  provenance?: RecipeProvenance;
+  nutrition?: RecipeNutritionEstimate | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+}
+
+export interface SaveRecipeRequest {
+  recipe: CustomDishRecipe;
+}
+
+export interface SaveRecipeResponse {
+  success: boolean;
+  dish_id: string;
+  dish_name?: string | null;
+  recipe: CustomDishRecipe;
+  message: string;
+}
+
+export interface GenerateRecipeRequest {
+  dish_name: string;
+  cuisine?: string | null;
+  description?: string | null;
+  servings?: number;
+  key_ingredients?: string[];
+  dietary_preferences?: string[];
+}
+
+export interface GenerateRecipeResponse {
+  success: boolean;
+  recipe?: CustomDishRecipe;
+  suggested_recipe?: CustomDishRecipe;
+  provider_name?: string;
+  model_name?: string | null;
+  message?: string;
+}
+
+export interface CalculateNutritionRequest {
+  ingredients: RecipeIngredient[];
+  servings?: number;
+}
+
+export interface CalculateNutritionResponse {
+  success: boolean;
+  nutrition: RecipeNutritionEstimate;
+  servings: number;
 }
 
 export interface DeleteDishResponse {
@@ -468,9 +620,157 @@ export interface ExplainContrastResponse {
   latency_ms: number;
 }
 
+// ---- Phase 1: Ingredient Intelligence Interfaces ----
+
+export interface BoundingBox {
+  ymin: number;
+  xmin: number;
+  ymax: number;
+  xmax: number;
+}
+
+export interface DetectedIngredient {
+  id: number;
+  name: string;
+  display_name: string;
+  category: string;
+  color: string;
+  confidence: number;
+  confidence_percentage: string;
+  pixel_count: number;
+  area_share: number;
+  area_percentage: string;
+  bbox: BoundingBox;
+}
+
+export interface IngredientAnalysisResponse {
+  success: boolean;
+  checkpoint_available: boolean;
+  training_required: boolean;
+  message: string;
+  detected_ingredients: DetectedIngredient[];
+  overlay_png_base64: string | null;
+  total_detected_count: number;
+  inference_time_ms: number;
+  stage_timings_ms?: Record<string, number>;
+  disclaimer: string;
+}
+
+export function isIngredientAnalysisResponse(obj: unknown): obj is IngredientAnalysisResponse {
+  return (
+    typeof obj === 'object' &&
+    obj !== null &&
+    'success' in obj &&
+    'checkpoint_available' in obj &&
+    'detected_ingredients' in obj
+  );
+}
+
 export type Theme = 'system' | 'light' | 'dark';
 export type NavigationTab = 'analyzer' | 'dishes' | 'history' | 'insights' | 'settings';
 export type PipelineState = 'idle' | 'running' | 'complete' | 'low_confidence' | 'error';
+
+// ---- Phase 2: Smart Nutrition Intelligence Types ----
+
+export type ServingSize = 'small' | 'medium' | 'large' | 'custom';
+
+export interface NutrientValues {
+  calories_kcal: number;
+  protein_g: number;
+  carbohydrates_g: number;
+  fat_g: number;
+  fiber_g: number | null;
+  sodium_mg: number | null;
+  potassium_mg: number | null;
+  calcium_mg: number | null;
+  iron_mg: number | null;
+  magnesium_mg: number | null;
+  vitamin_a_rae_ug: number | null;
+  vitamin_c_mg: number | null;
+  cholesterol_mg: number | null;
+  saturated_fat_g: number | null;
+}
+
+export interface ProvenanceInfo {
+  source_name: string;
+  source_id: string;
+  source_url: string;
+  data_type: string;
+  verification_status: 'verified_authoritative' | 'provisional_reference' | 'unverified_baseline';
+  retrieval_date: string;
+  citation_notes?: string | null;
+  licensing_notes?: string | null;
+}
+
+export interface ServingAssumptions {
+  standard_unit: string;
+  weights_g: {
+    small: number;
+    medium: number;
+    large: number;
+    [key: string]: number;
+  };
+  density_notes?: string | null;
+}
+
+export interface NutritionReferenceRecord {
+  food_id: string;
+  food_key: string;
+  display_name: string;
+  food_category: string;
+  reference_description: string;
+  preparation_type: string;
+  serving_assumptions: ServingAssumptions;
+  nutrients_per_100g: NutrientValues;
+  provenance: ProvenanceInfo;
+  limitations: Record<string, string>;
+}
+
+export interface NutritionEstimateRequest {
+  food_key: string;
+  serving_size: ServingSize;
+  custom_weight_g?: number | null;
+  preparation_id?: string | null;
+}
+
+export interface NutritionEstimateResponse {
+  success: boolean;
+  food_key: string;
+  food_id: string;
+  display_name: string;
+  reference_description: string;
+  preparation_type: string;
+  serving_size: ServingSize;
+  serving_weight_g: number;
+  serving_label: string;
+  nutrients_per_100g: NutrientValues;
+  nutrients_per_serving: NutrientValues;
+  available_micronutrients: string[];
+  missing_micronutrients: string[];
+  provenance: ProvenanceInfo;
+  serving_assumptions?: ServingAssumptions;
+  disclaimer: string;
+  limitations: Record<string, string>;
+}
+
+export interface SupportedFood {
+  food_key: string;
+  display_name: string;
+  food_category: string;
+  standard_unit: string;
+  source_name: string;
+}
+
+export function isNutritionEstimateResponse(obj: unknown): obj is NutritionEstimateResponse {
+  return (
+    typeof obj === 'object' &&
+    obj !== null &&
+    'success' in obj &&
+    'food_key' in obj &&
+    'nutrients_per_serving' in obj &&
+    'serving_weight_g' in obj
+  );
+}
 
 export function isModelInfoResponse(obj: unknown): obj is ModelInfoResponse {
   return typeof obj === 'object' && obj !== null && 'architecture' in obj && 'num_classes' in obj;
@@ -483,6 +783,23 @@ export function isPredictionResponse(obj: unknown): obj is PredictionResponse {
 export function isMetricsResponse(obj: unknown): obj is MetricsResponse {
   return typeof obj === 'object' && obj !== null && 'available' in obj;
 }
+
+// Phase 3: Smart Food Substitution Engine Contracts
+export * from './substitution';
+
+// Phase 4: Unified Visual Food Discovery Contracts
+export * from './discovery';
+
+// Phase 5: Personalized Nutrition Intelligence & Smart Meal Planning Contracts
+export * from './nutrition';
+
+// Phase 6: Multi-Food Recognition & Detection Contracts
+export * from './recognition_v3';
+export * from './segmentation_v3';
+export * from './portion_v3';
+export * from './ingredient_v3';
+export * from './assistant_v3';
+export * from './nutrition_v3';
 
 declare global {
   interface Window {
