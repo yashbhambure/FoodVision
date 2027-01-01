@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
-  Globe,
   Heart,
   Loader2,
   Tag,
@@ -22,11 +21,15 @@ import { NutritionSummary } from './NutritionSummary';
 import { AttributionDetails } from './AttributionDetails';
 
 interface DishDetailModalProps {
-  dishOrId: DiscoveryCatalogItem | DiscoveryDishDetails | string | null;
+  dishOrId: DiscoveryCatalogItem | DiscoveryDishDetails | string;
   onClose: () => void;
 }
 
-export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dishOrId, onClose }) => {
+export const DishDetailModal: React.FC<DishDetailModalProps> = (props) => (
+  <DiscoveryDetails key={typeof props.dishOrId === 'string' ? props.dishOrId : props.dishOrId?.dish_id} {...props} />
+);
+
+const DiscoveryDetails: React.FC<DishDetailModalProps> = ({ dishOrId, onClose }) => {
   const [details, setDetails] = useState<DiscoveryDishDetails | DiscoveryCatalogItem | null>(() => {
     if (typeof dishOrId === 'object' && dishOrId !== null) {
       return dishOrId;
@@ -36,7 +39,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dishOrId, onCl
   const [isLoading, setIsLoading] = useState<boolean>(typeof dishOrId === 'string');
   const [error, setError] = useState<string | null>(null);
   const [imageError, setImageError] = useState(false);
-  const [isFav, setIsFav] = useState<boolean>(false);
+  const [isFav, setIsFav] = useState(() => isFavoriteDish(typeof dishOrId === 'string' ? dishOrId : dishOrId?.dish_id ?? ''));
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -45,15 +48,12 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dishOrId, onCl
   useEffect(() => {
     if (details?.dish_id) {
       addRecentlyViewedDish(details.dish_id);
-      setIsFav(isFavoriteDish(details.dish_id));
     }
   }, [details]);
 
   // Load details if string dish_id was passed
   useEffect(() => {
     if (typeof dishOrId === 'string') {
-      setIsLoading(true);
-      setError(null);
       fetchDiscoveryDishDetails(dishOrId)
         .then((data) => {
           setDetails(data);
@@ -63,9 +63,6 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dishOrId, onCl
           setError(err instanceof Error ? err.message : 'Failed to load dish details');
           setIsLoading(false);
         });
-    } else if (dishOrId) {
-      setDetails(dishOrId);
-      setIsLoading(false);
     }
   }, [dishOrId]);
 
@@ -93,8 +90,6 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dishOrId, onCl
       clearTimeout(timer);
     };
   }, [onClose]);
-
-  if (!dishOrId) return null;
 
   const resolvedImageUrl = details ? resolveDiscoveryAssetUrl(details.image_url) : '';
   const resolvedThumbnailUrl = details ? resolveDiscoveryAssetUrl(details.thumbnail_url) : '';
@@ -314,7 +309,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({ dishOrId, onCl
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[44px] rounded-xl bg-[var(--color-surface-2)] px-5 py-2.5 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--accent-cyan)] hover:text-black transition-all cursor-pointer font-mono"
+                  className="min-h-[44px] rounded-xl bg-[var(--color-surface-2)] px-5 py-2.5 text-xs font-medium text-[var(--color-text)] hover:bg-[var(--accent-cyan)] hover:text-[var(--color-on-accent)] transition-all cursor-pointer font-mono"
                 >
                   Close Profile
                 </button>

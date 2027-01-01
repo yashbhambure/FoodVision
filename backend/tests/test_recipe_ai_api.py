@@ -411,9 +411,8 @@ class TestRecipeValidationAndErrorHandling:
         assert _mask_secret("") == "None"
         assert _mask_secret("short") == "***"
         masked = _mask_secret("dummy_test_key")
-        assert masked.startswith("AQ.A...")
-        assert masked.endswith("bpPQ")
-        assert "L3QHxRD2yfa" not in masked
+        assert masked == "dumm..._key"
+        assert "test" not in masked
 
     def test_schema_accessors_and_sync(self):
         """Verifies GenerateRecipeResponse provides both recipe and suggested_recipe."""

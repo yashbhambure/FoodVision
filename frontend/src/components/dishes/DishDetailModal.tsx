@@ -25,26 +25,23 @@ interface DishDetailModalProps {
   onEditRecipe: () => void;
 }
 
-export const DishDetailModal: React.FC<DishDetailModalProps> = ({
+export const DishDetailModal: React.FC<DishDetailModalProps> = (props) =>
+  props.isOpen ? <DishDetailModalContent key={props.dish.id} {...props} /> : null;
+
+const DishDetailModalContent: React.FC<DishDetailModalProps> = ({
   dish,
   isOpen,
   onClose,
   onEditRecipe,
 }) => {
   const [recipe, setRecipe] = useState<CustomDishRecipe | null>(dish.recipe || null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(!dish.recipe);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'ingredients' | 'steps' | 'nutrition'>('ingredients');
 
   useEffect(() => {
     if (!isOpen) return;
-    if (dish.recipe) {
-      setRecipe(dish.recipe);
-      return;
-    }
-    // Fetch from backend
-    setIsLoading(true);
-    setError(null);
+    if (dish.recipe) return;
     getDishRecipe(dish.id)
       .then((res) => {
         if (res.success && res.recipe) {
@@ -54,6 +51,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
         }
       })
       .catch(() => {
+        setError("Could not load the recipe.");
         setRecipe(null);
       })
       .finally(() => {
@@ -93,8 +91,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
         <div className="corner-bracket corner-br" />
 
         {/* Modal Header */}
-        <div className="p-5 sm:p-6 border-b border-[var(--color-line)] flex items-start justify-between gap-4 shrink-0 bg-[var(--color-surface-2)]">
-          <div className="flex items-start gap-4">
+        <div className="p-4 sm:p-6 border-b border-[var(--color-line)] flex flex-wrap items-start justify-between gap-3 sm:gap-4 shrink-0 bg-[var(--color-surface-2)]">
+          <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
             <div className="w-14 h-14 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-3)] flex items-center justify-center shrink-0 overflow-hidden relative">
               {dish.has_thumbnail ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -108,7 +106,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
               )}
             </div>
 
-            <div>
+            <div className="min-w-0 break-words">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <span className="badge-tag badge-cyan">RECIPE DOSSIER</span>
                 {dish.cuisine && <span className="badge-tag badge-purple">{dish.cuisine}</span>}
@@ -177,7 +175,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
               <button
                 type="button"
                 onClick={onEditRecipe}
-                className="mt-2 min-h-[44px] min-w-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] text-black text-xs font-mono font-semibold hover:opacity-95 transition-all inline-flex items-center gap-2"
+                className="mt-2 min-h-[44px] min-w-[44px] px-5 py-2.5 rounded-xl bg-[var(--color-accent)] text-[var(--color-on-accent)] text-xs font-mono font-semibold hover:opacity-95 transition-all inline-flex items-center gap-2"
               >
                 <ChefHat className="h-4 w-4" />
                 <span>Create Recipe Now (Manual or AI-Assisted)</span>

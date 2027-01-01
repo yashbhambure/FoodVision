@@ -68,12 +68,11 @@ export const getApiBase = (): string => {
     if (window.__FOODVISION_API_BASE__) {
       return window.__FOODVISION_API_BASE__;
     }
-    if (window.location.port === '8000') {
-      return '';
-    }
+    if (process.env.NEXT_PUBLIC_API_BASE_URL) return process.env.NEXT_PUBLIC_API_BASE_URL;
     if (window.location.port === '3000') {
       return 'http://127.0.0.1:8000';
     }
+    return ''; // Static export served by FastAPI, including custom ports.
   }
   return process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000';
 };
@@ -513,7 +512,7 @@ export interface RandomTestSample {
 }
 
 export async function fetchRandomTestSample(seed?: number, signal?: AbortSignal): Promise<RandomTestSample> {
-  const url = new URL(`${getApiBase()}/api/random-test-sample`);
+  const url = new URL(`${getApiBase()}/api/random-test-sample`, window.location.origin);
   if (seed !== undefined) url.searchParams.set('seed', seed.toString());
   const res = await fetch(url.toString(), {
     headers: { Accept: 'application/json' },

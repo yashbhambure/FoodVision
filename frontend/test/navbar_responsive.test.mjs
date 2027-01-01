@@ -51,10 +51,11 @@ describe('Navbar Layout, Responsive Breakpoints & Overflow Prevention Audit', ()
       content.includes('secondaryNavItems: NavItem[] = ['),
       'Navbar must define secondaryNavItems for More dropdown'
     );
-    assert.ok(
-      content.includes('navItems = [...primaryNavItems, ...secondaryNavItems]'),
-      'Navbar must aggregate full catalog as navItems'
-    );
+    for (const [group, count] of [['primaryNavItems', 6], ['secondaryNavItems', 7]]) {
+      const items = content.split(group + ': NavItem[] = [')[1].split('];')[0];
+      assert.equal((items.match(/href:/g) || []).length, count);
+      assert.equal(content.split(group + '.map(').length - 1, 2, group + ' must render on mobile and desktop');
+    }
   });
 
   test('Desktop "More" Dropdown Accessibility & State Attributes', () => {
@@ -109,7 +110,7 @@ describe('Navbar Layout, Responsive Breakpoints & Overflow Prevention Audit', ()
     assert.ok(
       content.includes('setMobileMenuOpen(false)') &&
         content.includes('setMoreMenuOpen(false)') &&
-        content.includes('[pathname]'),
+        content.includes('if (menuPath !== pathname)') && content.includes('setMenuPath(pathname)'),
       'Navbar must close all open menus upon route change'
     );
   });

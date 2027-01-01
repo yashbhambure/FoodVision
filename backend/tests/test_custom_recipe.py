@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import numpy as np
 
 from backend.reliability import EXPECTED_CHECKPOINT_SHA256
@@ -151,6 +152,7 @@ class TestRecipeNutritionEngine(unittest.TestCase):
 
 
 class TestRecipeAIService(unittest.TestCase):
+    @patch.dict("os.environ", RECIPE_AI_PROVIDER="heuristics")
     def test_heuristic_recipe_generation(self):
         """Tests offline rule-based recipe synthesis for unknown custom dish."""
         recipe = generate_recipe_suggestion(

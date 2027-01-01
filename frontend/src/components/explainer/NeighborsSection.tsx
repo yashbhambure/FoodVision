@@ -132,7 +132,7 @@ export const NeighborsSection: React.FC<NeighborsSectionProps> = ({ data }) => {
               <div className="flex items-center gap-3">
                 <div className="w-24 sm:w-36 h-2 rounded-full bg-[var(--color-surface-1)] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)]"
+                    className="h-full rounded-full bg-[var(--color-accent)]"
                     style={{ width: vote.percentage }}
                   />
                 </div>

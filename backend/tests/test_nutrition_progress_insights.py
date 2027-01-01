@@ -768,39 +768,28 @@ def test_cuisine_insights_planned_cuisines_separate(insights_setup):
 # 5. Timezone and API Tests (Cases 33-39)
 # ===========================================================================
 
-def test_timezone_asia_kolkata_date_boundaries(insights_setup):
-    """33. Verifies Asia/Kolkata (UTC+5:30) date boundaries query logs accurately."""
-    user_svc = insights_setup["user_service"]
+@pytest.mark.parametrize("zone,period,start_utc", [
+    ("Asia/Kolkata", "7d", "2026-10-28T18:30:00+00:00"),
+    # The 30-day interval starts in daylight time and ends in standard time.
+    ("America/New_York", "30d", "2026-10-06T04:00:00+00:00"),
+])
+def test_timezone_date_boundaries(insights_setup, monkeypatch, zone, period, start_utc):
+    """The first local midnight is inclusive, even across the DST change."""
+    class FixedClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 11, 4, 15, tzinfo=timezone.utc).astimezone(tz)
 
-    # Log meal at 2026-11-04 01:00 UTC (which is 06:30 IST on Nov 4)
-    user_svc.log_meal(
-        LogMealRequest(
-            food_id="dish_masala_dosa_001",
-            meal_category="breakfast",
-            consumed_weight_g=150.0,
-            consumed_at="2026-11-04T01:00:00Z",
-        )
-    )
-
-    resp = user_svc.get_frequently_logged_foods(period="7d", tz_identifier="Asia/Kolkata")
-    assert resp.total_logged_meals >= 1
-
-
-def test_timezone_america_new_york_dst_boundaries(insights_setup):
-    """34. Verifies America/New_York date boundaries work across time changes."""
-    user_svc = insights_setup["user_service"]
-
-    user_svc.log_meal(
-        LogMealRequest(
-            food_id="dish_masala_dosa_001",
-            meal_category="breakfast",
-            consumed_weight_g=150.0,
-            consumed_at="2026-11-04T12:00:00Z",
-        )
-    )
-
-    resp = user_svc.get_frequently_logged_foods(period="30d", tz_identifier="America/New_York")
-    assert resp.total_logged_meals >= 1
+    monkeypatch.setattr("backend.services.user_nutrition_service.datetime", FixedClock)
+    service = insights_setup["user_service"]
+    start = datetime.fromisoformat(start_utc)
+    for instant in (start - timedelta(seconds=1), start, FixedClock.now(timezone.utc)):
+        service.log_meal(LogMealRequest(
+            food_id="dish_masala_dosa_001", meal_category="breakfast",
+            consumed_weight_g=150.0, consumed_at=instant.isoformat(),
+        ))
+    result = service.get_frequently_logged_foods(period=period, tz_identifier=zone)
+    assert result.total_logged_meals == 2
 
 
 def test_api_invalid_timezone_422(insights_setup):

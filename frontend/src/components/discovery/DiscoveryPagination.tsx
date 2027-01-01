@@ -124,7 +124,7 @@ export const DiscoveryPagination: React.FC<DiscoveryPaginationProps> = ({
               aria-label={`Page ${pageNum}`}
               className={`min-h-[44px] min-w-[44px] rounded-xl text-xs font-mono font-medium transition-all cursor-pointer ${
                 isCurrent
-                  ? 'bg-[var(--accent-cyan)] text-black font-bold shadow-xs'
+                  ? 'bg-[var(--accent-cyan)] text-[var(--color-on-accent)] font-bold shadow-xs'
                   : 'border border-[var(--card-border)] bg-[var(--color-surface-1)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)]'
               }`}
             >

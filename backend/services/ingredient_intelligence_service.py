@@ -46,6 +46,22 @@ INGREDIENT_MAPPING_PATH = config.BACKEND_DIR / "data" / "ingredient_mapping.json
 DIETARY_ATTRIBUTES_PATH = config.BACKEND_DIR / "data" / "dietary_attributes.json"
 
 
+# Only link catalog variants with a known canonical recipe. The response
+# retains the canonical ID and explicitly distinguishes a family reference.
+DISCOVERY_RECIPE_KEYS = {
+    "dish_samosa_004": "samosa",
+    "dish_chicken_curry_016": "chicken_curry",
+    "dish_margherita_pizza_017": "pizza",
+    "dish_sushi_nigiri_033": "sushi",
+    "dish_steamed_edamame_045": "edamame",
+    "dish_falafel_plate_049": "falafel",
+    "dish_crispy_french_fries_066": "french_fries",
+    "dish_traditional_apple_pie_067": "apple_pie",
+    "dish_grilled_strip_steak_072": "steak",
+    "dish_classic_caesar_salad_073": "caesar_salad",
+}
+
+
 def _normalize_dish_key(dish_name: str) -> str:
     """Normalizes dish names to snake_case canonical keys."""
     if not dish_name:
@@ -109,7 +125,8 @@ class IngredientIntelligenceService:
 
     def get_recipe(self, dish_id: str) -> Optional[RecipeReferenceV3]:
         """Retrieves structured recipe reference for a given dish ID."""
-        clean_key = _normalize_dish_key(dish_id)
+        requested = _normalize_dish_key(dish_id)
+        clean_key = DISCOVERY_RECIPE_KEYS.get(requested, requested)
         raw_recipe = self.recipes.get(clean_key)
         if not raw_recipe:
             return None
@@ -133,7 +150,10 @@ class IngredientIntelligenceService:
             dietary_profile=dietary_prof,
             allergens_present=raw_recipe.get("allergens_present", []),
             source_citation=raw_recipe.get("source_citation", "FoodVision AI Recipe Knowledge Base"),
-            notes=raw_recipe.get("notes"),
+            notes=raw_recipe.get("notes") if requested == clean_key else (
+                "General recipe reference. Ingredients and allergens can vary for this catalog dish. "
+                + (raw_recipe.get("notes") or "")
+            ).strip(),
         )
 
     def get_ingredient_catalog(self) -> IngredientCatalogResponse:

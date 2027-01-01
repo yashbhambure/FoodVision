@@ -8,9 +8,7 @@ import {
   Utensils,
   Flame,
   ShieldCheck,
-  AlertCircle,
   Clock,
-  Sparkles,
 } from 'lucide-react';
 import type { DailyAnalyticsResponse } from '@/types/nutrition';
 import { NutrientProgressRing } from '../common/NutrientProgressRing';

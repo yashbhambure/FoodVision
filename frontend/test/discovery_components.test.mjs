@@ -99,7 +99,9 @@ test('Upload constraints: 10MB limit, JPEG/PNG/WebP format enforcement, and priv
 
 test('Catalog filter data integrity: exactly 10 genuine cuisines and 10 categories aligned with catalog', () => {
   const filterPath = path.join(DISCOVERY_COMPONENTS_DIR, 'DiscoveryFilters.tsx');
-  const content = fs.readFileSync(filterPath, 'utf-8');
+  const filters = fs.readFileSync(filterPath, 'utf-8');
+  assert.match(filters, /import \{ CATALOG_CUISINES, CATALOG_CATEGORIES \} from '\.\/catalogOptions'/);
+  const content = fs.readFileSync(path.join(DISCOVERY_COMPONENTS_DIR, 'catalogOptions.ts'), 'utf-8');
 
   // Verify authentic 10 cuisines
   const expectedCuisines = [
@@ -139,6 +141,7 @@ test('Discovery page routing: page.tsx provides gallery, search, and explorer ta
   assert.match(content, /DiscoveryGallery/, 'Discovery page must render DiscoveryGallery');
   assert.match(content, /VisualSearchPanel/, 'Discovery page must render VisualSearchPanel');
   assert.match(content, /FoodExplorer/, 'Discovery page must render FoodExplorer');
-  assert.match(content, /DishDetailModal/, 'Discovery page must render DishDetailModal');
+  assert.match(content, /\{\s*activeDish\s*&&\s*\(\s*<DishDetailModal\b/,
+    'The dialog locks body scrolling and must only mount when a dish is selected');
 });
 

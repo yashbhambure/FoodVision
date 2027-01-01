@@ -2,12 +2,9 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import {
-  Heart,
-  Plus,
   RotateCcw,
   ShieldAlert,
   Sparkles,
-  Utensils,
   X,
 } from 'lucide-react';
 import type { DiscoveryPreferences } from '@/types/discovery';
@@ -16,7 +13,7 @@ import {
   saveDiscoveryPreferences,
   resetDiscoveryPreferences,
 } from '@/services/discoveryPreferences';
-import { CATALOG_CUISINES, CATALOG_CATEGORIES } from './DiscoveryFilters';
+import { CATALOG_CUISINES, CATALOG_CATEGORIES } from './catalogOptions';
 
 interface PersonalizationPanelProps {
   isOpen: boolean;
@@ -24,18 +21,20 @@ interface PersonalizationPanelProps {
   onPreferencesUpdated: (prefs: DiscoveryPreferences) => void;
 }
 
-export const PersonalizationPanel: React.FC<PersonalizationPanelProps> = ({
+export const PersonalizationPanel: React.FC<PersonalizationPanelProps> = (props) =>
+  props.isOpen ? <PersonalizationPanelContent {...props} /> : null;
+
+const PersonalizationPanelContent: React.FC<PersonalizationPanelProps> = ({
   isOpen,
   onClose,
   onPreferencesUpdated,
 }) => {
-  const [prefs, setPrefs] = useState<DiscoveryPreferences>(getDiscoveryPreferences());
+  const [prefs, setPrefs] = useState<DiscoveryPreferences>(getDiscoveryPreferences);
   const [excInput, setExcInput] = useState<string>('');
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (isOpen) {
-      setPrefs(getDiscoveryPreferences());
       const timer = setTimeout(() => closeBtnRef.current?.focus(), 50);
       return () => clearTimeout(timer);
     }
@@ -156,7 +155,7 @@ export const PersonalizationPanel: React.FC<PersonalizationPanelProps> = ({
                     onClick={() => toggleCuisine(c.value)}
                     className={`min-h-[44px] rounded-xl px-3.5 py-2 text-xs font-mono transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--accent-cyan)] text-black font-bold shadow-xs'
+                        ? 'bg-[var(--accent-cyan)] text-[var(--color-on-accent)] font-bold shadow-xs'
                         : 'border border-[var(--card-border)] bg-[var(--color-surface-2)] text-[var(--color-text-2)] hover:text-[var(--color-text)]'
                     }`}
                   >
@@ -294,7 +293,7 @@ export const PersonalizationPanel: React.FC<PersonalizationPanelProps> = ({
           <button
             type="button"
             onClick={handleSave}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] px-6 py-2.5 text-xs font-bold text-black font-mono shadow-md cursor-pointer hover:shadow-[0_0_16px_rgba(0,240,255,0.3)]"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-6 py-2.5 text-xs font-bold text-[var(--color-on-accent)] font-mono shadow-md cursor-pointer hover:shadow-[0_0_16px_rgba(0,240,255,0.3)]"
           >
             <span>Save Preferences</span>
           </button>

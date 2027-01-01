@@ -8,8 +8,6 @@ import {
   Bookmark,
   TrendingUp,
   User,
-  ShieldAlert,
-  ShieldCheck,
   Check,
   X,
   Server,

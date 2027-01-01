@@ -13,7 +13,8 @@
     "foodvision_v2": "08d362a43830090f8729ecb341bf6a6414bcdd01ca8ee69fb69d0b730f7f4753",
     "explain_eval_v2": "054e3967c3fe51bef8a5c8b13499ba004b44b42d735917cf2133b87ef9eb03be",
     "explain_checks_v2": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
-    "feature_exemplars": "943b2563006fd454e85bd7a308b0048f89a8e6a1ca13b3a09c79b453ad0824bb"
+    "feature_exemplars": "943b2563006fd454e85bd7a308b0048f89a8e6a1ca13b3a09c79b453ad0824bb",
+    "fewshot_v2": "7bdf33c40650b1e76f137f47dbbff8dd0f41a3e749bf6e4b1063793874883d19"
   },
   "entries": [
     {
@@ -393,6 +394,96 @@
       "source_key": "headline_metrics.v2_top1_test_exif.value",
       "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
       "description": "Top-1 accuracy on Food-101 official test split evaluated through production PIL EXIF orientation correction pipeline (22,663/25,250)."
+    },
+    {
+      "id": "apple_pie_test_precision",
+      "number_literal": "78.60",
+      "formatted_display": "78.60%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "per_class_metrics[0].precision",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Apple pie test precision."
+    },
+    {
+      "id": "apple_pie_test_f1",
+      "number_literal": "75.16",
+      "formatted_display": "75.16%",
+      "source_file": "backend/results/metrics_v2.json",
+      "source_key": "per_class_metrics[0].f1",
+      "source_sha256": "e86def0df4035372b4643073725db5bb6aa830b8543554d82580d7c9bddb1c52",
+      "description": "Apple pie test f1."
+    },
+    {
+      "id": "dtd_max_logit_rejection",
+      "number_literal": "76.7",
+      "formatted_display": "76.7%",
+      "source_file": "backend/results/ood_v2.json",
+      "source_key": "benchmarks.DTD (Textures).metrics.max_logit.rejection_rate_pct",
+      "source_sha256": "f4ba4fadc0b29c8a24fb7651f314386b47c4686918ea7422e8592e579695db52",
+      "description": "Dtd max logit rejection."
+    },
+    {
+      "id": "knn5_model_accuracy_when_agree",
+      "number_literal": "93.46",
+      "formatted_display": "93.46%",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_c_nearest_neighbours.k5.model_accuracy_when_agree_pct",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Knn5 model accuracy when agree."
+    },
+    {
+      "id": "knn5_model_accuracy_when_disagree",
+      "number_literal": "54.01",
+      "formatted_display": "54.01%",
+      "source_file": "backend/results/explain_checks_v2.json",
+      "source_key": "validation_c_nearest_neighbours.k5.model_accuracy_when_disagree_pct",
+      "source_sha256": "3afbc46049d457d355d57501cda5615aff4b83e64e2be27f1e79b468444528a5",
+      "description": "Knn5 model accuracy when disagree."
+    },
+    {
+      "id": "five_shot_match_ci_lower",
+      "number_literal": "35.87",
+      "formatted_display": "35.87%",
+      "source_file": "backend/results/fewshot_v2.json",
+      "source_key": "final_test_numbers.held_out_match_ci[0]",
+      "source_sha256": "7bdf33c40650b1e76f137f47dbbff8dd0f41a3e749bf6e4b1063793874883d19",
+      "description": "Five shot match ci lower."
+    },
+    {
+      "id": "five_shot_match_ci_upper",
+      "number_literal": "37.07",
+      "formatted_display": "37.07%",
+      "source_file": "backend/results/fewshot_v2.json",
+      "source_key": "final_test_numbers.held_out_match_ci[1]",
+      "source_sha256": "7bdf33c40650b1e76f137f47dbbff8dd0f41a3e749bf6e4b1063793874883d19",
+      "description": "Five shot match ci upper."
+    },
+    {
+      "id": "baseline_predict_ms_median",
+      "number_literal": "135.95",
+      "formatted_display": "135.95 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "baseline_predict_ms.median",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Baseline predict ms median."
+    },
+    {
+      "id": "twenty_dishes_predict_ms_mean",
+      "number_literal": "157.27",
+      "formatted_display": "157.27 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "twenty_dishes_predict_ms.mean",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Twenty dishes predict ms mean."
+    },
+    {
+      "id": "matching_overhead_ms",
+      "number_literal": "21.03",
+      "formatted_display": "21.03 ms",
+      "source_file": "backend/results/speed_benchmark.json",
+      "source_key": "matching_overhead_ms",
+      "source_sha256": "9b4e0c3d519369595b8948d3d47140cc95ab7798c9bdafe090794075be52dff6",
+      "description": "Matching overhead ms."
     }
   ]
 }

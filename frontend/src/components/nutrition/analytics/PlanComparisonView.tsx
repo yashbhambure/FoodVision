@@ -3,14 +3,12 @@
 import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft,
-  Calendar,
   CheckCircle2,
   Clock,
   AlertCircle,
   HelpCircle,
   Sparkles,
   Info,
-  Scale,
   Flame,
   Activity,
   Layers,

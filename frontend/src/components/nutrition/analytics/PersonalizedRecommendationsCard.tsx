@@ -1,22 +1,16 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Sparkles,
   Utensils,
-  ArrowRight,
   ShieldCheck,
   RefreshCw,
   AlertCircle,
-  HelpCircle,
   ChevronRight,
   X,
-  Scale,
-  Check,
-  CheckCircle,
 } from 'lucide-react';
 import type {
-  PersonalizedFoodRecommendation,
   PersonalizedRecommendationsResponse,
   ContextualSubstitutionItem,
 } from '@/types';
@@ -63,9 +57,9 @@ export const PersonalizedRecommendationsCard: React.FC<PersonalizedRecommendatio
     }
   }, [limit, timezone, profileId]);
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     loadRecommendations();
-  }, [loadRecommendations]);
+  }), [loadRecommendations]);
 
   const handleOpenSubstitutions = async (foodId: string, foodName: string) => {
     setActiveSubDish({ id: foodId, name: foodName });

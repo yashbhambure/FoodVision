@@ -11,7 +11,6 @@ import {
   Plus,
   RotateCcw,
   ShieldAlert,
-  Sparkles,
   X,
 } from 'lucide-react';
 import type { DiscoverySearchParams } from '@/types/discovery';
@@ -141,7 +140,7 @@ export const DiscoveryAdvancedFilters: React.FC<DiscoveryAdvancedFiltersProps> =
                     onClick={() => onUpdateParams({ meal_type: isSelected ? undefined : type })}
                     className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-mono capitalize transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--accent-cyan)] text-black font-bold shadow-xs'
+                        ? 'bg-[var(--accent-cyan)] text-[var(--color-on-accent)] font-bold shadow-xs'
                         : 'border border-[var(--card-border)] bg-[var(--color-surface-2)] text-[var(--color-text-2)] hover:text-[var(--color-text)]'
                     }`}
                   >

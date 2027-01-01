@@ -219,11 +219,11 @@ class TestDesignTokens(unittest.TestCase):
         self.assertGreaterEqual(cr_meter, 3.0, f"Light meter fill vs track {cr_meter:.2f}:1 < 3.0:1")
 
     def test_08_strictly_two_radii_tokens(self):
-        """System must define strictly 8px control radius and 12px card radius."""
+        """System must define strictly 8px control radius and 15px card radius."""
         r_ctrl = self.dark_tokens.get("r-ctrl")
         r_card = self.dark_tokens.get("r-card")
         self.assertEqual(r_ctrl, "8px", "Control radius token must be strictly 8px")
-        self.assertEqual(r_card, "12px", "Card radius token must be strictly 12px")
+        self.assertEqual(r_card, "15px", "Card radius token must be strictly 15px")
 
     def test_09_strictly_seven_font_sizes(self):
         """System must define strictly seven font sizes: 12, 14, 16, 20, 28, 40, 56px."""

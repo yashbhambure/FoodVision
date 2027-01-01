@@ -15,7 +15,7 @@ export const DisclaimerBanner: React.FC<DisclaimerBannerProps> = ({
   isAcknowledged,
   onAcknowledged,
   className = '',
-  collapsible = true,
+
 }) => {
   const [acknowledged, setAcknowledged] = useState(isAcknowledged);
   const [loading, setLoading] = useState(false);
@@ -49,7 +49,7 @@ export const DisclaimerBanner: React.FC<DisclaimerBannerProps> = ({
       } ${className}`}
     >
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <div
             className={`mt-0.5 shrink-0 rounded-xl p-2 ${
               acknowledged
@@ -59,13 +59,13 @@ export const DisclaimerBanner: React.FC<DisclaimerBannerProps> = ({
           >
             {acknowledged ? <ShieldCheck className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
           </div>
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-sm text-[var(--color-text)]">
                 Scientific &amp; Nutritional Advisory
               </span>
               {acknowledged && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:text-emerald-300 whitespace-nowrap">
                   <CheckCircle2 className="w-3 h-3" /> Acknowledged
                 </span>
               )}

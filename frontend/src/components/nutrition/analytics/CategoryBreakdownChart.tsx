@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useHydrated } from '@/hooks/useHydrated';
+import React from 'react';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 import type { DailyAnalyticsResponse } from '@/types/nutrition';
 
@@ -36,11 +37,7 @@ export const CategoryBreakdownChart: React.FC<CategoryBreakdownChartProps> = ({
   dailyData,
   className = '',
 }) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useHydrated();
 
   // Aggregate category metrics across all days
   const categoryTotals: Record<'breakfast' | 'lunch' | 'snack' | 'dinner', { calories: number; count: number }> = {
@@ -64,7 +61,7 @@ export const CategoryBreakdownChart: React.FC<CategoryBreakdownChartProps> = ({
   });
 
   const totalWeeklyCalories = Object.values(categoryTotals).reduce((acc, curr) => acc + curr.calories, 0);
-  const totalMeals = Object.values(categoryTotals).reduce((acc, curr) => acc + curr.count, 0);
+
 
   const chartSlices: CategorySlice[] = (['breakfast', 'lunch', 'snack', 'dinner'] as const)
     .map((cat) => {

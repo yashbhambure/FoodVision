@@ -1,58 +1,106 @@
 @import "tailwindcss";
-@import '../index.css';
+@custom-variant dark (&:where(.dark, .dark *));
+@import '../index.css' layer(components);
 
-/* Apply Google Sans universally across the ENTIRE website — all elements, numbers, metrics, and text */
-:root {
-  --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+html, body, .font-mono, .mono, .technical, code, kbd, pre, samp, svg text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
-
-html,
-body,
-*,
-*::before,
-*::after,
-button,
-input,
-select,
-textarea,
-p,
-span,
-div,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-code,
-pre,
-kbd,
-samp,
-.font-mono,
-.app-mono,
-.badge-tag,
-[class*="font-mono"],
-[class*="app-mono"] {
-  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.neural-diagram { width: min(100%, 13rem); color: var(--color-text-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .neural-diagram path { stroke-dasharray: 16 38; animation: feature-flow 3s linear infinite; }
+  @keyframes feature-flow { to { stroke-dashoffset: -54; } }
+}
+.page-heading__section {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--color-text-accent);
+  font: 500 .7rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.page-heading__section svg { width: 1rem; height: 1rem; }
+.page-heading__section > span { display: inline-flex; }
+button, input, textarea, select { font-family: inherit; }
+button:enabled, select:enabled { cursor: pointer; }
+h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -.025em; }
+h1, h2, h3, h4, p, label, button, a { overflow-wrap: anywhere; }
+:is(input, select, textarea):focus-visible { outline-offset: 2px; }
+input::placeholder, textarea::placeholder { color: var(--color-text-3); }
+footer a:hover { color: var(--color-text-accent); }
+.fv-nav > a, #more-menu-button { white-space: nowrap; }
+.fv-nav > a[aria-current], #more-menu-button[aria-expanded="true"] {
+  color: var(--color-text-accent);
+  background-color: var(--accent-cyan-dim);
+}
+@media (min-width:64rem) and (max-width:72rem) {
+  .fv-nav > a > svg { display: none; }
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--color-bg);
   color: var(--color-text);
-  overflow-x: hidden;
 }
 
-#__next,
-main {
-  min-height: 100vh;
-  position: relative;
+.site-container {
+  width: 100%;
+  max-width: 90rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: var(--page-padding-x);
+}
+
+/* Give the long Discovery catalog a wider native page scrollbar. */
+html:has(.discovery-page) {
+  scrollbar-color: var(--color-text-3) var(--color-bg);
+}
+html:has(.discovery-page)::-webkit-scrollbar { width: 12px; }
+html:has(.discovery-page)::-webkit-scrollbar-thumb {
+  background: var(--color-text-3);
+  border: 2px solid var(--color-bg);
+  border-radius: 8px;
+}
+
+/* Keep both ends of tall dialogs reachable on short screens. */
+.fixed.inset-0[aria-modal="true"] {
+  align-items: safe center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.page-heading {
+  padding: .4rem 0 1.35rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.page-heading__row, .page-heading__intro { display: grid; gap: 1rem; }
+.page-heading__intro { min-width: 0; gap: .6rem; }
+.page-heading h1 {
+  font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.page-heading__intro > p {
+  max-width: 72ch;
+  color: var(--color-text-2);
+  font-size: clamp(.875rem, 1.1vw, .975rem);
+  line-height: 1.55;
+}
+.page-heading__actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+html.dark { color-scheme: dark; }
+html.light { color-scheme: light; }
+.page-heading__footer { margin-top: 1.25rem; padding: .3rem; background: var(--color-surface-1); border: 1px solid var(--color-line); border-radius: 1rem; }
+@media (min-width: 64rem) {
+  .page-heading__row:has(.page-heading__actions) {
+    grid-template-columns: minmax(0, 1fr) fit-content(46%);
+    align-items: center;
+    gap: 2rem;
+  }
+  .page-heading__actions { justify-content: flex-end; max-width: 42rem; }
 }
 
 /* -------------------------------------------------------------------------
@@ -85,6 +133,17 @@ main {
   html {
     scroll-behavior: smooth;
   }
+}
+.scanner-frame {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-accent) 46%, var(--color-line));
+  background: radial-gradient(ellipse at 50% 30%,var(--accent-cyan-dim), transparent 72%),var(--card-bg);
+}
+.scanner-frame .corner-bracket { display: none; }
+.scanner-frame:focus-within { border-color: var(--color-accent); }
+@media (width < 40rem) {
+  .page-heading__footer { padding: .85rem; }
+  .page-heading__actions > button:only-child { width: 100%; justify-content: center; }
 }
 
 

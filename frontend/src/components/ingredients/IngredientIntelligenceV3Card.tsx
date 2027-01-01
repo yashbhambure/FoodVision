@@ -1,8 +1,8 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Layers,
   Sparkles,
   Info,
   AlertTriangle,
@@ -13,7 +13,6 @@ import {
   Utensils,
   BookOpen,
   Eye,
-  Tag,
   ChevronDown,
   ChevronUp,
   ShieldAlert,
@@ -22,7 +21,6 @@ import type {
   IngredientAnalysisV3Response,
   IngredientItemV3,
   RecipeVariationV3,
-  DietaryCompliance,
 } from '@/types';
 import { analyzeIngredientsV3 } from '@/services/api';
 
@@ -37,7 +35,7 @@ type FilterTab = 'all' | 'visual' | 'recipe';
 
 export function IngredientIntelligenceV3Card({
   imageFile,
-  previewUrl,
+
   dishHint,
   className = '',
 }: IngredientIntelligenceV3CardProps) {
@@ -48,7 +46,7 @@ export function IngredientIntelligenceV3Card({
   // Filters & Controls
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
   const [includeRecipeReference, setIncludeRecipeReference] = useState<boolean>(true);
-  const [confidenceThreshold, setConfidenceThreshold] = useState<number>(0.15);
+  const confidenceThreshold = 0.15;
   const [selectedVariationId, setSelectedVariationId] = useState<string | null>(null);
   const [showVariations, setShowVariations] = useState<boolean>(false);
 
@@ -73,14 +71,19 @@ export function IngredientIntelligenceV3Card({
     }
   };
 
-  useEffect(() => {
+  // Only a new image triggers an automatic request. Control changes wait for Apply.
+  const analyzeNewImage = React.useEffectEvent((imageFile: File, dishHint?: string) => {
+    runAnalysis(imageFile, dishHint, confidenceThreshold, includeRecipeReference);
+  });
+
+  useEffect(() => scheduleRequest(() => {
     if (imageFile) {
-      runAnalysis(imageFile, dishHint, confidenceThreshold, includeRecipeReference);
+      analyzeNewImage(imageFile, dishHint);
     } else {
       setData(null);
       setErrorMessage(null);
     }
-  }, [imageFile, dishHint]);
+  }), [imageFile, dishHint]);
 
   const handleApplySettings = () => {
     if (imageFile) {
@@ -173,8 +176,8 @@ export function IngredientIntelligenceV3Card({
               <h3 className="text-sm font-semibold text-[var(--color-text-1)]">
                 Ingredient Intelligence & Recipe Understanding
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-                Phase 6D
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/30 whitespace-nowrap">
+                Visible &amp; Recipe
               </span>
             </div>
             <p className="text-xs text-[var(--color-text-3)] mt-0.5">

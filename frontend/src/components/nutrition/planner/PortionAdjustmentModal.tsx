@@ -1,7 +1,8 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Flame, Loader2, Scale, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Scale, X } from 'lucide-react';
 import type { DailyNutrientValues, MealPlanSlot } from '@/types/nutrition';
 import { calculatePortionNutrients, validatePortionInput } from '@/services/nutritionApi';
 
@@ -12,7 +13,10 @@ interface PortionAdjustmentModalProps {
   onPortionSaved: (slotId: string, newGrams: number, newNutrients: DailyNutrientValues) => void;
 }
 
-export const PortionAdjustmentModal: React.FC<PortionAdjustmentModalProps> = ({
+export const PortionAdjustmentModal: React.FC<PortionAdjustmentModalProps> = (props) =>
+  props.isOpen ? <PortionAdjustmentModalContent key={props.slot?.slot_id} {...props} /> : null;
+
+const PortionAdjustmentModalContent: React.FC<PortionAdjustmentModalProps> = ({
   isOpen,
   onClose,
   slot,
@@ -28,23 +32,16 @@ export const PortionAdjustmentModal: React.FC<PortionAdjustmentModalProps> = ({
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (slot?.dish) {
-      const g = String(Math.round(slot.dish.portion_weight_g));
-      setInputGrams(g);
-      setCalculatedNutrients(slot.dish.nutrients);
-      setErrorMsg(null);
-    }
-  }, [slot]);
 
   // Recalculate nutrients when input changes with debounce
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (!isOpen || !dish) return;
 
     const validation = validatePortionInput(inputGrams);
     if (!validation.valid || !validation.value) {
       setErrorMsg(validation.error || 'Invalid portion weight.');
       setCalculatedNutrients(null);
+      setCalculating(false);
       return;
     }
 
@@ -78,7 +75,7 @@ export const PortionAdjustmentModal: React.FC<PortionAdjustmentModalProps> = ({
       isMounted = false;
       clearTimeout(timer);
     };
-  }, [isOpen, dish, inputGrams]);
+  }), [isOpen, dish, inputGrams]);
 
   // Escape key
   useEffect(() => {
@@ -245,7 +242,7 @@ export const PortionAdjustmentModal: React.FC<PortionAdjustmentModalProps> = ({
             type="button"
             disabled={!calculatedNutrients || calculating}
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Apply Adjusted Serving</span>

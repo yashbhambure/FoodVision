@@ -1,5 +1,6 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   ShieldCheck,
@@ -13,6 +14,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import Link from 'next/link';
+import { PageHeader } from '@/components/common/PageHeader';
 import { DataInventoryCard } from './DataInventoryCard';
 import { ExportDataCard } from './ExportDataCard';
 import { ResetNutritionProfileDialog } from './ResetNutritionProfileDialog';
@@ -55,9 +57,9 @@ export const PrivacySettingsView: React.FC = () => {
     }
   }, []);
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     loadInventory();
-  }, [loadInventory]);
+  }), [loadInventory]);
 
   const handleResetProfileConfirm = async () => {
     setIsResetting(true);
@@ -125,7 +127,7 @@ export const PrivacySettingsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-12">
+    <div className="space-y-6">
       {/* Navigation Breadcrumb */}
       <div className="flex items-center gap-2 text-xs font-mono text-[var(--color-text-3)]">
         <Link
@@ -140,32 +142,17 @@ export const PrivacySettingsView: React.FC = () => {
       </div>
 
       {/* Main Header */}
-      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
-        <div className="corner-bracket corner-tl" />
-        <div className="corner-bracket corner-tr" />
-        <div className="corner-bracket corner-bl" />
-        <div className="corner-bracket corner-br" />
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="badge-tag badge-cyan">LOCAL DATA GOVERNANCE</span>
-              <span className="badge-tag badge-purple">RFC 4180 / JSON EXPORT</span>
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)]">
-              Privacy, Data Portability & Deletion
-            </h1>
-            <p className="mt-1 text-xs text-[var(--color-text-2)] max-w-xl">
-              Inspect your stored nutrition data inventory, export full snapshots or tabular spreadsheets, reset profile configurations, or permanently purge personal records.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-cyan)] bg-cyan-500/10 border border-cyan-500/20 px-3.5 py-2 rounded-xl self-start sm:self-auto">
-            <Lock className="h-4 w-4" />
-            <span>LOCAL-FIRST SQLITE</span>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title="Privacy & data"
+        description="Review what is stored locally, export a copy, or manage your nutrition profile and records."
+        icon={<ShieldCheck className="w-5 h-5" />}
+        badges={
+          <span className="badge-tag badge-cyan inline-flex items-center gap-1.5">
+            <Lock className="h-3 w-3" />
+            <span>Local-first SQLite</span>
+          </span>
+        }
+      />
 
       {/* Feedback Banner */}
       {feedbackMessage && (

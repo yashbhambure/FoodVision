@@ -1,7 +1,8 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Flame, Loader2, Scale, Utensils, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Scale, Utensils, X } from 'lucide-react';
 import type { MealCategory, PortionCalculationResultItem } from '@/types/nutrition';
 import { calculatePortionNutrients, logMeal, validatePortionInput } from '@/services/nutritionApi';
 import { fetchDiscoveryCatalog } from '@/services/discoveryApi';
@@ -51,7 +52,7 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Load complete catalog options from backend
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (!isOpen) return;
     let isMounted = true;
     setLoadingDishes(true);
@@ -68,9 +69,9 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
             reference_portion_g: it.serving_assumptions?.portion_weight_g || 150,
           }));
           setDishes(mapped);
-          if (!mapped.some((d) => d.food_id === selectedFoodId)) {
-            setSelectedFoodId(mapped[0].food_id);
-          }
+          setSelectedFoodId((current) =>
+            mapped.some((d) => d.food_id === current) ? current : mapped[0].food_id
+          );
         }
       })
       .catch(() => {
@@ -83,15 +84,16 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
     return () => {
       isMounted = false;
     };
-  }, [isOpen]);
+  }), [isOpen]);
 
   // Dynamically calculate nutrients when food or portion changes
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (!isOpen || !selectedFoodId) return;
 
     const validation = validatePortionInput(portionGrams);
     if (!validation.valid || !validation.value) {
       setPreviewNutrients(null);
+      setCalculating(false);
       return;
     }
 
@@ -120,7 +122,7 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
       isMounted = false;
       clearTimeout(timer);
     };
-  }, [isOpen, selectedFoodId, portionGrams]);
+  }), [isOpen, selectedFoodId, portionGrams]);
 
   // Close on Escape key
   useEffect(() => {
@@ -133,6 +135,8 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
+
+  const selectedDish = dishes.find((dish) => dish.food_id === selectedFoodId);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -209,22 +213,28 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
             </label>
             <select
               id="dish-select"
+              aria-describedby={selectedDish ? 'dish-details' : undefined}
               value={selectedFoodId}
               onChange={(e) => setSelectedFoodId(e.target.value)}
-              className="w-full rounded-xl border border-[var(--color-ctrl-border,#667794)] bg-[var(--color-surface-2)] px-3.5 py-2.5 text-sm text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-hidden"
+              className="w-full text-ellipsis rounded-xl border border-[var(--color-ctrl-border,#667794)] bg-[var(--color-surface-2)] px-3.5 py-2.5 text-sm text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-hidden"
             >
               {dishes.map((dish) => (
                 <option key={dish.food_id} value={dish.food_id}>
-                  {dish.name} ({dish.cuisine} · {dish.category})
+                  {dish.name}
                 </option>
               ))}
             </select>
+            {selectedDish && (
+              <p id="dish-details" className="text-xs capitalize [overflow-wrap:anywhere] text-[var(--color-text-3)]">
+                {selectedDish.cuisine.replace(/_/g, ' ')} · {selectedDish.category.replace(/_/g, ' ')}
+              </p>
+            )}
           </div>
 
           {/* Meal Category */}
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-[var(--color-text-2)]">Meal Slot</label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {(['breakfast', 'lunch', 'snack', 'dinner'] as MealCategory[]).map((cat) => (
                 <button
                   type="button"
@@ -244,7 +254,7 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
 
           {/* Portion Weight Input */}
           <div className="space-y-1.5">
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap justify-between items-center gap-x-2">
               <label htmlFor="portion-input" className="text-xs font-semibold text-[var(--color-text-2)] flex items-center gap-1">
                 <Scale className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Portion Weight (Grams)</span>
@@ -277,7 +287,7 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
             </div>
 
             {previewNutrients ? (
-              <div className="grid grid-cols-4 gap-2 text-center pt-1">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center pt-1">
                 <div className="rounded-lg bg-[var(--color-surface-1)] p-2">
                   <span className="text-[10px] text-[var(--color-text-3)] block font-mono">Calories</span>
                   <span className="text-sm font-bold font-mono text-amber-400">
@@ -336,7 +346,7 @@ export const LogMealModal: React.FC<LogMealModalProps> = ({
             <button
               type="submit"
               disabled={submitting || !previewNutrients}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all disabled:opacity-50 cursor-pointer"
             >
               {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
               <span>{submitting ? 'Recording...' : 'Record Meal'}</span>

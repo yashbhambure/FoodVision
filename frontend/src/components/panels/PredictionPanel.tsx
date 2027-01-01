@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   Flame,
   ShieldAlert,
-  BarChart2,
   Sparkles,
   Info,
   AlertTriangle,
@@ -13,6 +12,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import type { PredictionResponse } from '@/types';
+import { NeuralDiagram } from '../common/NeuralDiagram';
 import { PatternExplainer } from '../explainer/PatternExplainer';
 
 
@@ -70,7 +70,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
         <h4 className="mt-4 text-base font-semibold text-[var(--color-text)] tracking-wider font-mono">
 
-          FORWARD PASS IN PROGRESS
+          Analyzing your photo
 
         </h4>
 
@@ -100,7 +100,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
         </div>
 
-        <h4 className="text-base font-semibold text-rose-400 font-mono">DIAGNOSTIC ALERT</h4>
+        <h4 className="text-base font-semibold text-rose-400 font-mono">Analysis unavailable</h4>
 
         <p className="mt-2 text-xs text-[var(--color-text-2)] max-w-sm">{error}</p>
 
@@ -119,53 +119,25 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
       <div className="flex flex-col gap-5 h-full justify-between">
         <div className="app-panel p-5 sm:p-6 flex-1 flex flex-col items-center justify-center min-h-[350px] sm:min-h-[360px] text-center relative overflow-hidden">
 
-          <div className="corner-bracket corner-tl" />
-
-          <div className="corner-bracket corner-tr" />
-
-          <div className="corner-bracket corner-bl" />
-
-          <div className="corner-bracket corner-br" />
-
-
-
-          <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--color-surface-2)] text-[var(--color-text-3)] mb-4 border border-[var(--color-line)] shadow-[0_0_25px_rgba(0,240,255,0.12)]">
-
-            <span className="absolute inset-0 rounded-2xl border border-[var(--accent-cyan)]/30 animate-ping opacity-25" />
-
-            <BarChart2 className="h-9 w-9 text-[var(--accent-cyan)] animate-pulse" />
-
-          </div>
-
-
-
-          <div className="flex items-center gap-2 mb-2">
-
-            <span className="badge-tag badge-cyan">DIAGNOSTICS STANDBY</span>
-
-            <span className="badge-tag badge-purple">ENGINE ARMED</span>
-
-          </div>
-
-
-
+          <NeuralDiagram />
+          <div className="technical mt-6 mb-2 text-xs uppercase tracking-widest text-[var(--color-text-accent)]">Model output</div>
           <h3 className="text-xl font-semibold text-[var(--color-text)] tracking-tight">
 
-            Awaiting Specimen Acquisition
+            Waiting for a photo
 
           </h3>
 
-          <p className="mt-2 text-xs text-[var(--color-text-2)] max-w-md mx-auto leading-relaxed">
+          <p className="mt-2 text-sm text-[var(--color-text-2)] max-w-sm mx-auto leading-relaxed">
 
-            Select any dish preset on the left or upload a food photo to inspect prediction probabilities, reliability information, and nutritional estimates.
+            Choose a sample or add a photo to see predicted dishes, confidence scores, and nutrition estimates here.
 
           </p>
 
 
 
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full max-w-lg text-xs">
+          <div className="mt-6 grid grid-cols-2 xl:grid-cols-4 gap-2.5 w-full max-w-lg text-xs">
 
-            <div className="rounded-xl bg-[var(--color-surface-1)] p-3 border border-[var(--color-line)] text-center">
+            <div className="rounded-xl bg-[var(--color-surface-2)] py-3 px-1 text-center">
 
               <span className="text-xs text-[var(--color-text-3)] font-medium block">BACKBONE</span>
 
@@ -173,7 +145,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
             </div>
 
-            <div className="rounded-xl bg-[var(--color-surface-1)] p-3 border border-[var(--color-line)] text-center">
+            <div className="rounded-xl bg-[var(--color-surface-2)] py-3 px-1 text-center">
 
               <span className="text-xs text-[var(--color-text-3)] font-medium block">COVERAGE</span>
 
@@ -181,7 +153,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
             </div>
 
-            <div className="rounded-xl bg-[var(--color-surface-1)] p-3 border border-[var(--color-line)] text-center">
+            <div className="rounded-xl bg-[var(--color-surface-2)] py-3 px-1 text-center">
 
               <span className="text-xs text-[var(--color-text-3)] font-medium block">GUARDRAIL</span>
 
@@ -189,11 +161,11 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
             </div>
 
-            <div className="rounded-xl bg-[var(--color-surface-1)] p-3 border border-[var(--color-line)] text-center">
+            <div className="rounded-xl bg-[var(--color-surface-2)] py-3 px-1 text-center">
 
               <span className="text-xs text-[var(--color-text-3)] font-medium block">TOP-1 ACC</span>
 
-              <span className="font-semibold text-[var(--accent-emerald)] mt-0.5 block">89.77%</span>
+              <span className="font-semibold text-[var(--accent-emerald)] mt-0.5 block">89.76%</span>
 
             </div>
 
@@ -240,7 +212,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
           <div className="flex items-center gap-2">
 
-            <span className="badge-tag badge-cyan">SPECIMEN CLASSIFIED</span>
+            <span className="badge-tag badge-cyan">Classification</span>
 
             <span className="text-xs font-mono text-[var(--color-text-3)]">
 
@@ -501,7 +473,7 @@ export const PredictionPanel: React.FC<PredictionPanelProps> = ({
 
                       ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)]'
 
-                      : 'bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] shadow-[0_0_12px_rgba(0,240,255,0.4)]'
+                      : 'bg-[var(--color-accent)] shadow-[0_0_12px_rgba(0,240,255,0.4)]'
 
                   }`}
 

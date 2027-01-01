@@ -17,6 +17,7 @@ import {
   Utensils,
   X,
 } from 'lucide-react';
+import { PageHeader } from '@/components/common/PageHeader';
 import {
   addExamplesToDish,
   deleteDish,
@@ -49,21 +50,18 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // Recipe modals state
-  const [viewingRecipeDish, setViewingRecipeDish] = useState<TaughtDishItem | null>(null);
+  const [linkedDishId] = useState(() => {
+    if (typeof window === 'undefined') return null;
+    const params = new URLSearchParams(window.location.search);
+    return params.get('viewRecipe') || params.get('dishId');
+  });
+  const [chosenDish, setViewingRecipeDish] = useState<TaughtDishItem | null>();
   const [editingRecipeDish, setEditingRecipeDish] = useState<TaughtDishItem | null>(null);
 
-  // Deep-link check: e.g. /dishes?viewRecipe=dish_id from PredictionPanel
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const targetId = params.get('viewRecipe') || params.get('dishId');
-    if (targetId && dishes.length > 0) {
-      const found = dishes.find((d) => d.id === targetId);
-      if (found) {
-        setViewingRecipeDish(found);
-      }
-    }
-  }, [dishes]);
+  // Resolve a deep link when the catalog arrives. Closing it overrides the link.
+  const viewingRecipeDish = chosenDish === undefined
+    ? dishes.find((dish) => dish.id === linkedDishId) ?? null
+    : chosenDish;
 
   // Edit modal state
   const [editingDish, setEditingDish] = useState<TaughtDishItem | null>(null);
@@ -255,41 +253,30 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
   };
 
   return (
-    <div className="space-y-8">
-      {/* Top Header & Export/Import Controls Panel */}
-      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
-        <div className="corner-bracket corner-tl" />
-        <div className="corner-bracket corner-tr" />
-        <div className="corner-bracket corner-bl" />
-        <div className="corner-bracket corner-br" />
-
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-4 mb-6">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="badge-tag badge-cyan">FEW-SHOT PROTOTYPES</span>
-              <span className="badge-tag badge-purple">MAX 20 DISHES</span>
-            </div>
-            <h1 className="text-2xl font-semibold text-[var(--color-text)] tracking-tight mt-1.5">
-              My Dishes
-            </h1>
-            <p className="text-xs text-[var(--color-text-2)] mt-0.5">
-              Teach FoodVision custom or regional dishes by uploading reference photos.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5 self-start lg:self-auto">
+    <div className="space-y-6">
+      <PageHeader
+        title="My Dishes"
+        description="Add reference photos so FoodVision can recognize your own dishes."
+        icon={<ChefHat className="w-5 h-5" />}
+        badges={
+          <>
+            <span className="badge-tag badge-purple">Up to 20 dishes</span>
+          </>
+        }
+        actions={
+          <>
             <button
               type="button"
               onClick={handleExport}
               disabled={dishes.length === 0}
-              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs font-mono font-medium text-[var(--color-text)] hover:border-[var(--accent-cyan)] transition-all flex items-center gap-2 disabled:opacity-40"
+              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] hover:border-[var(--accent-cyan)] transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer whitespace-nowrap"
             >
-              <Download className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+              <Download className="h-3.5 w-3.5 text-[var(--color-text-accent)]" />
               <span>Export JSON</span>
             </button>
 
-            <label className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs font-mono font-medium text-[var(--color-text)] hover:border-[var(--accent-purple)] transition-all flex items-center gap-2 cursor-pointer">
-              <FileUp className="h-3.5 w-3.5 text-[var(--accent-purple)]" />
+            <label className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] hover:border-[var(--accent-purple)] transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap">
+              <FileUp className="h-3.5 w-3.5 text-[var(--color-accent)]" />
               <span>Import JSON</span>
               <input
                 type="file"
@@ -298,9 +285,12 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
                 className="hidden"
               />
             </label>
-          </div>
-        </div>
+          </>
+        }
+      />
 
+      {/* Teaching Form Panel */}
+      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
         {/* Status Message */}
         {statusMessage && (
           <div
@@ -409,7 +399,7 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
               In the leave-one-class-out benchmark (30 held-out classes, val_ref support, test queries),
               measured match rate reaches 17.9% at 5 photos and 24.4% at 10 photos (1 photo yields 5.2%, 3 photos yield 12.0%).
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-center">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.25rem),1fr))] sm:grid-cols-4 gap-3 pt-1 text-center">
               <div className="p-3 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)]">
                 <span className="text-xs text-[var(--color-text-3)] block">1 Photo</span>
                 <span className="font-semibold text-amber-400 block mt-1">5.2% Match</span>
@@ -483,7 +473,7 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || dishes.length >= 20 || !dishName.trim() || selectedFiles.length === 0}
-              className="w-full sm:w-auto min-h-[44px] min-w-[44px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] text-black font-mono font-semibold text-xs hover:opacity-95 transition-all flex items-center justify-center gap-2 disabled:opacity-40 shadow-md"
+              className="w-full sm:w-auto min-h-[44px] min-w-[44px] px-6 py-2.5 rounded-xl bg-[var(--color-accent)] text-[var(--color-on-accent)] font-mono font-semibold text-xs hover:opacity-95 transition-all flex items-center justify-center gap-2 disabled:opacity-40 shadow-md"
             >
               {isSubmitting ? (
                 <>
@@ -759,7 +749,7 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
               <button
                 type="button"
                 onClick={handleSaveEdit}
-                className="min-h-[44px] px-5 py-2 rounded-xl bg-[var(--accent-cyan)] text-black font-mono font-semibold text-xs shadow-md hover:bg-[var(--accent-cyan)]/90 transition-all"
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[var(--accent-cyan)] text-[var(--color-on-accent)] font-mono font-semibold text-xs shadow-md hover:bg-[var(--accent-cyan)]/90 transition-all"
               >
                 Save Changes
               </button>
@@ -848,7 +838,7 @@ export const DishesPanel: React.FC<DishesPanelProps> = ({
                 type="button"
                 onClick={handleAddExamplesSubmit}
                 disabled={isSubmitting || extraFiles.length === 0}
-                className="min-h-[44px] px-5 py-2 rounded-xl bg-[var(--accent-cyan)] text-black font-mono font-semibold text-xs shadow-md hover:bg-[var(--accent-cyan)]/90 disabled:opacity-40 transition-all"
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[var(--accent-cyan)] text-[var(--color-on-accent)] font-mono font-semibold text-xs shadow-md hover:bg-[var(--accent-cyan)]/90 disabled:opacity-40 transition-all"
               >
                 {isSubmitting ? 'Computing...' : 'Update Prototype'}
               </button>

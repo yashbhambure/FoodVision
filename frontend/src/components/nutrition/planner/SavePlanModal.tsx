@@ -12,22 +12,19 @@ interface SavePlanModalProps {
   onPlanSaved: (savedMeta: SavedPlanMetadata) => void;
 }
 
-export const SavePlanModal: React.FC<SavePlanModalProps> = ({
+export const SavePlanModal: React.FC<SavePlanModalProps> = (props) =>
+  props.isOpen ? <SavePlanModalContent key={props.plan?.plan_id} {...props} /> : null;
+
+const SavePlanModalContent: React.FC<SavePlanModalProps> = ({
   isOpen,
   onClose,
   plan,
   onPlanSaved,
 }) => {
-  const [planName, setPlanName] = useState('');
+  const [planName, setPlanName] = useState(plan?.plan_name || 'My Personalized Meal Plan');
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (plan) {
-      setPlanName(plan.plan_name || 'My Personalized Meal Plan');
-      setErrorMsg(null);
-    }
-  }, [plan, isOpen]);
 
   // Escape key handler
   useEffect(() => {

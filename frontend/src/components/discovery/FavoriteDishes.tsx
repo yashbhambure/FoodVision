@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Heart, Trash2, Utensils } from 'lucide-react';
+import { useHydrated } from '@/hooks/useHydrated';
+import React, { useState } from 'react';
+import { Heart, Trash2 } from 'lucide-react';
 import type { DiscoveryCatalogItem } from '@/types/discovery';
 import { getFavoriteDishes, toggleFavoriteDish } from '@/services/discoveryPreferences';
 import { DiscoveryFoodCard } from './DiscoveryFoodCard';
@@ -17,18 +18,15 @@ export const FavoriteDishes: React.FC<FavoriteDishesProps> = ({
   onSelectDish,
   className = '',
 }) => {
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
-
-  useEffect(() => {
-    setFavoriteIds(getFavoriteDishes());
-  }, []);
+  const hydrated = useHydrated();
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(getFavoriteDishes);
 
   const favoriteDishes = React.useMemo(() => {
     if (!catalogItems || favoriteIds.length === 0) return [];
     return catalogItems.filter((dish) => favoriteIds.includes(dish.dish_id));
   }, [catalogItems, favoriteIds]);
 
-  if (favoriteDishes.length === 0) {
+  if (!hydrated || favoriteDishes.length === 0) {
     return null;
   }
 

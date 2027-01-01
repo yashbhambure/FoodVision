@@ -50,7 +50,7 @@ export const SubstitutionResults: React.FC<SubstitutionResultsProps> = ({
             EVALUATING NUTRITIONAL SUBSTITUTION CANDIDATES
           </h4>
           <p className="text-xs text-[var(--color-text-3)] font-mono max-w-md mx-auto">
-            Applying Stage 1 hard dietary filters, macro Euclidean distance, culinary role compatibility, and active wellness goals...
+            Checking your dietary requirements, nutrition similarity, meal fit, and selected nutrition goals...
           </p>
         </div>
       </div>
@@ -139,38 +139,37 @@ export const SubstitutionResults: React.FC<SubstitutionResultsProps> = ({
       )}
 
       {/* Results Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)]">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h4 className="text-sm font-semibold text-[var(--color-text)]">
-              Substitutions for {base_display_name}
-            </h4>
-            <span className="badge-tag badge-cyan font-mono text-[10px]">
-              {ranked_candidates_count} RANKED ALTERNATIVE{ranked_candidates_count === 1 ? '' : 'S'}
+      <div className="flex flex-col gap-2 border-b border-[var(--color-line)] pb-3.5">
+        <div className="flex items-center gap-2 flex-wrap">
+          <h3 className="text-base font-semibold text-[var(--color-text)]">
+            Alternatives for {base_display_name}
+          </h3>
+          <span className="badge-tag badge-cyan">
+            {ranked_candidates_count} ranked {ranked_candidates_count === 1 ? 'alternative' : 'alternatives'}
+          </span>
+          {data.source_type !== 'verified_catalog' && (
+            <span className="badge-tag badge-amber">
+              {data.source_type === 'custom_recipe' ? 'Custom recipe' : 'Provisional match'}
             </span>
-            {data.source_type !== 'verified_catalog' && (
-              <span className="badge-tag badge-amber font-mono text-[10px]">
-                {data.source_type === 'custom_recipe' ? 'CUSTOM RECIPE' : 'PROVISIONAL MATCH'}
-              </span>
-            )}
-            {unevaluable_candidates_count > 0 && (
-              <span className="badge-tag badge-purple font-mono text-[10px]">
-                {unevaluable_candidates_count} UNEVALUABLE
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-[var(--color-text-3)] font-mono mt-0.5">
-            Evaluated {total_candidates_evaluated} reference dishes · {eligible_candidates_count} satisfied Stage 1 hard eligibility filters.
-          </p>
+          )}
+          {unevaluable_candidates_count > 0 && (
+            <span className="badge-tag badge-purple">
+              {unevaluable_candidates_count} missing goal data
+            </span>
+          )}
         </div>
+        <p className="text-xs sm:text-sm text-[var(--color-text-2)] leading-relaxed">
+          Checked {total_candidates_evaluated} reference dishes · {eligible_candidates_count} met your dietary requirements.
+          {' '}Match score blends nutrition match (30%), meal fit (25%), nutrition goals (30%), and your preferences (15%).
+        </p>
       </div>
 
       {/* Ranked Candidates Section */}
       {ranked_candidates_count > 0 && (
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--color-text-2)] uppercase tracking-wider">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
-            <span>Ranked Recommendations (Composite Score Descending)</span>
+          <div className="flex items-center gap-2 text-xs font-semibold text-[var(--color-text-2)] uppercase tracking-wider">
+            <Sparkles className="h-3.5 w-3.5 text-[var(--color-text-accent)]" />
+            <span>Ranked alternatives (highest match first)</span>
           </div>
 
           <div className="space-y-4">
@@ -189,13 +188,13 @@ export const SubstitutionResults: React.FC<SubstitutionResultsProps> = ({
       {/* Unevaluable Candidates Section (Visually Separated) */}
       {unevaluable_candidates && unevaluable_candidates.length > 0 && (
         <div className="space-y-4 pt-4 border-t border-[var(--color-line)]">
-          <div className="p-4 rounded-xl bg-purple-500/5 border border-purple-500/25 space-y-2">
-            <div className="flex items-center gap-2 text-purple-300 font-mono text-xs font-semibold">
+          <div className="p-4 rounded-xl bg-indigo-500/8 border border-indigo-500/25 space-y-1.5">
+            <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold">
               <CircleAlert className="h-4 w-4 shrink-0" />
-              <span>CANDIDATES WITH UNEVALUABLE ACTIVE WELLNESS GOALS ({unevaluable_candidates.length})</span>
+              <span>Alternatives missing required goal data ({unevaluable_candidates.length})</span>
             </div>
-            <p className="text-xs text-[var(--color-text-2)] leading-relaxed">
-              These reference dishes satisfy all Stage 1 dietary restrictions and exclusions, but cannot receive a composite score because one or more active wellness goals lack necessary assay data (e.g. evaluating high-protein density on a zero-calorie food). To maintain scientific integrity, FoodVision AI never fabricates scores or substitutes zero for missing values.
+            <p className="text-xs sm:text-sm text-[var(--color-text-2)] leading-relaxed">
+              These dishes meet all of your dietary requirements and exclusions, but cannot receive a match score because one or more selected nutrition goals lack verified measurements (for example, protein-per-calorie on a zero-calorie food). Missing values are never replaced with zero.
             </p>
           </div>
 
@@ -215,8 +214,8 @@ export const SubstitutionResults: React.FC<SubstitutionResultsProps> = ({
       {/* Scientific & Clinical Disclaimer */}
       {disclaimer && (
         <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] flex items-start gap-2.5">
-          <Info className="h-4 w-4 text-[var(--accent-cyan)] shrink-0 mt-0.5" />
-          <p className="text-xs text-[var(--color-text-3)] leading-relaxed font-mono">
+          <Info className="h-4 w-4 text-[var(--color-text-accent)] shrink-0 mt-0.5" />
+          <p className="text-xs sm:text-sm text-[var(--color-text-2)] leading-relaxed">
             {disclaimer}
           </p>
         </div>

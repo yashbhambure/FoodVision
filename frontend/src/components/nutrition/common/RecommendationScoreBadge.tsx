@@ -22,7 +22,7 @@ export const RecommendationScoreBadge: React.FC<RecommendationScoreBadgeProps> =
   varietyPenalty,
   reasons = [],
   className = '',
-  showBreakdown = false,
+
 }) => {
   const [expanded, setExpanded] = useState(false);
 

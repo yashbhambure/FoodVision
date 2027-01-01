@@ -3,6 +3,7 @@
 import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeftRight } from 'lucide-react';
+import { PageHeader } from '@/components/common/PageHeader';
 import { SubstitutionDashboard } from '@/components/substitution/SubstitutionDashboard';
 
 function SubstitutionsContent() {
@@ -12,21 +13,16 @@ function SubstitutionsContent() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-5">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-text)]">
-              Food Substitutions &amp; Nutritional Intelligence
-            </h1>
-            <span className="badge-tag badge-cyan font-mono text-xs">
-              PHASE 3 CERTIFIED
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm text-[var(--color-text-2)] mt-1 max-w-2xl">
-            Discover data-driven food alternatives based on verified USDA FoodData Central nutritional assays, dietary restriction filters, macro similarity, and personalized wellness goals.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Food substitutions"
+        description="Compare alternatives by calories, protein, and the dietary requirements you choose."
+        icon={<ArrowLeftRight className="w-5 h-5" />}
+        badges={
+          <span className="badge-tag badge-cyan">
+            USDA Reference Data
+          </span>
+        }
+      />
 
       {/* Main Substitution Dashboard Container */}
       <SubstitutionDashboard

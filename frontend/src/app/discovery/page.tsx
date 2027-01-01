@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import { scheduleRequest } from '@/services/scheduleRequest';
+import React, { useEffect, useState, useCallback } from 'react';
 import type {
   DiscoveryCatalogItem,
   DiscoveryHealthResponse,
@@ -93,9 +94,9 @@ export default function DiscoveryPage() {
     }
   }, []);
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     loadGalleryCatalog(galleryPage);
-  }, [galleryPage, loadGalleryCatalog]);
+  }), [galleryPage, loadGalleryCatalog]);
 
   // Execute full-catalog search and filtering
   const executeSearch = useCallback(async (params: DiscoverySearchParams) => {
@@ -111,11 +112,11 @@ export default function DiscoveryPage() {
     }
   }, []);
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (activeTab === 'explorer') {
       executeSearch(searchParams);
     }
-  }, [activeTab, searchParams, executeSearch]);
+  }), [activeTab, searchParams, executeSearch]);
 
   const handleUpdateSearchParams = (updates: Partial<DiscoverySearchParams>) => {
     setSearchParams((prev) => ({
@@ -161,8 +162,8 @@ export default function DiscoveryPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--color-bg)] pb-16">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-8 py-6 sm:py-8 space-y-8">
+    <>
+      <div className="discovery-page space-y-6">
         {/* Hero Section */}
         <DiscoveryHero
           activeTab={activeTab}
@@ -260,10 +261,12 @@ export default function DiscoveryPage() {
       </div>
 
       {/* Dish Detail Modal Dialog */}
-      <DishDetailModal
-        dishOrId={activeDish}
-        onClose={() => setActiveDish(null)}
-      />
+      {activeDish && (
+        <DishDetailModal
+          dishOrId={activeDish}
+          onClose={() => setActiveDish(null)}
+        />
+      )}
 
       {/* Personalization Preferences Modal */}
       <PersonalizationPanel
@@ -271,6 +274,6 @@ export default function DiscoveryPage() {
         onClose={() => setIsPersonalizationOpen(false)}
         onPreferencesUpdated={(newPrefs) => setPreferences(newPrefs)}
       />
-    </main>
+    </>
   );
 }

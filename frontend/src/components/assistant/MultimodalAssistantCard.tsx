@@ -103,7 +103,14 @@ export const MultimodalAssistantCard: React.FC<MultimodalAssistantCardProps> = (
   prediction,
   className = '',
 }) => {
-  const [messages, setMessages] = useState<MessageItem[]>([]);
+  const [messages, setMessages] = useState<MessageItem[]>(() => [{
+    id: 'msg_welcome',
+    role: 'assistant',
+    content: prediction?.predicted_class
+      ? `I identified this dish as **${prediction.predicted_class}** (${prediction.confidence_percentage} confidence). Ask me about ingredients, nutrition or portions.`
+      : 'Ask me about a food photo, nutrition estimates or ingredients.',
+    timestamp: Date.now(),
+  }]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -130,24 +137,6 @@ export const MultimodalAssistantCard: React.FC<MultimodalAssistantCardProps> = (
       .catch(() => {});
   }, []);
 
-  // Set initial welcome message when loaded
-  useEffect(() => {
-    if (messages.length === 0) {
-      const initialReply = prediction?.predicted_class
-        ? `Hello! I have analyzed this dish as **${prediction.predicted_class}** (${prediction.confidence_percentage} confidence). How can I assist you with its nutrition, ingredients, or portion estimation?`
-        : 'Hello! I am your FoodVision Assistant. You can ask me questions about your food photos, nutrition estimates, ingredients, or culinary dietary attributes.';
-
-      setMessages([
-        {
-          id: 'msg_welcome',
-          role: 'assistant',
-          content: initialReply,
-          timestamp: Date.now(),
-        },
-      ]);
-    }
-  }, [prediction, messages.length]);
-
   // Build context payload from current props
   const buildCurrentContext = useCallback((): AssistantContextInput => {
     const ctx: AssistantContextInput = {};
@@ -170,7 +159,7 @@ export const MultimodalAssistantCard: React.FC<MultimodalAssistantCardProps> = (
   }, [prediction]);
 
   // Handle sending a message
-  const handleSendMessage = async (textToSend?: string) => {
+  const handleSendMessage = useCallback(async (textToSend?: string) => {
     const query = (textToSend || inputText).trim();
     if (!query || isLoading) return;
 
@@ -219,7 +208,7 @@ export const MultimodalAssistantCard: React.FC<MultimodalAssistantCardProps> = (
       setIsLoading(false);
       inputRef.current?.focus();
     }
-  };
+  }, [inputText, isLoading, buildCurrentContext, conversationId, includeUserContext, imageFile]);
 
   // Handle conversation reset
   const handleResetConversation = async () => {
@@ -269,8 +258,8 @@ export const MultimodalAssistantCard: React.FC<MultimodalAssistantCardProps> = (
                   : 'LOCAL GROUNDED'}
               </span>
             </div>
-            <p className="text-xs text-[var(--color-text-3)]">
-              Phase 6E • Context-aware multimodal explanations & nutrition insights
+            <p className="text-xs sm:text-sm text-[var(--color-text-2)]">
+              Context-aware multimodal explanations &amp; nutrition insights
             </p>
           </div>
         </div>
@@ -455,7 +444,7 @@ export const MultimodalAssistantCard: React.FC<MultimodalAssistantCardProps> = (
           onChange={(e) => setInputText(e.target.value)}
           placeholder="Ask about calories, ingredients, portion, or uncertainty..."
           disabled={isLoading}
-          className="flex-1 bg-[var(--color-surface-1)] text-[var(--color-text-1)] placeholder-[var(--color-text-3)] text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-brand)] transition-colors disabled:opacity-60"
+          className="min-w-0 flex-1 bg-[var(--color-surface-1)] text-[var(--color-text-1)] placeholder-[var(--color-text-3)] text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-[var(--color-border)] focus:outline-none focus:border-[var(--color-brand)] transition-colors disabled:opacity-60"
         />
         <button
           type="submit"

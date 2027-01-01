@@ -7,7 +7,6 @@ import {
   Lock,
   RefreshCw,
   Scale,
-  Sparkles,
   Unlock,
   Utensils,
 } from 'lucide-react';

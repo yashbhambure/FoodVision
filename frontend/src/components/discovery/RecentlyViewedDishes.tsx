@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useHydrated } from '@/hooks/useHydrated';
+import React from 'react';
 import { History } from 'lucide-react';
 import type { DiscoveryCatalogItem } from '@/types/discovery';
 import { getRecentlyViewedDishes } from '@/services/discoveryPreferences';
@@ -17,11 +18,8 @@ export const RecentlyViewedDishes: React.FC<RecentlyViewedDishesProps> = ({
   onSelectDish,
   className = '',
 }) => {
-  const [viewedIds, setViewedIds] = useState<string[]>([]);
-
-  useEffect(() => {
-    setViewedIds(getRecentlyViewedDishes());
-  }, []);
+  const hydrated = useHydrated();
+  const viewedIds = React.useMemo(() => hydrated ? getRecentlyViewedDishes() : [], [hydrated]);
 
   const viewedDishes = React.useMemo(() => {
     if (!catalogItems || viewedIds.length === 0) return [];

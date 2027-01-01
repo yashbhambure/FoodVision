@@ -66,7 +66,7 @@ export const SubstitutionFilters: React.FC<SubstitutionFiltersProps> = ({
             value={baseFoodKey}
             onChange={(e) => onSelectBaseFood(e.target.value)}
             disabled={isLoading}
-            className="w-full appearance-none px-4 py-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-ctrl-border,#667794)] text-sm font-medium text-[var(--color-text)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-cyan)]/40 focus:border-[var(--accent-cyan)] transition-colors cursor-pointer"
+            className="w-full min-w-0 appearance-none truncate pl-4 pr-10 py-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-ctrl-border,#667794)] text-sm font-medium text-[var(--color-text)] focus:outline-hidden focus:ring-2 focus:ring-[var(--accent-cyan)]/40 focus:border-[var(--accent-cyan)] transition-colors cursor-pointer"
           >
             {!REFERENCE_FOODS.some((f) => f.key === baseFoodKey) && baseFoodKey && (
               <option value={baseFoodKey} className="bg-[var(--color-surface-2)] text-[var(--color-text)]">
@@ -83,19 +83,19 @@ export const SubstitutionFilters: React.FC<SubstitutionFiltersProps> = ({
         </div>
       </div>
 
-      {/* 2. Dietary Restrictions (Hard Stage 1 Filters) */}
+      {/* 2. Dietary Requirements */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-mono font-semibold text-[var(--color-text)] flex items-center gap-1.5">
-            <Leaf className="h-3.5 w-3.5 text-emerald-400" />
-            <span>DIETARY RESTRICTIONS (STAGE 1 HARD ELIGIBILITY)</span>
+          <label className="text-xs sm:text-sm font-semibold text-[var(--color-text)] flex items-center gap-1.5">
+            <Leaf className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <span>Dietary requirements</span>
           </label>
-          <span className="text-[10px] font-mono text-[var(--color-text-3)]">
+          <span className="text-xs text-[var(--color-text-3)]">
             Active: {selectedRestrictions.length}
           </span>
         </div>
-        <p className="text-[11px] text-[var(--color-text-3)]">
-          Candidates must authoritatively satisfy all active restrictions; unknown attributes are never assumed compliant.
+        <p className="text-xs text-[var(--color-text-2)] leading-relaxed">
+          Only alternatives confirmed to meet every selected requirement are shown. Foods with unknown status are left out rather than assumed safe.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -109,33 +109,33 @@ export const SubstitutionFilters: React.FC<SubstitutionFiltersProps> = ({
                 disabled={isLoading}
                 title={description}
                 aria-pressed={isActive}
-                className={`flex items-center justify-between p-2.5 rounded-xl border text-xs font-mono transition-all duration-150 cursor-pointer text-left min-h-[44px] ${
+                className={`flex items-center justify-between p-2.5 rounded-xl border text-xs transition-all duration-150 cursor-pointer text-left min-h-[44px] ${
                   isActive
-                    ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.15)]'
+                    ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-800 dark:text-emerald-200 font-semibold'
                     : 'bg-[var(--color-surface-1)] border-[var(--color-line)] text-[var(--color-text-2)] hover:border-[var(--color-line-strong)]'
                 }`}
               >
                 <span>{label}</span>
-                {isActive && <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />}
+                {isActive && <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 3. Wellness Goals (Continuous Piecewise Soft Scoring) */}
+      {/* 3. Nutrition Goals */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-mono font-semibold text-[var(--color-text)] flex items-center gap-1.5">
-            <Target className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
-            <span>WELLNESS &amp; NUTRITION GOALS (STAGE 2 SCORING)</span>
+          <label className="text-xs sm:text-sm font-semibold text-[var(--color-text)] flex items-center gap-1.5">
+            <Target className="h-4 w-4 text-[var(--color-text-accent)]" />
+            <span>Nutrition goals</span>
           </label>
-          <span className="text-[10px] font-mono text-[var(--color-text-3)]">
+          <span className="text-xs text-[var(--color-text-3)]">
             Active: {selectedGoals.length}
           </span>
         </div>
-        <p className="text-[11px] text-[var(--color-text-3)]">
-          Continuous, monotonic piecewise scoring functions reward improvements against baseline food metrics.
+        <p className="text-xs text-[var(--color-text-2)] leading-relaxed">
+          Prioritize alternatives that improve on your selected dish across the goals you choose. Goals count for 30% of the overall match score.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
@@ -149,17 +149,17 @@ export const SubstitutionFilters: React.FC<SubstitutionFiltersProps> = ({
                 disabled={isLoading}
                 title={description}
                 aria-pressed={isActive}
-                className={`flex items-center justify-between p-2.5 rounded-xl border text-xs font-mono transition-all duration-150 cursor-pointer text-left min-h-[44px] ${
+                className={`flex items-center justify-between p-2.5 rounded-xl border text-xs transition-all duration-150 cursor-pointer text-left min-h-[44px] ${
                   isActive
-                    ? 'bg-[var(--accent-cyan)]/15 border-[var(--accent-cyan)]/50 text-[var(--accent-cyan)] shadow-[0_0_10px_rgba(66,217,232,0.15)]'
+                    ? 'bg-[var(--accent-cyan-dim)] border-[var(--accent-cyan)]/50 text-[var(--color-text-accent)]'
                     : 'bg-[var(--color-surface-1)] border-[var(--color-line)] text-[var(--color-text-2)] hover:border-[var(--color-line-strong)]'
                 }`}
               >
                 <div className="space-y-0.5">
-                  <span className="block font-medium">{label}</span>
-                  <span className="block text-[10px] text-[var(--color-text-3)]">{description}</span>
+                  <span className="block font-semibold text-[var(--color-text)]">{label}</span>
+                  <span className="block text-xs text-[var(--color-text-3)]">{description}</span>
                 </div>
-                {isActive && <Check className="h-3.5 w-3.5 text-[var(--accent-cyan)] shrink-0 ml-1.5" />}
+                {isActive && <Check className="h-3.5 w-3.5 text-[var(--color-text-accent)] shrink-0 ml-1.5" />}
               </button>
             );
           })}
@@ -168,9 +168,9 @@ export const SubstitutionFilters: React.FC<SubstitutionFiltersProps> = ({
 
       {/* 4. Serving Size Selection */}
       <div className="space-y-2">
-        <label className="text-xs font-mono font-semibold text-[var(--color-text)] flex items-center gap-1.5">
-          <Scale className="h-3.5 w-3.5 text-purple-400" />
-          <span>COMPARISON NORMALIZATION BASIS</span>
+        <label className="text-xs sm:text-sm font-semibold text-[var(--color-text)] flex items-center gap-1.5">
+          <Scale className="h-4 w-4 text-[var(--color-accent)]" />
+          <span>Compare by serving size</span>
         </label>
         <div className="flex items-center gap-2 flex-wrap">
           <button

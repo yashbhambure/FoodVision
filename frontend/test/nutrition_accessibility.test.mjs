@@ -47,7 +47,7 @@ test('Accessibility compliance: Progress indicators contain role="progressbar" a
 });
 
 // Helper simulating the accessible representation function used in NutrientProgressRing & MacroProgressCard
-function computeProgressAria(percentage, surplusVal = 0) {
+function computeProgressAria(percentage) {
   const isAvailable = percentage !== null && percentage !== undefined && !isNaN(percentage) && isFinite(percentage);
   const normalizedPct = isAvailable ? Math.max(0, percentage) : 0;
   const ariaValueNow = isAvailable ? Math.round(normalizedPct) : undefined;

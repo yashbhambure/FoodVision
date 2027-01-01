@@ -1,11 +1,12 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
+import { useHydrated } from '@/hooks/useHydrated';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   Calendar,
   Clock,
   Edit2,
-  Filter,
   History,
   Layers,
   RotateCcw,
@@ -24,6 +25,7 @@ import { fetchMealHistory, updateMealLog, deleteMealLog } from '@/services/nutri
 import { NutritionProvenanceBadge } from '../common/NutritionProvenanceBadge';
 import { EditMealLogModal } from './EditMealLogModal';
 import { DeleteMealConfirmModal } from './DeleteMealConfirmModal';
+import { PageHeader } from '@/components/common/PageHeader';
 
 interface GroupedDay {
   dateStr: string;
@@ -50,7 +52,9 @@ export const MealHistoryView: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [startDate, setStartDate] = useState<string>('');
   const [endDate, setEndDate] = useState<string>('');
-  const [timezone, setTimezone] = useState<string>('Asia/Kolkata');
+  const hydrated = useHydrated();
+  const [selectedTimezone, setTimezone] = useState<string>();
+  const timezone = selectedTimezone ?? (hydrated ? Intl.DateTimeFormat().resolvedOptions().timeZone : null) ?? 'Asia/Kolkata';
   const [pageSize, setPageSize] = useState<number>(25);
   const [currentPage, setCurrentPage] = useState<number>(0);
 
@@ -63,17 +67,6 @@ export const MealHistoryView: React.FC = () => {
   const [editingLog, setEditingLog] = useState<LoggedMealRecord | null>(null);
   const [deletingLog, setDeletingLog] = useState<LoggedMealRecord | null>(null);
 
-  // Auto-detect browser timezone on mount if standard
-  useEffect(() => {
-    try {
-      const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (userTz) {
-        setTimezone(userTz);
-      }
-    } catch {
-      // Fallback to Asia/Kolkata
-    }
-  }, []);
 
   // Debounce search input (300ms)
   useEffect(() => {
@@ -106,9 +99,9 @@ export const MealHistoryView: React.FC = () => {
     }
   }, [startDate, endDate, selectedCategory, debouncedQuery, timezone, pageSize, currentPage]);
 
-  useEffect(() => {
-    loadHistory();
-  }, [loadHistory]);
+  useEffect(() => scheduleRequest(() => {
+    if (hydrated) loadHistory();
+  }), [hydrated, loadHistory]);
 
   // Date Range Quick Presets
   const applyPreset = (preset: 'today' | '7days' | '30days' | 'all') => {
@@ -256,59 +249,49 @@ export const MealHistoryView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-5">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[var(--color-accent)]/15 border border-[var(--color-accent)]/25 flex items-center justify-center text-[var(--color-accent)]">
-              <History className="w-4 h-4" />
+      <PageHeader
+        title="Meal history"
+        description="Find logged meals by date or category and review nutrition for the portions you ate."
+        icon={<History className="w-5 h-5" />}
+        actions={
+          <>
+            <div className="min-h-[44px] flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs text-[var(--color-text-2)]">
+              <Globe className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+              <select
+                value={timezone}
+                onChange={(e) => {
+                  setTimezone(e.target.value);
+                  setCurrentPage(0);
+                }}
+                className="bg-transparent text-xs text-[var(--color-text)] focus:outline-hidden cursor-pointer"
+                aria-label="Active Timezone"
+              >
+                {!COMMON_TIMEZONES.includes(timezone) && (
+                  <option value={timezone} className="bg-[var(--color-surface-1)]">
+                    {timezone} (Detected)
+                  </option>
+                )}
+                {COMMON_TIMEZONES.map((tz) => (
+                  <option key={tz} value={tz} className="bg-[var(--color-surface-1)]">
+                    {tz}
+                  </option>
+                ))}
+              </select>
             </div>
-            <h1 className="text-xl font-bold text-[var(--color-text)]">
-              Meal History & Consumption Records
-            </h1>
-          </div>
-          <p className="text-xs text-[var(--color-text-2)]">
-            Explore previously logged meals, filter by date and category, and review portion-scaled nutrition.
-          </p>
-        </div>
 
-        {/* Timezone Selector & Refresh */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text-2)]">
-            <Globe className="w-3.5 h-3.5 text-[var(--color-accent)]" />
-            <select
-              value={timezone}
-              onChange={(e) => {
-                setTimezone(e.target.value);
-                setCurrentPage(0);
-              }}
-              className="bg-transparent font-mono text-xs text-[var(--color-text)] focus:outline-hidden cursor-pointer"
-              aria-label="Active Timezone"
+            <button
+              type="button"
+              onClick={loadHistory}
+              disabled={isLoading}
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden cursor-pointer disabled:opacity-50 inline-flex items-center justify-center"
+              title="Refresh meal history"
+              aria-label="Refresh meal history"
             >
-              {!COMMON_TIMEZONES.includes(timezone) && (
-                <option value={timezone} className="bg-[var(--color-surface-1)]">
-                  {timezone} (Detected)
-                </option>
-              )}
-              {COMMON_TIMEZONES.map((tz) => (
-                <option key={tz} value={tz} className="bg-[var(--color-surface-1)]">
-                  {tz}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <button
-            type="button"
-            onClick={loadHistory}
-            disabled={isLoading}
-            className="p-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-3)] transition-colors focus:outline-hidden cursor-pointer disabled:opacity-50"
-            title="Refresh meal history"
-            aria-label="Refresh meal history"
-          >
-            <RotateCcw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-          </button>
-        </div>
-      </div>
+              <RotateCcw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
+            </button>
+          </>
+        }
+      />
 
       {/* Filter Bar */}
       <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-1)] p-4 shadow-sm space-y-3.5">
@@ -321,7 +304,8 @@ export const MealHistoryView: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search food by name (e.g. Masala Dosa, Biryani)..."
+              aria-label="Search logged foods"
+              placeholder="Search logged foods"
               className="w-full pl-9.5 pr-8 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text)] placeholder-[var(--color-text-3)] focus:border-[var(--color-accent)] focus:outline-hidden"
             />
             {searchQuery && (
@@ -337,12 +321,13 @@ export const MealHistoryView: React.FC = () => {
           </div>
 
           {/* Category Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <div className="flex flex-wrap items-center gap-1.5">
             {(['all', 'breakfast', 'lunch', 'snack', 'dinner'] as const).map((cat) => {
               const active = selectedCategory === cat;
               return (
                 <button
                   key={cat}
+                  aria-pressed={active}
                   type="button"
                   onClick={() => {
                     setSelectedCategory(cat);
@@ -363,8 +348,8 @@ export const MealHistoryView: React.FC = () => {
         {/* Row 2: Date Filters & Presets */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[var(--color-line)]/50">
           {/* Date Range Inputs */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[var(--color-text-2)] flex items-center gap-1.5">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:flex sm:flex-wrap">
+            <span className="col-span-3 text-xs font-semibold text-[var(--color-text-2)] flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               <span>Date Range:</span>
             </span>
@@ -392,7 +377,7 @@ export const MealHistoryView: React.FC = () => {
           </div>
 
           {/* Quick Preset Buttons */}
-          <div className="flex items-center gap-1.5">
+          <div className="grid grid-cols-2 gap-1.5 sm:flex">
             <button
               type="button"
               onClick={() => applyPreset('today')}
@@ -498,7 +483,9 @@ export const MealHistoryView: React.FC = () => {
               No Meal Logs Found
             </h3>
             <p className="text-xs text-[var(--color-text-3)] max-w-sm mx-auto">
-              No meal consumption records matched your applied search, date range, or category filter.
+              {searchQuery || selectedCategory !== 'all' || startDate || endDate
+                ? 'Try another food name, date range, or meal category.'
+                : 'Meals you record in Nutrition will appear here with their portions and nutrients.'}
             </p>
           </div>
           <div className="pt-2 flex justify-center gap-2">

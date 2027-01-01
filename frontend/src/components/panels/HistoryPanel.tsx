@@ -16,6 +16,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { PageHeader } from '@/components/common/PageHeader';
 import { FOOD_101_CLASSES } from '@/constants/food101Classes';
 import {
   computeFieldTestStats,
@@ -151,49 +152,40 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
       {/* ===================================================================
           YOUR FIELD TEST: EMPIRICAL BENCHMARK COMPARISON PANEL
           =================================================================== */}
-      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
-        <div className="corner-bracket corner-tl" />
-        <div className="corner-bracket corner-tr" />
-        <div className="corner-bracket corner-bl" />
-        <div className="corner-bracket corner-br" />
-
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-4 mb-6">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="badge-tag badge-cyan">BROWSER-LOCAL</span>
-              <span className="badge-tag badge-purple">FIELD TEST</span>
-            </div>
-            <h2 className="text-xl font-semibold text-[var(--color-text)] tracking-tight mt-1.5">
-              Your Field Test
-            </h2>
-            <p className="text-xs text-[var(--color-text-2)] mt-0.5">
-              Evaluate real-world model accuracy on your own photos with rigorous statistical confidence bounds.
-            </p>
-          </div>
-
-          {/* Export Actions (>= 44px targets) */}
-          <div className="flex items-center gap-2.5 self-start lg:self-auto">
+      <PageHeader
+        title="Prediction history"
+        description="Review predictions and label results. Small previews stay in this browser and are excluded from exports."
+        icon={<CheckCircle2 className="w-5 h-5" />}
+        badges={
+          <>
+            <span className="badge-tag badge-cyan">Browser-local</span>
+          </>
+        }
+        actions={
+          <>
             <button
               type="button"
               onClick={handleExportCsv}
               disabled={history.length === 0}
-              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs font-mono font-medium text-[var(--color-text)] hover:border-[var(--accent-cyan)] transition-all flex items-center gap-2 disabled:opacity-40"
+              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] hover:border-[var(--accent-cyan)] transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer whitespace-nowrap"
             >
-              <Download className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+              <Download className="h-3.5 w-3.5 text-[var(--color-text-accent)]" />
               <span>Export CSV</span>
             </button>
             <button
               type="button"
               onClick={handleExportJson}
               disabled={history.length === 0}
-              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs font-mono font-medium text-[var(--color-text)] hover:border-[var(--accent-purple)] transition-all flex items-center gap-2 disabled:opacity-40"
+              className="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] hover:border-[var(--accent-purple)] transition-all flex items-center gap-2 disabled:opacity-40 cursor-pointer whitespace-nowrap"
             >
-              <Download className="h-3.5 w-3.5 text-[var(--accent-purple)]" />
+              <Download className="h-3.5 w-3.5 text-[var(--color-accent)]" />
               <span>Export JSON</span>
             </button>
-          </div>
-        </div>
+          </>
+        }
+      />
 
+      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
         {/* Small Sample Size Warning */}
         {stats.has_insufficient_sample_warning && (
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 sm:p-4 mb-6 flex items-center gap-3">
@@ -208,7 +200,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
           {/* Left: Your Field Test */}
           <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-1)] p-5 sm:p-6 space-y-4 flex flex-col">
-            <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-3.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--color-line)] pb-3.5">
               <span className="font-mono text-xs text-[var(--accent-cyan)] uppercase font-semibold">
                 Your Photo Feedback
               </span>
@@ -217,7 +209,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 text-center">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6.75rem),1fr))] sm:grid-cols-2 gap-3.5 text-center">
               <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)]">
                 <span className="text-xs font-mono text-[var(--color-text-3)] block uppercase">
                   Top-1 Accuracy
@@ -296,7 +288,7 @@ export const HistoryPanel: React.FC<HistoryPanelProps> = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5 text-center">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6.75rem),1fr))] sm:grid-cols-2 gap-3.5 text-center">
               <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)]">
                 <span className="text-xs font-mono text-[var(--color-text-3)] block uppercase">
                   Top-1 Benchmark

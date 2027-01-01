@@ -1,5 +1,6 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Apple,
@@ -98,7 +99,7 @@ export const NutritionSection: React.FC<NutritionSectionProps> = ({
   );
 
   // When prediction changes, reset and trigger new estimate if dish is identified
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (isAnalyzing) {
       // Classification in progress
       setStatus('loading');
@@ -119,7 +120,7 @@ export const NutritionSection: React.FC<NutritionSectionProps> = ({
       setSelectedServing('medium');
       fetchEstimate(rawFoodKey, 'medium', undefined, false);
     }
-  }, [rawFoodKey, isAnalyzing, fetchEstimate]);
+  }), [rawFoodKey, isAnalyzing, fetchEstimate]);
 
   // Handle user serving selection change
   const handleServingChange = (newServing: ServingSize, newCustomWeight?: number) => {
@@ -142,20 +143,20 @@ export const NutritionSection: React.FC<NutritionSectionProps> = ({
 
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/30">
+          <div className="min-w-0 flex items-start gap-2.5">
+            <div className="shrink-0 p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/30">
               <Apple className="h-5 w-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 id="smart-nutrition-title" className="text-lg font-semibold text-[var(--color-text)] tracking-tight">
                   Smart Nutrition Intelligence
                 </h3>
-                <span className="badge-tag badge-amber font-mono text-[11px]">
+                <span className="badge-tag badge-amber max-w-full whitespace-normal font-mono text-[11px]">
                   VERIFIED LABORATORY REFERENCE
                 </span>
                 {status === 'success' && data && (
-                  <span className="badge-tag badge-cyan font-mono text-[11px]">
+                  <span className="badge-tag badge-cyan max-w-full whitespace-normal font-mono text-[11px]">
                     {data.serving_label}
                   </span>
                 )}

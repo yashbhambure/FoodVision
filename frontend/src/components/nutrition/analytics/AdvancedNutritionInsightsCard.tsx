@@ -1,5 +1,6 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Sparkles,
@@ -9,7 +10,6 @@ import {
   TrendingUp,
   TrendingDown,
   Minus,
-  CheckCircle2,
   HelpCircle,
   RefreshCw,
   Info,
@@ -54,9 +54,9 @@ export const AdvancedNutritionInsightsCard: React.FC<AdvancedNutritionInsightsCa
     }
   }, [selectedDays, endDate, timezone, profileId]);
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     loadInsights();
-  }, [loadInsights]);
+  }), [loadInsights]);
 
   const renderTrendBadge = (label: string, delta: WeekOverWeekDelta | null | undefined, unit: string) => {
     if (!delta || delta.direction === 'insufficient_data') {

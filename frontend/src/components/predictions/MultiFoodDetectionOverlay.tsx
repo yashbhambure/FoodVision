@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import { scheduleRequest } from '@/services/scheduleRequest';
+import React, { useState, useEffect } from 'react';
 import {
   Boxes,
   Layers,
-  Sparkles,
   AlertCircle,
   CheckCircle2,
   Sliders,
@@ -16,10 +16,8 @@ import {
 } from 'lucide-react';
 import type {
   FoodSegmentationResponse,
-  SegmentedRegionItem,
-  MultiFoodDetectionResponse,
 } from '@/types';
-import { segmentFood, detectMultiFood } from '@/services/api';
+import { segmentFood } from '@/services/api';
 
 interface MultiFoodDetectionOverlayProps {
   imageFile: File | null;
@@ -41,7 +39,7 @@ export function MultiFoodDetectionOverlay({
 
   // Segmentation & Detection Data
   const [segData, setSegData] = useState<FoodSegmentationResponse | null>(null);
-  const [detData, setDetData] = useState<MultiFoodDetectionResponse | null>(null);
+
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -76,17 +74,21 @@ export function MultiFoodDetectionOverlay({
     }
   };
 
-  useEffect(() => {
+  // Only a new image triggers an automatic request. Control changes wait for Apply.
+  const analyzeNewImage = React.useEffectEvent((imageFile: File) => {
+    runVisionAnalysis(imageFile, confidenceThreshold, classifyCrops);
+  });
+
+  useEffect(() => scheduleRequest(() => {
     if (imageFile) {
-      runVisionAnalysis(imageFile, confidenceThreshold, classifyCrops);
+      analyzeNewImage(imageFile);
     } else {
       setSegData(null);
-      setDetData(null);
       setActiveRegionId(null);
       setErrorMessage(null);
       setHiddenRegionIds(new Set());
     }
-  }, [imageFile]);
+  }), [imageFile]);
 
   const handleApplyThreshold = () => {
     if (imageFile) {
@@ -127,8 +129,8 @@ export function MultiFoodDetectionOverlay({
               <h3 className="text-sm font-semibold text-[var(--color-text-1)]">
                 Food Segmentation & Visual Isolation
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
-                Phase 6B
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 whitespace-nowrap">
+                Visual Masks
               </span>
             </div>
             <p className="text-xs text-[var(--color-text-3)]">
@@ -189,7 +191,7 @@ export function MultiFoodDetectionOverlay({
 
       {/* Controls Bar */}
       <div className="p-3.5 rounded-lg bg-[var(--color-surface-2)] border border-[var(--color-border)] flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex items-center gap-4 flex-1 min-w-[240px]">
+        <div className="flex items-center gap-3 flex-1 min-w-0 w-full sm:min-w-[240px] sm:w-auto">
           <span className="flex items-center gap-1.5 font-medium text-[var(--color-text-2)] whitespace-nowrap">
             <Sliders className="w-3.5 h-3.5 text-emerald-400" />
             Confidence: <span className="font-mono text-emerald-400">{(confidenceThreshold * 100).toFixed(0)}%</span>
@@ -205,7 +207,7 @@ export function MultiFoodDetectionOverlay({
           />
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 cursor-pointer text-[var(--color-text-2)] select-none">
             <input
               type="checkbox"
@@ -228,6 +230,7 @@ export function MultiFoodDetectionOverlay({
       </div>
 
       {/* Fallback Banner if Engaged */}
+      {errorMessage && <p role="alert" className="text-sm text-[var(--color-error)]">{errorMessage}</p>}
       {segData?.is_fallback && (
         <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
@@ -324,7 +327,6 @@ export function MultiFoodDetectionOverlay({
                           fill="#ffffff"
                           fontSize={11}
                           fontWeight="bold"
-                          fontFamily="monospace"
                         >
                           {reg.label} {(reg.confidence * 100).toFixed(0)}%
                         </text>

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useHydrated } from '@/hooks/useHydrated';
+import React from 'react';
 import {
   ResponsiveContainer,
   BarChart,
@@ -31,11 +32,7 @@ export const MacroTrendChart: React.FC<MacroTrendChartProps> = ({
   dailyData,
   className = '',
 }) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useHydrated();
 
   const chartData: MacroPoint[] = dailyData.map((day) => {
     let dayLabel = day.date.slice(5);

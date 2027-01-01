@@ -411,7 +411,7 @@ class MealPlannerService:
 
         media = dish.get("media") or {}
         thumb = media.get("thumbnail_image")
-        thumb_url = f"/api/discovery/assets/thumbnails/{thumb}" if thumb else None
+        thumb_url = self._catalog._resolve_asset_url(thumb, "thumbnails", fid) if thumb else None
         provenance = dish.get("nutrition_provenance") or "estimated_reference_match"
 
         return MealPlanDishItem(

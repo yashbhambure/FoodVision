@@ -44,8 +44,8 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Google Sans Flex"', '"Google Sans"', '"Product Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['"SFMono-Regular"', 'Consolas', 'Menlo', 'monospace'],
+        sans: ['var(--font-sans)'],
+        mono: ['var(--font-sans)'],
       },
       boxShadow: {
         sm: 'var(--shadow-sm)',

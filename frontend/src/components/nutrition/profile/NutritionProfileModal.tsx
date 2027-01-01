@@ -12,6 +12,14 @@ interface NutritionProfileModalProps {
   onProfileUpdated: (updated: UserNutritionProfile) => void;
 }
 
+// Match the planner's meal weights, redistributing the snack when omitted.
+function mealWeights(includeSnack: boolean) {
+  const weights = [['Breakfast', 25], ['Lunch', 35], ['Snack', 10], ['Dinner', 30]] as const;
+  return weights.filter(([name]) => includeSnack || name !== 'Snack')
+    .map(([name, weight]) => name + ' (' + Number((weight * 100 / (includeSnack ? 100 : 90)).toFixed(2)) + '%)')
+    .join(', ');
+}
+
 const AVAILABLE_CUISINES = [
   'american',
   'chinese',
@@ -42,7 +50,10 @@ const SUPPORTED_GOALS: Array<{ id: string; label: string; desc: string }> = [
   { id: 'general_wellness', label: 'General Wellness', desc: 'Sustained daily vitality & micronutrient density' },
 ];
 
-export const NutritionProfileModal: React.FC<NutritionProfileModalProps> = ({
+export const NutritionProfileModal: React.FC<NutritionProfileModalProps> = (props) =>
+  props.isOpen ? <NutritionProfileModalContent {...props} /> : null;
+
+const NutritionProfileModalContent: React.FC<NutritionProfileModalProps> = ({
   isOpen,
   onClose,
   profile,
@@ -64,17 +75,6 @@ export const NutritionProfileModal: React.FC<NutritionProfileModalProps> = ({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successNotice, setSuccessNotice] = useState(false);
 
-  useEffect(() => {
-    if (isOpen) {
-      setTargets(profile.targets);
-      setDietary(profile.dietary);
-      setPreferredMealCategories(profile.preferred_meal_categories || []);
-      setNutritionGoals(profile.nutrition_goals || []);
-      setDisclaimerAck(profile.disclaimer_acknowledged);
-      setErrorMessage(null);
-      setSuccessNotice(false);
-    }
-  }, [isOpen, profile]);
 
   // Escape key handler
   useEffect(() => {
@@ -486,7 +486,7 @@ export const NutritionProfileModal: React.FC<NutritionProfileModalProps> = ({
                 }`}
               >
                 <div className="font-semibold text-xs">3 Meals / Day</div>
-                <div className="text-[11px] opacity-80">Breakfast (27.78%), Lunch (38.89%), Dinner (33.33%)</div>
+                <div className="text-[11px] opacity-80">{mealWeights(false)}</div>
               </button>
 
               <button
@@ -499,7 +499,7 @@ export const NutritionProfileModal: React.FC<NutritionProfileModalProps> = ({
                 }`}
               >
                 <div className="font-semibold text-xs">4 Meals / Day</div>
-                <div className="text-[11px] opacity-80">Breakfast (25%), Lunch (35%), Snack (10%), Dinner (30%)</div>
+                <div className="text-[11px] opacity-80">{mealWeights(true)}</div>
               </button>
             </div>
           </div>
@@ -542,7 +542,7 @@ export const NutritionProfileModal: React.FC<NutritionProfileModalProps> = ({
                 value={newExclusion}
                 onChange={(e) => setNewExclusion(e.target.value)}
                 onKeyDown={handleAddExclusion}
-                className="flex-1 rounded-xl border border-[var(--color-ctrl-border,#667794)] bg-[var(--color-surface-2)] px-3 py-2 text-xs text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-hidden"
+                  className="min-w-0 flex-1 rounded-xl border border-[var(--color-ctrl-border,#667794)] bg-[var(--color-surface-2)] px-3 py-2 text-xs text-[var(--color-text)] focus:border-[var(--color-accent)] focus:outline-hidden"
               />
               <button
                 type="button"
@@ -616,7 +616,7 @@ export const NutritionProfileModal: React.FC<NutritionProfileModalProps> = ({
             type="button"
             onClick={handleSubmit}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
             <span>{saving ? 'Saving Changes...' : 'Save Nutrition Profile'}</span>

@@ -1,5 +1,6 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeftRight, ShieldCheck, Sliders } from 'lucide-react';
 import { getSubstitutionRecommendations } from '@/services/api';
@@ -109,7 +110,7 @@ export const SubstitutionDashboard: React.FC<SubstitutionDashboardProps> = ({
   }, [initialFoodKey, dietaryRestrictions, wellnessGoals, servingSize, customWeightG, executeRecommendation]);
 
   // Initial trigger on mount if not yet loaded
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (status === 'idle') {
       executeRecommendation(
         baseFoodKey,
@@ -119,7 +120,7 @@ export const SubstitutionDashboard: React.FC<SubstitutionDashboardProps> = ({
         customWeightG
       );
     }
-  }, [baseFoodKey, dietaryRestrictions, wellnessGoals, servingSize, customWeightG, status, executeRecommendation]);
+  }), [baseFoodKey, dietaryRestrictions, wellnessGoals, servingSize, customWeightG, status, executeRecommendation]);
 
   // Handler: Toggle single dietary restriction
   const handleToggleRestriction = (restriction: DietaryRestriction) => {
@@ -199,7 +200,7 @@ export const SubstitutionDashboard: React.FC<SubstitutionDashboardProps> = ({
   return (
     <section
       aria-labelledby="substitution-engine-title"
-      className={`w-full ${embedded ? '' : 'max-w-[1280px] mx-auto'}`}
+      className="w-full min-w-0"
     >
       <div className="app-panel p-5 sm:p-6 relative overflow-hidden space-y-6">
         {/* Corner Cyber Brackets */}
@@ -209,35 +210,29 @@ export const SubstitutionDashboard: React.FC<SubstitutionDashboardProps> = ({
         <div className="corner-bracket corner-br" />
 
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[var(--accent-cyan)]/10 text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/30">
-              <ArrowLeftRight className="h-5 w-5" />
+            <div className="p-2 rounded-xl bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/30 shrink-0">
+              <ArrowLeftRight className="h-4 w-4" />
             </div>
             <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3
-                  id="substitution-engine-title"
-                  className="text-lg font-semibold text-[var(--color-text)] tracking-tight"
-                >
-                  Smart Food Substitution Engine
-                </h3>
-                <span className="badge-tag badge-cyan font-mono text-[11px]">
-                  PHASE 3 CERTIFIED
-                </span>
-                <span className="badge-tag badge-purple font-mono text-[11px]">
-                  MULTI-CRITERIA RANKING
-                </span>
-              </div>
-              <p className="text-xs text-[var(--color-text-2)] mt-0.5">
-                Deterministic nutritional alternatives based on USDA assays, dietary compliance, macro similarity, and wellness goals.
+              <h2
+                id="substitution-engine-title"
+                className="text-base sm:text-lg font-semibold text-[var(--color-text)] tracking-tight"
+              >
+                {embedded ? 'Find a food alternative' : 'Find an alternative'}
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--color-text-2)] mt-0.5">
+                {embedded
+                  ? 'Compare this dish against alternatives filtered by your dietary requirements and goals.'
+                  : 'Choose a starting dish, select any dietary requirements, and prioritize nutrition goals.'}
               </p>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono bg-[var(--color-surface-2)] border border-[var(--color-line)] text-[var(--color-text-2)] self-start sm:self-auto">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-            <span>Strict Dietary Gating</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs bg-[var(--color-surface-2)] border border-[var(--color-line)] text-[var(--color-text-2)] self-start sm:self-auto shrink-0">
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Dietary requirements enforced</span>
           </div>
         </div>
 
@@ -252,9 +247,9 @@ export const SubstitutionDashboard: React.FC<SubstitutionDashboardProps> = ({
             type="button"
             onClick={() => setIsPreferencePanelOpen(true)}
             aria-label="Open personal preferences panel"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-medium border border-purple-500/40 bg-purple-500/15 text-purple-200 hover:bg-purple-500/25 transition-colors cursor-pointer self-start sm:self-auto min-h-[44px]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium border border-indigo-500/40 bg-indigo-500/12 text-indigo-700 dark:text-indigo-200 hover:bg-indigo-500/20 transition-colors cursor-pointer self-start sm:self-auto min-h-[44px] whitespace-nowrap"
           >
-            <Sliders className="h-3.5 w-3.5 text-purple-400" />
+            <Sliders className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" />
             <span>Personalize Preferences</span>
             {(preferences.preferred_categories.length > 0 ||
               preferences.preferred_cuisines.length > 0 ||

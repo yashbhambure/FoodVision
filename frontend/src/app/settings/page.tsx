@@ -1,17 +1,21 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { getUseTta, subscribeTta, toggleTta } from '@/services/inferencePreferences';
 import { SettingsPanel } from '@/components/panels/SettingsPanel';
-import { fetchHealth } from '@/services/api';
+import { useInterfaceTheme } from '@/context/useTheme';
+import { fetchHealth, fetchModelInfo } from '@/services/api';
 import type { HealthResponse } from '@/types';
 
 export default function SettingsPage() {
+  const [threshold, setThreshold] = useState<number>();
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [isBackendHealthy, setIsBackendHealthy] = useState<boolean | null>(null);
-  const [useTta, setUseTta] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const useTta = useSyncExternalStore(subscribeTta, getUseTta, () => false);
+  const { theme, toggleTheme } = useInterfaceTheme();
 
   const checkHealth = () => {
+    fetchModelInfo(4000).then((info) => setThreshold(info.low_confidence_threshold)).catch(() => setThreshold(undefined));
     fetchHealth(4000)
       .then((h) => {
         setHealth(h);
@@ -25,34 +29,19 @@ export default function SettingsPage() {
 
   useEffect(() => {
     checkHealth();
-    try {
-      const savedTheme = localStorage.getItem('foodvision_theme') as 'dark' | 'light';
-      if (savedTheme) {
-        setTheme(savedTheme);
-      }
-    } catch {}
   }, []);
-
-  const handleToggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    document.documentElement.classList.toggle('dark', next === 'dark');
-    document.documentElement.classList.toggle('light', next === 'light');
-    try {
-      localStorage.setItem('foodvision_theme', next);
-    } catch {}
-  };
 
   return (
     <div>
       <SettingsPanel
         health={health}
+        confidenceThreshold={threshold}
         isBackendHealthy={isBackendHealthy}
         onRefreshHealth={checkHealth}
         useTta={useTta}
-        onToggleTta={() => setUseTta((prev) => !prev)}
+        onToggleTta={toggleTta}
         theme={theme}
-        onToggleTheme={handleToggleTheme}
+        onToggleTheme={toggleTheme}
       />
     </div>
   );

@@ -1,3 +1,4 @@
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -121,9 +122,9 @@ export const ConfusionMatrixSection: React.FC = () => {
     }
   }, []);
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     fetchConfusionData();
-  }, [fetchConfusionData]);
+  }), [fetchConfusionData]);
 
   // Keyboard shortcut: '/' focuses search
   useEffect(() => {
@@ -644,9 +645,9 @@ export const ConfusionMatrixSection: React.FC = () => {
           <div style={{ width: '220px', height: '24px', borderRadius: '6px', backgroundColor: 'var(--color-surface-2)' }} />
           <div style={{ width: '120px', height: '20px', borderRadius: '4px', backgroundColor: 'var(--color-surface-2)' }} />
         </div>
-        <div style={{ width: '380px', height: '14px', borderRadius: '4px', backgroundColor: 'var(--color-surface-2)' }} />
+        <div style={{ width: 'min(380px, 100%)', height: '14px', borderRadius: '4px', backgroundColor: 'var(--color-surface-2)' }} />
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 7fr) minmax(0, 5fr)', gap: '24px', marginTop: '16px' }}>
+        <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[7fr_5fr]">
           <div
             style={{
               height: '480px',
@@ -834,7 +835,6 @@ export const ConfusionMatrixSection: React.FC = () => {
                 borderRadius: '6px',
                 backgroundColor: 'var(--color-surface-1)',
                 color: 'var(--color-accent)',
-                fontFamily: 'monospace',
                 fontSize: '12px',
               }}
             >
@@ -869,7 +869,7 @@ export const ConfusionMatrixSection: React.FC = () => {
           <h3 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--color-text)', margin: 0 }}>
             Confusion Matrix
           </h3>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+          <div className="inline-flex flex-wrap items-center gap-2">
             <span
               style={{
                 fontSize: '12px',
@@ -919,7 +919,7 @@ export const ConfusionMatrixSection: React.FC = () => {
         {/* Left: Ordering & Scale Switches */}
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
           {/* Order by */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--color-text-3)' }}>
+          <div className="inline-flex flex-wrap items-center gap-1.5 text-xs text-[var(--color-text-3)]">
             <span>Order:</span>
             <button
               type="button"
@@ -975,7 +975,7 @@ export const ConfusionMatrixSection: React.FC = () => {
           </div>
 
           {/* Scale mode */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--color-text-3)' }}>
+          <div className="inline-flex flex-wrap items-center gap-1.5 text-xs text-[var(--color-text-3)]">
             <span>Scale:</span>
             <button
               type="button"
@@ -1015,9 +1015,9 @@ export const ConfusionMatrixSection: React.FC = () => {
         </div>
 
         {/* Right: Search & Zoom Controls */}
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+        <div className="inline-flex max-w-full flex-wrap items-center gap-2.5">
           {/* Dish Search */}
-          <div className="relative" style={{ width: '180px' }}>
+          <div className="relative w-full sm:w-[180px]">
             <Search
               style={{
                 position: 'absolute',
@@ -1153,7 +1153,7 @@ export const ConfusionMatrixSection: React.FC = () => {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            alignItems: 'center',
+            alignItems: 'safe center',
             overflow: 'auto',
             minHeight: '520px',
           }}

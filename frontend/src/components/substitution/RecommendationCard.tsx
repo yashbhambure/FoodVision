@@ -30,6 +30,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
   onCompare,
 }) => {
   const [detailsExpanded, setDetailsExpanded] = useState(false);
+  const [coverageOpen, setCoverageOpen] = useState(false);
 
   const {
     rank,
@@ -55,7 +56,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
       return (
         <span
           key={label}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/25"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30"
           title={`${label}: Verified Compliant`}
         >
           <Check className="h-3 w-3" />
@@ -67,7 +68,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
       return (
         <span
           key={label}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-rose-500/10 text-rose-400 border border-rose-500/25"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-rose-500/12 text-rose-800 dark:text-rose-300 border border-rose-500/30"
           title={`${label}: Incompatible`}
         >
           <X className="h-3 w-3" />
@@ -78,8 +79,8 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
     return (
       <span
         key={label}
-        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25"
-        title={`${label}: Recipe-Dependent / Unassayed`}
+        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-amber-500/12 text-amber-800 dark:text-amber-300 border border-amber-500/30"
+        title={`${label}: Depends on recipe / unknown`}
       >
         <HelpCircle className="h-3 w-3" />
         <span>{label}</span>
@@ -87,7 +88,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
     );
   };
 
-  // Format completeness tier badge
+  // Format completeness tier badge with accessible explanation popover
   const renderCompletenessBadge = () => {
     const badgeColor =
       data_completeness.badge === 'HIGH'
@@ -97,16 +98,36 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
         : 'badge-purple';
 
     return (
-      <span
-        className={`badge-tag ${badgeColor} font-mono text-[10px] inline-flex items-center gap-1`}
-        title={`${data_completeness.evaluated_nutrients_count} of ${data_completeness.total_nutrients_count} core nutrients assayed`}
-      >
-        <span>{data_completeness.badge} ASSAY DEPTH</span>
-        <span>·</span>
-        <span>
-          {data_completeness.evaluated_nutrients_count}/{data_completeness.total_nutrients_count}
-        </span>
-      </span>
+      <div className="relative flex min-w-0 max-w-full flex-col items-start">
+        <button
+          type="button"
+          onClick={() => setCoverageOpen((prev) => !prev)}
+          onBlur={() => setCoverageOpen(false)}
+          aria-expanded={coverageOpen}
+          aria-label={`Data coverage: ${data_completeness.badge}. ${data_completeness.evaluated_nutrients_count} of ${data_completeness.total_nutrients_count} core nutrients have verified measurements. Click for details.`}
+          className={`badge-tag ${badgeColor} max-w-full flex-wrap whitespace-normal gap-1 cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[var(--color-accent)]`}
+          title={`${data_completeness.evaluated_nutrients_count} of ${data_completeness.total_nutrients_count} core nutrients measured`}
+        >
+          <span>{data_completeness.badge} data coverage</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            {data_completeness.evaluated_nutrients_count}/{data_completeness.total_nutrients_count}
+          </span>
+          <HelpCircle className="h-3 w-3 shrink-0" />
+        </button>
+
+        {coverageOpen && (
+          <div
+            role="tooltip"
+            className="mt-1.5 w-64 max-w-full rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-surface-elevated)] p-3 shadow-lg text-xs text-[var(--color-text-2)] leading-relaxed normal-case tracking-normal font-normal"
+          >
+            <span className="font-semibold text-[var(--color-text)] block mb-1">
+              Nutrient data coverage (assay depth)
+            </span>
+            {data_completeness.evaluated_nutrients_count} of {data_completeness.total_nutrients_count} core nutrients have verified reference measurements for this dish. Missing values are kept blank rather than treated as zero.
+          </div>
+        )}
+      </div>
     );
   };
 
@@ -123,7 +144,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
 
       {/* Card Header: Rank, Dish Name, Score */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3">
-        <div className="flex items-start gap-3">
+        <div className="min-w-0 flex items-start gap-3">
           {/* Rank Badge */}
           <div
             className={`flex items-center justify-center shrink-0 w-10 h-10 rounded-xl font-mono text-sm font-bold border ${
@@ -139,19 +160,19 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
             {isRanked ? `#${rank}` : '—'}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h4 className="text-base font-semibold text-[var(--color-text)] tracking-tight">
                 {display_name}
               </h4>
               {renderCompletenessBadge()}
               {!isRanked && (
-                <span className="badge-tag badge-purple font-mono text-[10px]">
+                <span className="badge-tag badge-purple max-w-full whitespace-normal font-mono text-[10px]">
                   UNRANKED (UNEVALUABLE GOALS)
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-2 text-xs text-[var(--color-text-3)] font-mono mt-0.5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--color-text-3)] font-mono mt-0.5">
               <span>{food_category}</span>
               <span>·</span>
               <span>{cuisine} Tradition</span>
@@ -190,10 +211,10 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
       <div className="p-3 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] flex items-start gap-2.5">
         <Sparkles className="h-4 w-4 text-[var(--accent-cyan)] shrink-0 mt-0.5" />
         <div className="space-y-0.5">
-          <span className="text-[10px] font-mono text-[var(--color-text-3)] block uppercase tracking-wider">
-            Primary Nutritional Comparison Trade-off
+          <span className="text-xs text-[var(--color-text-3)] block font-medium">
+            Key nutritional trade-off
           </span>
-          <p className="text-xs text-[var(--color-text)] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--color-text)] leading-relaxed">
             {dominant_trade_off}
           </p>
         </div>
@@ -213,96 +234,98 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
       )}
 
       {/* 4-Criteria Scoring Progress Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-        {/* 1. Macro Similarity */}
-        <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[var(--color-text-3)]">
-            <span className="flex items-center gap-1">
-              <Scale className="h-3 w-3 text-cyan-400" />
-              <span>MACROS (N)</span>
-            </span>
-            <span className="font-bold text-[var(--color-text)]">
-              {scoring_breakdown.macronutrient_similarity !== null
-                ? `${(scoring_breakdown.macronutrient_similarity * 100).toFixed(1)}%`
-                : 'N/A'}
-            </span>
+      <div className="space-y-1.5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2.5 text-xs">
+          {/* 1. Macro Similarity */}
+          <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[var(--color-text-2)]">
+              <span className="flex items-center gap-1">
+                <Scale className="h-3.5 w-3.5 text-[var(--color-text-accent)]" />
+                <span>Nutrition (30%)</span>
+              </span>
+              <span className="font-semibold text-[var(--color-text)]">
+                {scoring_breakdown.macronutrient_similarity !== null
+                  ? `${(scoring_breakdown.macronutrient_similarity * 100).toFixed(1)}%`
+                  : 'N/A'}
+              </span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
+              <div
+                className="h-full bg-cyan-500 rounded-full transition-all duration-300"
+                style={{
+                  width: `${
+                    scoring_breakdown.macronutrient_similarity !== null
+                      ? scoring_breakdown.macronutrient_similarity * 100
+                      : 0
+                  }%`,
+                }}
+              />
+            </div>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
-            <div
-              className="h-full bg-cyan-400 rounded-full transition-all duration-300"
-              style={{
-                width: `${
-                  scoring_breakdown.macronutrient_similarity !== null
-                    ? scoring_breakdown.macronutrient_similarity * 100
-                    : 0
-                }%`,
-              }}
-            />
-          </div>
-        </div>
 
-        {/* 2. Culinary Compatibility */}
-        <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[var(--color-text-3)]">
-            <span className="flex items-center gap-1">
-              <Utensils className="h-3 w-3 text-amber-400" />
-              <span>ROLE (C)</span>
-            </span>
-            <span className="font-bold text-[var(--color-text)]">
-              {(scoring_breakdown.culinary_compatibility * 100).toFixed(0)}%
-            </span>
+          {/* 2. Culinary Compatibility */}
+          <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[var(--color-text-2)]">
+              <span className="flex items-center gap-1">
+                <Utensils className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                <span>Meal fit (25%)</span>
+              </span>
+              <span className="font-semibold text-[var(--color-text)]">
+                {(scoring_breakdown.culinary_compatibility * 100).toFixed(0)}%
+              </span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
+              <div
+                className="h-full bg-amber-500 rounded-full transition-all duration-300"
+                style={{ width: `${scoring_breakdown.culinary_compatibility * 100}%` }}
+              />
+            </div>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
-            <div
-              className="h-full bg-amber-400 rounded-full transition-all duration-300"
-              style={{ width: `${scoring_breakdown.culinary_compatibility * 100}%` }}
-            />
-          </div>
-        </div>
 
-        {/* 3. Goal Alignment */}
-        <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[var(--color-text-3)]">
-            <span className="flex items-center gap-1">
-              <Target className="h-3 w-3 text-emerald-400" />
-              <span>GOALS (G)</span>
-            </span>
-            <span className="font-bold text-[var(--color-text)]">
-              {scoring_breakdown.goal_alignment_score !== null
-                ? `${(scoring_breakdown.goal_alignment_score * 100).toFixed(0)}%`
-                : 'N/A'}
-            </span>
+          {/* 3. Goal Alignment */}
+          <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[var(--color-text-2)]">
+              <span className="flex items-center gap-1">
+                <Target className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>Goals (30%)</span>
+              </span>
+              <span className="font-semibold text-[var(--color-text)]">
+                {scoring_breakdown.goal_alignment_score !== null
+                  ? `${(scoring_breakdown.goal_alignment_score * 100).toFixed(0)}%`
+                  : 'N/A'}
+              </span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
+              <div
+                className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                style={{
+                  width: `${
+                    scoring_breakdown.goal_alignment_score !== null
+                      ? scoring_breakdown.goal_alignment_score * 100
+                      : 0
+                  }%`,
+                }}
+              />
+            </div>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
-            <div
-              className="h-full bg-emerald-400 rounded-full transition-all duration-300"
-              style={{
-                width: `${
-                  scoring_breakdown.goal_alignment_score !== null
-                    ? scoring_breakdown.goal_alignment_score * 100
-                    : 0
-                }%`,
-              }}
-            />
-          </div>
-        </div>
 
-        {/* 4. User Preferences */}
-        <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1">
-          <div className="flex items-center justify-between text-[10px] font-mono text-[var(--color-text-3)]">
-            <span className="flex items-center gap-1">
-              <Award className="h-3 w-3 text-purple-400" />
-              <span>TASTE (P)</span>
-            </span>
-            <span className="font-bold text-[var(--color-text)]">
-              {(scoring_breakdown.preference_score * 100).toFixed(0)}%
-            </span>
-          </div>
-          <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
-            <div
-              className="h-full bg-purple-400 rounded-full transition-all duration-300"
-              style={{ width: `${scoring_breakdown.preference_score * 100}%` }}
-            />
+          {/* 4. User Preferences */}
+          <div className="p-2.5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-[var(--color-text-2)]">
+              <span className="flex items-center gap-1">
+                <Award className="h-3.5 w-3.5 text-[var(--color-accent)]" />
+                <span>Preferences (15%)</span>
+              </span>
+              <span className="font-semibold text-[var(--color-text)]">
+                {(scoring_breakdown.preference_score * 100).toFixed(0)}%
+              </span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-[var(--color-surface-3)] overflow-hidden">
+              <div
+                className="h-full bg-indigo-500 rounded-full transition-all duration-300"
+                style={{ width: `${scoring_breakdown.preference_score * 100}%` }}
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -317,7 +340,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
         </div>
 
         {common_allergens && common_allergens.length > 0 && (
-          <div className="flex items-center gap-1 text-[11px] font-mono text-rose-300 bg-rose-500/10 px-2 py-0.5 rounded-md border border-rose-500/20">
+          <div className="flex items-center gap-1 text-xs text-rose-800 dark:text-rose-300 bg-rose-500/10 px-2 py-0.5 rounded-md border border-rose-500/25">
             <AlertTriangle className="h-3 w-3" />
             <span>Contains: {common_allergens.join(', ')}</span>
           </div>
@@ -409,8 +432,9 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
               )}
 
             {/* Formula Notice */}
-            <div className="p-2.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-[11px] text-[var(--color-text-3)] font-mono leading-relaxed">
-              Formula: S = 100 × (0.30·N + 0.25·C + 0.30·G + 0.15·P). Score calculated deterministically by FoodVision AI substitution service.
+            <div className="p-3 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-xs text-[var(--color-text-2)] leading-relaxed">
+              <strong className="text-[var(--color-text)]">How the match score is calculated:</strong>{' '}
+              30% nutrition similarity + 25% meal fit (how similar the dish role is) + 30% your nutrition goals + 15% your personal preferences, scaled to 0–100.
             </div>
           </div>
         )}

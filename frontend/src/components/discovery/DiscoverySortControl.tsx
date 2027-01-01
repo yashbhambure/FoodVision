@@ -8,7 +8,7 @@ export interface SortOption {
   label: string;
 }
 
-export const SORT_OPTIONS: SortOption[] = [
+const SORT_OPTIONS: SortOption[] = [
   { value: 'relevance', label: 'Best Match (Relevance)' },
   { value: 'name_asc', label: 'Dish Name (A – Z)' },
   { value: 'name_desc', label: 'Dish Name (Z – A)' },

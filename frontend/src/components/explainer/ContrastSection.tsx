@@ -127,7 +127,7 @@ export const ContrastSection: React.FC<ContrastSectionProps> = ({
               type="button"
               disabled={isLoading || selectedAltIdx === targetClassIdx}
               onClick={() => onRunContrast(selectedAltIdx)}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[var(--accent-cyan)] hover:bg-[var(--accent-cyan)]/90 text-black font-mono font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[var(--accent-cyan)] hover:bg-[var(--accent-cyan)]/90 text-[var(--color-on-accent)] font-mono font-semibold text-xs transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isLoading ? (
                 <>

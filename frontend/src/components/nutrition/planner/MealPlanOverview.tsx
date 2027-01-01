@@ -3,12 +3,7 @@
 import React from 'react';
 import {
   BookmarkCheck,
-  Calendar,
-  Layers,
-  PieChart,
   RefreshCw,
-  Sparkles,
-  UtensilsCrossed,
 } from 'lucide-react';
 import type { MealPlanResponse } from '@/types/nutrition';
 

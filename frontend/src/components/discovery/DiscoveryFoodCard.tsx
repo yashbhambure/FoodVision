@@ -35,26 +35,22 @@ export const DiscoveryFoodCard: React.FC<DiscoveryFoodCardProps> = ({ item, onSe
         )}
 
         {/* Cuisine & Category Overlay Badges */}
-        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="rounded-md bg-black/60 backdrop-blur-md px-2 py-0.5 text-[11px] font-mono font-medium text-white shadow-xs">
-            {item.cuisine}
+        <div className="absolute inset-x-2.5 top-2.5 flex flex-wrap items-start gap-1.5">
+          <span className="rounded-md bg-black/75 backdrop-blur-md px-2 py-0.5 text-xs font-medium capitalize text-white shadow-xs">
+            {item.cuisine.replace(/_/g, ' ')}
           </span>
-          <span className="rounded-md bg-[var(--accent-purple)]/80 backdrop-blur-md px-2 py-0.5 text-[11px] font-mono font-medium text-white shadow-xs">
-            {item.category}
+          <span className="rounded-md bg-indigo-900/90 backdrop-blur-md px-2 py-0.5 text-xs font-medium capitalize text-white shadow-xs">
+            {item.category.replace(/_/g, ' ')}
           </span>
-        </div>
-
-        {/* USDA Verified indicator if verified */}
-        {item.nutrition_provenance === 'verified_usda_match' && (
-          <div className="absolute top-3 right-3">
+          {item.nutrition_provenance === 'verified_usda_match' && (
             <span
-              className="rounded-md bg-emerald-500/80 backdrop-blur-md px-1.5 py-0.5 text-[10px] font-mono font-bold text-white shadow-xs"
+              className="rounded-md bg-emerald-800/95 px-1.5 py-0.5 text-xs font-medium text-white shadow-xs"
               title="Verified against USDA database"
             >
               USDA
             </span>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Card Content */}

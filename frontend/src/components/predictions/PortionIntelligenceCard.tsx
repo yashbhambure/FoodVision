@@ -1,28 +1,23 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useState, useEffect } from 'react';
 import {
   Scale,
   Ruler,
-  Box,
-  Sparkles,
   CheckCircle2,
   AlertTriangle,
   RefreshCw,
-  Edit3,
   Save,
   Info,
   Flame,
-  PieChart,
-  HelpCircle,
 } from 'lucide-react';
 import type {
   PortionEstimationResponse,
   PortionItem,
-  PortionProfilesResponse,
   PortionCorrectionResponse,
 } from '@/types';
-import { estimatePortion, correctPortion, fetchPortionProfiles } from '@/services/api';
+import { estimatePortion, correctPortion } from '@/services/api';
 
 interface PortionIntelligenceCardProps {
   imageFile: File | null;
@@ -36,13 +31,13 @@ export function PortionIntelligenceCard({
   onPortionSelected,
 }: PortionIntelligenceCardProps) {
   const [portionData, setPortionData] = useState<PortionEstimationResponse | null>(null);
-  const [profiles, setProfiles] = useState<PortionProfilesResponse | null>(null);
+
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // Calibration settings
   const [referenceObjectId, setReferenceObjectId] = useState<string>('dining_plate_26cm');
-  const [confidenceThreshold, setConfidenceThreshold] = useState<number>(0.25);
+  const confidenceThreshold = 0.25;
   const [allowGeometricHeuristics, setAllowGeometricHeuristics] = useState<boolean>(true);
 
   // Active / Selected Portion Item
@@ -52,25 +47,6 @@ export function PortionIntelligenceCard({
   const [editingWeights, setEditingWeights] = useState<Record<string, string>>({});
   const [isSavingCorrection, setIsSavingCorrection] = useState<Record<string, boolean>>({});
   const [correctionSuccess, setCorrectionSuccess] = useState<Record<string, boolean>>({});
-
-  // Fetch reference object profiles on mount
-  useEffect(() => {
-    let isSubscribed = true;
-    async function loadProfiles() {
-      try {
-        const data = await fetchPortionProfiles();
-        if (isSubscribed) {
-          setProfiles(data);
-        }
-      } catch (e) {
-        console.warn('Failed to fetch portion reference profiles:', e);
-      }
-    }
-    loadProfiles();
-    return () => {
-      isSubscribed = false;
-    };
-  }, []);
 
   // Run portion estimation
   const runPortionEstimation = async (
@@ -110,21 +86,21 @@ export function PortionIntelligenceCard({
     }
   };
 
-  useEffect(() => {
+  // Only a new image triggers an automatic request. Control changes wait for Apply.
+  const analyzeNewImage = React.useEffectEvent((imageFile: File) => {
+    runPortionEstimation(imageFile, referenceObjectId, confidenceThreshold, allowGeometricHeuristics);
+  });
+
+  useEffect(() => scheduleRequest(() => {
     if (imageFile) {
-      runPortionEstimation(
-        imageFile,
-        referenceObjectId,
-        confidenceThreshold,
-        allowGeometricHeuristics
-      );
+      analyzeNewImage(imageFile);
     } else {
       setPortionData(null);
       setSelectedItemId(null);
       setErrorMessage(null);
       setEditingWeights({});
     }
-  }, [imageFile]);
+  }), [imageFile]);
 
   const handleApplySettings = () => {
     if (imageFile) {
@@ -209,8 +185,8 @@ export function PortionIntelligenceCard({
               <h3 className="text-sm font-semibold text-[var(--color-text-1)]">
                 Portion Estimation & Volume Intelligence
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                Phase 6C
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/12 text-amber-800 dark:text-amber-300 border border-amber-500/25 whitespace-nowrap">
+                Volume Estimate
               </span>
             </div>
             <p className="text-xs text-[var(--color-text-3)] mt-0.5">

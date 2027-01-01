@@ -29,7 +29,7 @@ globalThis.window = {};
 const DISCOVERY_PREFERENCES_KEY = 'foodvision_discovery_preferences_v1';
 const DISCOVERY_RECENT_SEARCHES_KEY = 'foodvision_discovery_recent_searches_v1';
 const DISCOVERY_FAVORITES_KEY = 'foodvision_discovery_favorites_v1';
-const DISCOVERY_RECENT_VIEWED_KEY = 'foodvision_discovery_recent_viewed_v1';
+
 
 const DEFAULT_DISCOVERY_PREFERENCES = Object.freeze({
   preferred_cuisines: [],

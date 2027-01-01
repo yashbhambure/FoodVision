@@ -17,8 +17,7 @@ interface MetricFormulaCardData {
   category: Exclude<MetricCategory, 'all'>;
   name: string;
   measuredValue: string;
-  badgeText: string;
-  badgeVariant: 'cyan' | 'purple' | 'emerald' | 'amber';
+  badgeText: keyof typeof BADGE_CLASSES;
   formula: string;
   variables: string[];
   workedCalculation: string;
@@ -31,11 +30,13 @@ interface MetricCalculationsSectionProps {
   compact?: boolean;
 }
 
-const BADGE_CLASSES: Record<MetricFormulaCardData['badgeVariant'], string> = {
-  cyan: 'badge-tag badge-cyan',
-  purple: 'badge-tag badge-purple',
-  emerald: 'badge-tag badge-emerald',
-  amber: 'badge-tag badge-amber',
+const BADGE_CLASSES = {
+  CLASSIFICATION: 'badge-cyan',
+  'OOD / AUROC': 'badge-amber',
+  CALIBRATION: 'badge-cyan',
+  'XAI FAITHFULNESS': 'badge-purple',
+  'FEW-SHOT METRIC': 'border border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300',
+  'RUNTIME LATENCY': 'badge-amber',
 };
 
 export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps> = ({
@@ -48,7 +49,7 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
 
   const headline = metrics?.headline_metrics;
   const fullEval = metrics?.full_test_eval;
-  const perClass = metrics?.per_class_metrics || [];
+  const perClass = useMemo(() => metrics?.per_class_metrics ?? [], [metrics?.per_class_metrics]);
   const relSummary = metrics?.reliability_summary;
 
   const top1Pct = headline?.v2_top1_test?.value ?? 89.76;
@@ -100,7 +101,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Top-1 Classification Accuracy',
         measuredValue: `${top1Pct.toFixed(2)}%`,
         badgeText: 'CLASSIFICATION',
-        badgeVariant: 'cyan',
         formula: 'Top-1 Accuracy = (1 / N) × Σᵢ₌₁ᴺ 𝟙(ŷᵢ = yᵢ)  =  Correct Predictions / Total Images',
         variables: [
           'N = Total test images evaluated (25,250 across 101 Food-101 classes)',
@@ -119,7 +119,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Top-5 Classification Accuracy',
         measuredValue: `${top5Pct.toFixed(2)}%`,
         badgeText: 'CLASSIFICATION',
-        badgeVariant: 'emerald',
         formula: 'Top-5 Accuracy = (1 / N) × Σᵢ₌₁ᴺ 𝟙(yᵢ ∈ Top5(p̂ᵢ))',
         variables: [
           'Top5(p̂ᵢ) = Set of the 5 classes with highest softmax probabilities for image i',
@@ -135,7 +134,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Precision (Per-Class & Macro Precision)',
         measuredValue: `${macroPrecPct.toFixed(2)}%`,
         badgeText: 'CLASSIFICATION',
-        badgeVariant: 'cyan',
         formula: 'Precision_c = TP_c / (TP_c + FP_c)   |   Macro Precision = (1 / C) × Σ_c Precision_c',
         variables: [
           'TP_c (True Positives) = Images of class c correctly predicted as c',
@@ -154,7 +152,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Recall / Sensitivity (Per-Class & Macro Recall)',
         measuredValue: `${macroRecPct.toFixed(2)}%`,
         badgeText: 'CLASSIFICATION',
-        badgeVariant: 'emerald',
         formula: 'Recall_c = TP_c / (TP_c + FN_c)   |   Macro Recall = (1 / C) × Σ_c Recall_c',
         variables: [
           'TP_c (True Positives) = Images of class c correctly predicted as c',
@@ -173,7 +170,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'F1 Score & Macro F1 Score',
         measuredValue: `${macroF1Pct.toFixed(2)}%`,
         badgeText: 'CLASSIFICATION',
-        badgeVariant: 'purple',
         formula: 'F1_c = 2 × (Precision_c × Recall_c) / (Precision_c + Recall_c)   |   Macro F1 = (1 / C) × Σ_c F1_c',
         variables: [
           'Harmonic mean penalizing extreme imbalance between Precision_c and Recall_c',
@@ -191,7 +187,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'AUROC (Area Under ROC Curve — OOD Detection)',
         measuredValue: '0.9705 avg',
         badgeText: 'OOD / AUROC',
-        badgeVariant: 'amber',
         formula:
           'TPR(t) = TP(t)/P ,  FPR(t) = FP(t)/N_neg  |  AUROC = Σ_k (FPR_{k+1} − FPR_k) × (TPR_k + TPR_{k+1}) / 2  =  P(S_ID > S_OOD)',
         variables: [
@@ -210,7 +205,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'OOD Rejection Rate (at 5th-Percentile ID Threshold)',
         measuredValue: '99.73% (Full)',
         badgeText: 'OOD / AUROC',
-        badgeVariant: 'amber',
         formula: 'Rejection Rate = |{ x ∈ OOD : max_c z_c(x) < τ }| / |OOD|   where τ = Percentile₅(S_ID_val)',
         variables: [
           'τ = 4.7534 (5th percentile of Food-101 validation Max Logits, keeping 95% of valid food)',
@@ -227,7 +221,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Expected Calibration Error (ECE — 15 Bins)',
         measuredValue: `${rawEce} → ${scaledEce}`,
         badgeText: 'CALIBRATION',
-        badgeVariant: 'cyan',
         formula: 'ECE = Σ_{m=1}^{15} (|B_m| / N) × | acc(B_m) − conf(B_m) |',
         variables: [
           'B_m = Test images whose top softmax confidence falls into bin m (width 1/15 ≈ 0.0667)',
@@ -243,7 +236,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Brier Score & Negative Log-Likelihood (NLL)',
         measuredValue: `BS ${rawBrier} | NLL 0.4558`,
         badgeText: 'CALIBRATION',
-        badgeVariant: 'purple',
         formula: 'BS = (1/N) Σᵢ Σ_c (p̂_{i,c} − y_{i,c})²   |   NLL = −(1/N) Σᵢ log(p̂_{i, yᵢ})',
         variables: [
           'p̂_{i,c} = Predicted softmax probability for class c on image i',
@@ -259,7 +251,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Grad-CAM Deletion Drop (ΔP) & Top-1 Flip Rate',
         measuredValue: '-19.7 pp | 27.0%',
         badgeText: 'XAI FAITHFULNESS',
-        badgeVariant: 'purple',
         formula: 'ΔP = mean_i [ P_masked(ŷᵢ | xᵢ^{\\20%}) − P_clean(ŷᵢ | xᵢ) ] × 100 pp   |   Flip Rate = (1/N) Σᵢ 𝟙(ŷᵢ^{\\masked} ≠ ŷᵢ)',
         variables: [
           'xᵢ^{\\20%} = Image with top 20% Grad-CAM cells on features[7] (7×7) replaced with ImageNet mean',
@@ -276,7 +267,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Cosine Nearest-Neighbor Consistency & Feature Purity',
         measuredValue: '93.46% vs 54.01%',
         badgeText: 'XAI FAITHFULNESS',
-        badgeVariant: 'cyan',
         formula: 'Sim(u, v) = (u · v) / (||u||₂ ||v||₂)   |   Purity_j = max_c N_{c,j} / 50',
         variables: [
           'u, v ∈ ℝ⁷⁶⁸ = Penultimate ConvNeXt-Tiny embeddings across 25,250 test images (LOO)',
@@ -293,7 +283,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Few-Shot Prototype AND-Margin Match & Hijack Rate',
         measuredValue: '36.47% | 0.12% hijack',
         badgeText: 'FEW-SHOT METRIC',
-        badgeVariant: 'emerald',
         formula: 'p_k = Σᵢ₌₁ᵏ vᵢ / ||Σᵢ₌₁ᵏ vᵢ||₂   |   Match ⇔ (q · p_k ≥ τ(k)) ∧ (q · p_k − max_j(q · c_j) > δ)',
         variables: [
           'p_k = Normalized custom dish centroid from k user reference embeddings',
@@ -310,7 +299,6 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
         name: 'Mean & Standard Deviation CPU Inference Latency',
         measuredValue: `${latencyMean.toFixed(2)} ms`,
         badgeText: 'RUNTIME LATENCY',
-        badgeVariant: 'amber',
         formula: 'Mean t̄ = (1 / n) Σᵢ₌₁ⁿ tᵢ   |   Sample Std s = √[ (1 / (n − 1)) Σᵢ₌₁ⁿ (tᵢ − t̄)² ]',
         variables: [
           'tᵢ = Wall-clock forward pass latency on local CPU (PyTorch fp32, single image)',
@@ -359,26 +347,24 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
   return (
     <div className="space-y-6">
       {/* Section Header + Category Filters */}
-      <div className="app-panel p-5 sm:p-6 space-y-4">
+      <div className="space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Sigma className="h-4 w-4 text-[var(--accent-cyan)]" />
-              <span className="badge-tag badge-cyan">MATHEMATICAL FORMULATIONS</span>
-              <span className="badge-tag badge-purple">WORKED COMPUTATIONS</span>
+              <Sigma className="h-4 w-4 text-[var(--color-text-accent)] shrink-0" />
+              <h2 className="text-base sm:text-lg font-semibold text-[var(--color-text)]">
+                Evaluation metrics and calculations
+              </h2>
             </div>
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--color-text)] font-mono">
-              Evaluation Metric Formulas & Step-by-Step Calculations
-            </h2>
-            <p className="text-xs text-[var(--color-text-3)] font-mono max-w-3xl">
-              Exact mathematical definitions, variable breakdowns, and worked FoodVision AI numerical calculations derived from the 25,250-image Food-101 test split and benchmark artifacts.
+            <p className="text-sm text-[var(--color-text-2)] leading-relaxed max-w-3xl">
+              Explore definitions and worked examples using the 25,250-image Food-101 test benchmark.
             </p>
           </div>
         </div>
 
         {!compact && (
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-3)] mr-1">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6" role="group" aria-label="Filter metrics">
+            <span className="col-span-full inline-flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-3)]">
               <Filter className="h-3.5 w-3.5" />
               <span>Filter:</span>
             </span>
@@ -387,6 +373,7 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
                 key={btn.id}
                 type="button"
                 onClick={() => setSelectedCategory(btn.id)}
+                aria-pressed={selectedCategory === btn.id}
                 className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all cursor-pointer ${
                   selectedCategory === btn.id
                     ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40'
@@ -403,7 +390,7 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
       {/* Interactive Per-Class Precision / Recall / F1 Verifier */}
       {!compact && (selectedCategory === 'all' || selectedCategory === 'classification') && (
         <div className="app-panel p-5 sm:p-6 space-y-4 font-mono">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3.5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-3.5">
             <div className="flex items-start gap-2.5">
               <Calculator className="h-4 w-4 text-[var(--accent-emerald)] shrink-0 mt-0.5" />
               <div>
@@ -419,7 +406,7 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
               aria-label="Select Food-101 dish for metric calculation"
               value={activeClassRecord.class_name}
               onChange={(e) => setSelectedClassName(e.target.value)}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text)] font-mono focus:outline-hidden focus:border-[var(--accent-cyan)] cursor-pointer"
+              className="min-h-[44px] min-w-0 max-w-full lg:shrink-0 px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text)] font-mono focus:outline-hidden focus:border-[var(--accent-cyan)] cursor-pointer"
             >
               {(perClass.length > 0
                 ? perClass
@@ -432,7 +419,7 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
             </select>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3.5 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs [overflow-wrap:anywhere]">
             <div className="p-3.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] space-y-1">
               <span className="text-[var(--color-text-3)] uppercase block">Confusion Counts (n={classSupport})</span>
               <div className="text-[var(--color-text)] font-semibold">
@@ -477,24 +464,28 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
       )}
 
       {/* Formula & Calculation Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {visibleCards.map((card) => (
-          <div
-            key={card.id}
-            className="app-panel p-5 space-y-3.5 font-mono flex flex-col justify-between"
-          >
-            <div className="space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 [overflow-wrap:anywhere]">
+        {visibleCards.map((card) => {
+          // F1 combines precision and recall. Give it a full row so the next category starts together.
+          const summary = card.id === 'f1-score';
+          return (
+            <div
+              key={card.id}
+              className={`app-panel grid min-w-0 grid-cols-1 gap-3 p-4 sm:p-5 font-mono ${
+                summary ? 'lg:col-span-full lg:grid-cols-2 lg:gap-x-6' : 'lg:row-span-5 lg:grid-rows-subgrid'
+              }`}
+            >
               {/* Card Header */}
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <span className={BADGE_CLASSES[card.badgeVariant]}>{card.badgeText}</span>
+              <div className="col-span-full grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+                <div className="flex min-w-0 flex-col items-start gap-1.5">
+                  <span className={`badge-tag ${BADGE_CLASSES[card.badgeText]}`}>{card.badgeText}</span>
                   <h3 className="text-sm font-semibold text-[var(--color-text)] leading-snug">
                     {card.name}
                   </h3>
                 </div>
-                <div className="px-3 py-1.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-right shrink-0">
-                  <span className="text-[10px] text-[var(--color-text-3)] uppercase block">Measured</span>
-                  <span className="text-sm font-semibold text-[var(--color-text-accent)]">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] px-3 py-1.5 sm:flex-col sm:items-end">
+                  <span className="text-[10px] text-[var(--color-text-3)] uppercase">Measured</span>
+                  <span className="text-sm font-semibold tabular-nums text-[var(--color-text-accent)]">
                     {card.measuredValue}
                   </span>
                 </div>
@@ -511,7 +502,7 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
               </div>
 
               {/* Variables */}
-              <ul className="space-y-1 text-[11px] text-[var(--color-text-2)] list-disc list-inside">
+              <ul className={`space-y-1 pl-4 text-xs text-[var(--color-text-2)] list-disc ${summary ? 'lg:col-start-1' : ''}`}>
                 {card.variables.map((v, idx) => (
                   <li key={idx} className="leading-relaxed">
                     {v}
@@ -520,23 +511,23 @@ export const MetricCalculationsSection: React.FC<MetricCalculationsSectionProps>
               </ul>
 
               {/* Worked Numerical Calculation */}
-              <div className="p-3 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] text-xs space-y-1">
+              <div className={`p-3 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] text-xs space-y-1 ${summary ? 'lg:col-start-2 lg:row-start-2 lg:row-span-2' : ''}`}>
                 <span className="text-[10px] uppercase text-[var(--accent-emerald)] font-semibold flex items-center gap-1">
                   <CheckCircle2 className="h-3 w-3" />
                   <span>FoodVision AI Worked Calculation</span>
                 </span>
-                <p className="text-[11px] text-[var(--color-text)] leading-relaxed break-words">
+                <p className="text-xs text-[var(--color-text)] leading-relaxed break-words">
                   {card.workedCalculation}
                 </p>
               </div>
-            </div>
 
-            {/* Interpretation */}
-            <p className="text-[11px] text-[var(--color-text-3)] border-t border-[var(--color-line)] pt-2.5 leading-relaxed">
-              {card.interpretation}
-            </p>
-          </div>
-        ))}
+              {/* Interpretation */}
+              <p className="col-span-full text-xs text-[var(--color-text-3)] border-t border-[var(--color-line)] pt-2.5 leading-relaxed">
+                {card.interpretation}
+              </p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

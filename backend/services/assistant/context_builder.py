@@ -19,7 +19,10 @@ Guarantees:
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+import re
+from typing import List, Optional
+
+from backend.schemas.nutrition import NutritionEstimateRequest
 
 from backend.schemas.assistant_v3 import AssistantContextInput
 from backend.inference import engine as classifier_engine
@@ -39,6 +42,7 @@ class AssistantContextBuilder:
         input_context: Optional[AssistantContextInput] = None,
         image_bytes: Optional[bytes] = None,
         include_user_context: bool = False,
+        message: str = "",
     ) -> AssistantContextInput:
         """
         Builds a comprehensive AssistantContextInput from available sources.
@@ -63,36 +67,42 @@ class AssistantContextBuilder:
             except Exception as e:
                 logger.warning("Context builder image classification failed: %s", e)
 
-        # 2. If dish is known but nutrition is missing, look up baseline serving
+        # A single explicit food name can ground a text-only question.
+        # Never select one arbitrarily in a comparison or override a photo.
+        catalog = get_nutrition_service()
+        if message and not image_bytes and not ctx.dish_name and not ctx.raw_class:
+            text = message.casefold().replace("-", " ")
+            matches = [
+                row for row in catalog.list_supported_foods()
+                if any(re.search(r"\b" + re.escape(name.casefold()) + r"\b", text)
+                       for name in (row["food_key"].replace("_", " "), row["display_name"]))
+            ]
+            if len(matches) == 1:
+                ctx.raw_class = matches[0]["food_key"]
+                ctx.dish_name = matches[0]["display_name"]
+
         dish_key = (ctx.raw_class or ctx.dish_name or "").strip().lower().replace(" ", "_")
-        if dish_key and ctx.calories_kcal is None:
-            try:
-                nut_service = get_nutrition_service()
-                food_ref = nut_service.get_food_reference(dish_key)
-                if food_ref:
-                    ctx.calories_kcal = float(food_ref.calories_per_serving)
-                    ctx.protein_g = float(food_ref.protein_g) if food_ref.protein_g is not None else None
-                    ctx.carbs_g = float(food_ref.carbs_g) if food_ref.carbs_g is not None else None
-                    ctx.fat_g = float(food_ref.fat_g) if food_ref.fat_g is not None else None
-                    if food_ref.serving_weight_g and ctx.portion_mass_g is None:
-                        ctx.portion_mass_g = float(food_ref.serving_weight_g)
-                        ctx.portion_is_user_confirmed = False
-                else:
-                    # Check custom dishes store
-                    from backend.dish_store import dish_store
-                    custom = dish_store.get_dish(dish_key) or dish_store.get_dish(dish_key.replace("_", " "))
-                    if custom and custom.recipe and custom.recipe.nutrition:
-                        nut = custom.recipe.nutrition
-                        ctx.calories_kcal = float(nut.calories_per_serving)
-                        ctx.protein_g = float(nut.protein_g) if nut.protein_g is not None else None
-                        ctx.carbs_g = float(nut.carbs_g) if nut.carbs_g is not None else None
-                        ctx.fat_g = float(nut.fat_g) if nut.fat_g is not None else None
-                        if ctx.portion_mass_g is None and nut.serving_weight_g:
-                            ctx.portion_mass_g = float(nut.serving_weight_g)
-                        if not ctx.ingredients_assumed and custom.recipe.ingredients:
-                            ctx.ingredients_assumed = [ing.name for ing in custom.recipe.ingredients]
-            except Exception as e:
-                logger.debug("Baseline nutrition lookup skipped: %s", e)
+        if dish_key and not ctx.is_low_confidence and (ctx.dish_confidence is None or ctx.dish_confidence >= 0.4):
+            values = {}
+            if catalog.get_reference(dish_key):
+                if ctx.portion_mass_g is None or 0 < ctx.portion_mass_g <= 2000:
+                    estimate = catalog.estimate_nutrition(NutritionEstimateRequest(
+                        food_key=dish_key,
+                        serving_size="custom" if ctx.portion_mass_g else "medium",
+                        custom_weight_g=ctx.portion_mass_g,
+                    ))
+                    values = estimate.nutrients_per_serving.model_dump()
+                    ctx.portion_mass_g = estimate.serving_weight_g
+            elif not ctx.portion_mass_g and dish_key.startswith("dish_"):
+                from backend.dish_store import dish_store
+                dish = dish_store.get_dish(dish_key) or {}
+                recipe = dish.get("recipe") or {}
+                values = recipe.get("nutrition") or {}
+
+            for field in ("calories_kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "sodium_mg"):
+                key = "carbohydrates_g" if field == "carbs_g" else field
+                if getattr(ctx, field) is None and values.get(key) is not None:
+                    setattr(ctx, field, values[key])
 
         # 3. Track incomplete / unassayed nutrients
         incomplete: List[str] = []

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Settings, Sparkles, Utensils } from 'lucide-react';
+import { Settings, Sparkles } from 'lucide-react';
 import type { DiscoveryCatalogItem, DiscoveryPreferences } from '@/types/discovery';
 import { DiscoveryFoodCard } from './DiscoveryFoodCard';
 
@@ -82,17 +82,17 @@ export const PersonalizedRecommendations: React.FC<PersonalizedRecommendationsPr
 
   if (!hasPreferences || recommendedDishes.length === 0) {
     return (
-      <div className={`rounded-3xl border border-[var(--card-border)] bg-gradient-to-r from-[var(--accent-cyan)]/5 via-[var(--color-surface-1)] to-[var(--accent-purple)]/5 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 ${className}`}>
+      <div className={`app-panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${className}`}>
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/30">
+          <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)]">
             <Sparkles className="w-6 h-6" />
           </div>
           <div>
             <h3 className="text-base font-bold text-[var(--color-text)]">
-              Personalize Your Food Discovery
+              Personalize your gallery
             </h3>
-            <p className="text-xs text-[var(--color-text-2)] max-w-lg">
-              Set your favorite cuisines, categories, and dietary lifestyles to receive customized catalog suggestions.
+            <p className="text-sm mt-1 text-[var(--color-text-2)] max-w-lg">
+              Choose your favorite cuisines and dietary preferences to get dish suggestions.
             </p>
           </div>
         </div>

@@ -16,14 +16,14 @@ export const SearchPreview: React.FC<SearchPreviewProps> = ({
   onSearch,
   isSearching,
 }) => {
-  const [previewUrl, setPreviewUrl] = useState<string>('');
+  const imageRef = React.useRef<HTMLImageElement>(null);
   const [topK, setTopK] = useState<number>(5);
   const [useThreshold, setUseThreshold] = useState<boolean>(false);
   const [threshold, setThreshold] = useState<number>(0.5);
 
   useEffect(() => {
     const url = URL.createObjectURL(imageFile);
-    setPreviewUrl(url);
+    if (imageRef.current) imageRef.current.src = url;
     return () => URL.revokeObjectURL(url);
   }, [imageFile]);
 
@@ -38,13 +38,11 @@ export const SearchPreview: React.FC<SearchPreviewProps> = ({
       <div className="flex flex-col md:flex-row items-center gap-6">
         {/* Preview Frame */}
         <div className="relative h-56 w-56 shrink-0 overflow-hidden rounded-2xl border-2 border-[var(--accent-cyan)]/30 bg-[var(--color-surface-2)] shadow-sm">
-          {previewUrl && (
-            <img
-              src={previewUrl}
+          <img
+              ref={imageRef}
               alt="Query food preview"
               className="h-full w-full object-cover"
-            />
-          )}
+          />
           <div className="absolute bottom-2 left-2 right-2 rounded-md bg-black/60 backdrop-blur-md px-2 py-1 text-center text-[10px] font-mono text-white truncate">
             {imageFile.name} ({fileSizeMb} MB)
           </div>
@@ -152,7 +150,7 @@ export const SearchPreview: React.FC<SearchPreviewProps> = ({
               type="button"
               onClick={handleSearchClick}
               disabled={isSearching}
-              className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] px-6 py-3 text-sm font-bold text-black shadow-lg hover:shadow-[0_0_24px_rgba(0,240,255,0.4)] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-accent)] px-6 py-3 text-sm font-bold text-[var(--color-on-accent)] shadow-lg hover:shadow-[0_0_24px_rgba(0,240,255,0.4)] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
             >
               {isSearching ? (
                 <>

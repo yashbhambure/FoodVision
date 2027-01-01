@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { AlertCircle, Image as ImageIcon, UploadCloud } from 'lucide-react';
+import { AlertCircle, UploadCloud } from 'lucide-react';
 import {
-  MAX_DISCOVERY_UPLOAD_BYTES,
   SUPPORTED_DISCOVERY_MIME_TYPES,
   validateDiscoveryUploadFile,
 } from '@/services/discoveryApi';

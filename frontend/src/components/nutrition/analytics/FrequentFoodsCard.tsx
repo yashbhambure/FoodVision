@@ -3,14 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   UtensilsCrossed,
-  Calendar,
-  Clock,
   Sparkles,
-  Flame,
-  Activity,
-  Layers,
-  ChevronRight,
-  Info,
 } from 'lucide-react';
 import type { FrequentFoodItem, FrequentFoodsResponse } from '@/types/nutrition';
 import { fetchFrequentFoods } from '@/services/nutritionApi';

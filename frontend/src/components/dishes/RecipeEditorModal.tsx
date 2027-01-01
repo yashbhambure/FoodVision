@@ -5,19 +5,14 @@ import {
   AlertCircle,
   ArrowDown,
   ArrowUp,
-  BookOpen,
   Calculator,
   CheckCircle2,
   ChefHat,
-  Clock,
-  Flame,
   Info,
   Loader2,
   Plus,
   Sparkles,
-  Timer,
   Trash2,
-  Utensils,
   X,
 } from 'lucide-react';
 import {
@@ -127,7 +122,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
   const [cookingTips, setCookingTips] = useState<string[]>(
     existingRecipe?.cooking_tips || []
   );
-  const [newTipInput, setNewTipInput] = useState<string>('');
+
 
   // Provenance
   const [sourceType, setSourceType] = useState<'manual' | 'ai_suggested' | 'verified_reference'>(
@@ -241,16 +236,6 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
     setDietaryFlags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
     );
-  };
-
-  const handleAddTip = () => {
-    if (!newTipInput.trim()) return;
-    setCookingTips((prev) => [...prev, newTipInput.trim()]);
-    setNewTipInput('');
-  };
-
-  const handleRemoveTip = (index: number) => {
-    setCookingTips((prev) => prev.filter((_, i) => i !== index));
   };
 
   // --- AI Recipe Generation ---
@@ -693,7 +678,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
 
           {/* Section 2: Structured Ingredients */}
           <div className="space-y-4 pt-4 border-t border-[var(--color-line)]">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-mono font-semibold text-[var(--accent-cyan)] uppercase tracking-wide block">
                   2. Structured Ingredients ({ingredients.length})
@@ -716,7 +701,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
               {ingredients.map((ing, idx) => (
                 <div
                   key={ing.id || idx}
-                  className="p-3.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] grid grid-cols-12 gap-2 sm:gap-3 items-center"
+                  className="p-3.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] grid grid-cols-12 gap-2 sm:gap-3 items-center [&>div]:min-w-0"
                 >
                   {/* Order control */}
                   <div className="col-span-1 flex flex-col items-center justify-center gap-1">
@@ -739,7 +724,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                   </div>
 
                   {/* Name */}
-                  <div className="col-span-5 sm:col-span-4">
+                  <div className="col-span-11 sm:col-span-4">
                     <input
                       type="text"
                       placeholder="Ingredient name"
@@ -750,7 +735,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                   </div>
 
                   {/* Quantity */}
-                  <div className="col-span-3 sm:col-span-2">
+                  <div className="col-span-6 sm:col-span-2">
                     <input
                       type="number"
                       step="any"
@@ -765,7 +750,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                   </div>
 
                   {/* Unit Selector */}
-                  <div className="col-span-3 sm:col-span-2">
+                  <div className="col-span-6 sm:col-span-2">
                     <select
                       value={ing.unit}
                       onChange={(e) => handleUpdateIngredient(idx, 'unit', e.target.value)}
@@ -780,7 +765,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                   </div>
 
                   {/* Preparation Notes */}
-                  <div className="col-span-10 sm:col-span-2">
+                  <div className="col-span-9 sm:col-span-2">
                     <input
                       type="text"
                       placeholder="Notes (optional)"
@@ -791,7 +776,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                   </div>
 
                   {/* Delete button */}
-                  <div className="col-span-2 sm:col-span-1 flex justify-end">
+                  <div className="col-span-3 sm:col-span-1 flex justify-end">
                     <button
                       type="button"
                       onClick={() => handleRemoveIngredient(idx)}
@@ -807,7 +792,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
 
           {/* Section 3: Preparation & Cooking Steps */}
           <div className="space-y-4 pt-4 border-t border-[var(--color-line)]">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-mono font-semibold text-[var(--accent-cyan)] uppercase tracking-wide block">
                   3. Step-by-Step Instructions ({steps.length})
@@ -833,7 +818,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                   className="p-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
+                    <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                       <span className="w-6 h-6 rounded-full bg-[var(--accent-cyan)]/20 text-[var(--accent-cyan)] font-bold flex items-center justify-center text-xs font-mono">
                         {step.step_number}
                       </span>
@@ -842,7 +827,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                         onChange={(e) =>
                           handleUpdateStep(idx, 'stage', e.target.value as 'preparation' | 'cooking')
                         }
-                        className="min-h-[44px] px-2.5 py-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-mono text-[var(--color-text)] font-semibold"
+                        className="min-h-[44px] min-w-0 max-w-full px-2.5 py-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-mono text-[var(--color-text)] font-semibold"
                       >
                         <option value="preparation">Preparation (Mise en Place)</option>
                         <option value="cooking">Cooking Stage</option>
@@ -852,11 +837,11 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
                         placeholder="Step Title (e.g. Sauté Aromatics)"
                         value={step.title || ''}
                         onChange={(e) => handleUpdateStep(idx, 'title', e.target.value)}
-                        className="min-h-[44px] px-3 py-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-mono text-[var(--color-text)]"
+                        className="min-h-[44px] min-w-0 w-full sm:w-auto px-3 py-1.5 rounded-lg border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-mono text-[var(--color-text)]"
                       />
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <input
                         type="number"
                         placeholder="Mins"
@@ -1057,7 +1042,7 @@ export const RecipeEditorModal: React.FC<RecipeEditorModalProps> = ({
               type="button"
               onClick={handleSaveRecipe}
               disabled={isSaving}
-              className="min-h-[44px] min-w-[44px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] text-black text-xs font-mono font-semibold hover:opacity-95 transition-all flex items-center justify-center gap-2 flex-1 sm:flex-none shadow-md disabled:opacity-50"
+              className="min-h-[44px] min-w-[44px] px-6 py-2.5 rounded-xl bg-[var(--color-accent)] text-[var(--color-on-accent)] text-xs font-mono font-semibold hover:opacity-95 transition-all flex items-center justify-center gap-2 flex-1 sm:flex-none shadow-md disabled:opacity-50"
             >
               {isSaving ? (
                 <>

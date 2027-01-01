@@ -6,6 +6,7 @@
  * Displays "No strongly supporting region found for this dish" when heatmap is empty.
  */
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Flame,
@@ -18,7 +19,7 @@ import {
 import { explainImage } from '../../services/api';
 import type { ExplainResponse } from '../../types';
 
-export function isHeatmapEmpty(heatmap?: number[][] | null, threshold: number = 0.05): boolean {
+function isHeatmapEmpty(heatmap?: number[][] | null, threshold: number = 0.05): boolean {
   if (!heatmap || !Array.isArray(heatmap) || heatmap.length === 0) return true;
   let positiveCount = 0;
   for (const row of heatmap) {
@@ -83,7 +84,7 @@ export const GradCamView: React.FC<GradCamViewProps> = ({
   }, [predictedClass]);
 
   // Load explanation using features[7] only
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (!imageFile) {
       setExplanation(null);
       return;
@@ -113,7 +114,7 @@ export const GradCamView: React.FC<GradCamViewProps> = ({
     return () => {
       active = false;
     };
-  }, [imageFile, targetClassIdx]);
+  }), [imageFile, targetClassIdx]);
 
   const isEmpty = isHeatmapEmpty(explanation?.heatmap);
 

@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'FoodVision Research & Engineering' }],
   icons: {
-    icon: '/foodvision-logo.png',
-    shortcut: '/foodvision-logo.png',
-    apple: '/foodvision-logo.png',
+    icon: { url: '/neural-leaf-icon.png', type: 'image/png', sizes: '48x48' },
+    shortcut: '/neural-leaf-icon.png',
+    apple: { url: '/neural-leaf.png', sizes: '180x180' },
   },
   openGraph: {
     title: 'FoodVision — Visual Food Recognition & Reliability',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#080B12',
+  themeColor: '#090e13',
   width: 'device-width',
   initialScale: 1,
 };
@@ -42,15 +42,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        <link
-          rel="preload"
-          href="/fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
+        <link rel="preload" href="/fonts/GoogleSans-VariableFont_GRAD,opsz,wght.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -70,7 +64,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased selection:bg-[#00F0FF]/20 selection:text-[#00F0FF] min-h-screen flex flex-col bg-[var(--color-bg,#080B12)] text-[var(--color-text,#E0E7FF)]">
+      <body className="antialiased selection:bg-[var(--color-accent)] selection:text-[var(--color-on-accent)] min-h-screen flex flex-col bg-[var(--color-bg,#080B12)] text-[var(--color-text,#E0E7FF)]">
         {/* WCAG 2.2 AA: Skip to main content bypass mechanism */}
         <a
           href="#main-content"
@@ -80,25 +74,17 @@ export default function RootLayout({
         </a>
         <DynamicGrid />
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 md:px-8 py-6 relative z-10 focus:outline-hidden">
+        <main id="main-content" tabIndex={-1} className="site-container flex-1 py-6 sm:py-8 relative focus:outline-hidden">
           {children}
         </main>
-        <footer className="border-t border-[var(--card-border)] bg-[var(--color-surface-1)] shadow-xs py-6 text-center text-xs text-[var(--color-text-3)] font-mono relative z-10">
-          <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 md:px-8">
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-[var(--color-text-2)]">FoodVision</span>
-              <span>·</span>
-              <span>ConvNeXt-Tiny (27.9M params)</span>
-              <span>·</span>
-              <span>Food-101 Benchmark</span>
-            </div>
-            <div className="flex items-center gap-4">
-              <span>Local CPU Execution</span>
-              <span>·</span>
-              <span>No Cloud Uploads</span>
-              <span>·</span>
-              <span className="text-[var(--color-text-accent)]">Reliability &amp; Accuracy Verified</span>
-            </div>
+        <footer className="relative border-t border-[var(--color-line)] bg-[var(--color-bg)] text-xs text-[var(--color-text-3)]">
+          <div className="site-container flex flex-wrap items-center justify-between gap-3 py-5">
+            <span className="inline-flex items-center gap-2 font-medium"><img src="/neural-leaf.png" width={24} height={24} className="rounded-full" alt="" /> FoodVision</span>
+            <span className="flex flex-wrap gap-x-4 gap-y-2">
+              <a href="/insights/">Model insights</a>
+              <a href="/settings/privacy/">Privacy</a>
+              <a href="/settings/">Settings</a>
+            </span>
           </div>
         </footer>
       </body>

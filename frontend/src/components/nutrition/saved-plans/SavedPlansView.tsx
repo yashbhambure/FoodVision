@@ -1,13 +1,11 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
-  ArrowRight,
   BookmarkCheck,
-  Calendar,
-  CheckCircle2,
   Eye,
   Flame,
   Layers,
@@ -26,6 +24,7 @@ import {
 } from '@/services/nutritionApi';
 import { MealPlanOverview } from '../planner/MealPlanOverview';
 import { DailyPlanLayout } from '../planner/DailyPlanLayout';
+import { PageHeader } from '@/components/common/PageHeader';
 
 export const SavedPlansView: React.FC = () => {
   const [plans, setPlans] = useState<SavedPlanMetadata[]>([]);
@@ -58,9 +57,9 @@ export const SavedPlansView: React.FC = () => {
     }
   };
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     loadPlans();
-  }, []);
+  }), []);
 
   const handleOpenPlan = async (planId: string) => {
     try {
@@ -106,55 +105,44 @@ export const SavedPlansView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300 pb-12">
+    <div className="space-y-6 animate-in fade-in duration-300">
       {/* 1. Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-5">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <div className="rounded-xl p-2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-xs">
-              <BookmarkCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-text)]">
-                  Saved Meal Plans
-                </h1>
-                <span className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface-2)] px-2 py-0.5 text-xs font-mono text-[var(--color-text-3)]">
-                  {plans.length} {plans.length === 1 ? 'plan' : 'plans'}
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-[var(--color-text-3)]">
-                Access, review, and reference your saved deterministic meal plans
-              </p>
-            </div>
-          </div>
-        </div>
+      <PageHeader
+        title="Saved Meal Plans"
+        description="Revisit the meals, portions, and nutrition targets in each plan."
+        icon={<BookmarkCheck className="w-5 h-5" />}
+        badges={
+          <span className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface-2)] px-2 py-0.5 text-xs font-medium text-[var(--color-text-2)] whitespace-nowrap">
+            {plans.length} {plans.length === 1 ? 'plan' : 'plans'}
+          </span>
+        }
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => loadPlans(true)}
+              disabled={refreshing || loading}
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden disabled:opacity-50 inline-flex items-center justify-center"
+              title="Refresh saved plans list"
+              aria-label="Refresh saved plans list"
+            >
+              <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[var(--color-text-accent)]' : ''}`} />
+            </button>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => loadPlans(true)}
-            disabled={refreshing || loading}
-            className="p-2.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden disabled:opacity-50"
-            title="Refresh saved plans list"
-            aria-label="Refresh saved plans list"
-          >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-cyan-400' : ''}`} />
-          </button>
-
-          <Link
-            href="/meal-planner"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[var(--color-accent)] to-indigo-600 hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all focus:outline-hidden"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Generate New Plan</span>
-          </Link>
-        </div>
-      </div>
+            <Link
+              href="/meal-planner"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all focus:outline-hidden whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Generate New Plan</span>
+            </Link>
+          </>
+        }
+      />
 
       {/* 2. Error Message */}
       {errorMessage && (
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-300 flex items-center justify-between gap-3">
+        <div className="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-800 dark:text-rose-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMessage}</span>
@@ -180,7 +168,7 @@ export const SavedPlansView: React.FC = () => {
 
       {/* 4. Empty State */}
       {!loading && plans.length === 0 && (
-        <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-1)] p-12 text-center space-y-4">
+        <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-1)] px-5 py-8 sm:py-12 text-center space-y-4">
           <div className="mx-auto w-16 h-16 rounded-full bg-[var(--color-surface-2)] flex items-center justify-center text-[var(--color-text-3)]">
             <BookmarkCheck className="w-8 h-8 opacity-50" />
           </div>
@@ -195,7 +183,7 @@ export const SavedPlansView: React.FC = () => {
           </div>
           <Link
             href="/meal-planner"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>Create Your First Meal Plan</span>

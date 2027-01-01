@@ -1,19 +1,17 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
-  Calendar,
   CheckCircle2,
   Clock,
   AlertCircle,
   HelpCircle,
   Sparkles,
   ArrowRight,
-  TrendingUp,
   RefreshCw,
   Bookmark,
-  Layers,
 } from 'lucide-react';
 import type { PlanProgressSummary, PlansProgressResponse } from '@/types/nutrition';
 import { fetchSavedPlansProgress } from '@/services/nutritionApi';
@@ -40,9 +38,9 @@ export const SavedPlanProgressCard: React.FC<SavedPlanProgressCardProps> = ({ on
     }
   };
 
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     loadPlansProgress();
-  }, []);
+  }), []);
 
   const renderStatusBadge = (status: string) => {
     switch (status) {
@@ -114,7 +112,7 @@ export const SavedPlanProgressCard: React.FC<SavedPlanProgressCardProps> = ({ on
         </div>
         <Link
           href="/meal-planner"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[var(--color-accent)] to-indigo-600 text-white hover:brightness-110 transition-all shadow-md shadow-[var(--color-accent)]/20"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] text-[var(--color-on-accent)] hover:brightness-110 transition-all shadow-sm"
         >
           <Sparkles className="w-4 h-4" /> Go to Meal Planner
         </Link>

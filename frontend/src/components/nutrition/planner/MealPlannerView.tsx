@@ -7,9 +7,6 @@ import {
   BookmarkCheck,
   CalendarDays,
   CheckCircle2,
-  Clock,
-  Sparkles,
-  UtensilsCrossed,
 } from 'lucide-react';
 import type {
   DailyNutrientValues,
@@ -28,6 +25,7 @@ import {
   generateMealPlan,
 } from '@/services/nutritionApi';
 import { PlannerConfigPanel } from './PlannerConfigPanel';
+import { PageHeader } from '@/components/common/PageHeader';
 import { MealPlanOverview } from './MealPlanOverview';
 import { DailyPlanLayout } from './DailyPlanLayout';
 import { PortionAdjustmentModal } from './PortionAdjustmentModal';
@@ -230,40 +228,22 @@ export const MealPlannerView: React.FC = () => {
     : [];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300 pb-12">
+    <div className="space-y-6 animate-in fade-in duration-300">
       {/* 1. Header & Saved Plans Navigation Link */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-5">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <div className="rounded-xl p-2 bg-gradient-to-br from-indigo-500/20 to-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30 shadow-xs">
-              <CalendarDays className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-text)]">
-                  Smart Meal Planning Engine
-                </h1>
-                <span className="rounded-md border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-[var(--color-accent)] font-semibold">
-                  Phase 5C
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-[var(--color-text-3)]">
-                Deterministic, explainable recommendation with variety control and portion scaling
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
+      <PageHeader
+        title="Meal planner"
+        description="Build balanced meal plans tailored to your targets, variety preferences, and portion sizes."
+        icon={<CalendarDays className="w-5 h-5" />}
+        actions={
           <Link
             href="/meal-plans"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden whitespace-nowrap"
           >
-            <BookmarkCheck className="w-4 h-4 text-emerald-400" />
+            <BookmarkCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>Saved Meal Plans</span>
           </Link>
-        </div>
-      </div>
+        }
+      />
 
       {/* 2. Advisory Disclaimer */}
       {profile && (
@@ -275,7 +255,7 @@ export const MealPlannerView: React.FC = () => {
 
       {/* 3. Success / Error Feedback */}
       {errorMessage && (
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-300 flex items-center justify-between gap-3">
+        <div className="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-xs sm:text-sm text-rose-800 dark:text-rose-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{errorMessage}</span>

@@ -108,7 +108,7 @@ export const SimilarityResults: React.FC<SimilarityResultsProps> = ({
           <button
             type="button"
             onClick={onReset}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-xs font-bold text-black cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-xs font-bold text-[var(--color-on-accent)] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Search Again</span>

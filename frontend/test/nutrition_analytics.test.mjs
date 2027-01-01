@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const TYPES_PATH = path.resolve('frontend/src/types/nutrition.ts');
 const API_PATH = path.resolve('frontend/src/services/nutritionApi.ts');
-const VIEW_PATH = path.resolve('frontend/src/components/nutrition/analytics/NutritionAnalyticsView.tsx');
+
 const PAGE_PATH = path.resolve('frontend/src/app/nutrition/insights/page.tsx');
 const NAVBAR_PATH = path.resolve('frontend/src/components/layout/Navbar.tsx');
 const DASHBOARD_PATH = path.resolve('frontend/src/components/nutrition/dashboard/NutritionDashboard.tsx');

@@ -1,22 +1,20 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
+import { useHydrated } from '@/hooks/useHydrated';
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import {
   TrendingUp,
-  Calendar,
-  Clock,
   Globe,
   RefreshCw,
   AlertCircle,
-  Plus,
   History,
   Sparkles,
   BarChart3,
   CalendarDays,
   ShieldCheck,
   BookmarkCheck,
-  Compass,
 } from 'lucide-react';
 import type { DailyAnalyticsResponse, WeeklyAnalyticsResponse } from '@/types/nutrition';
 import { fetchDailyAnalytics, fetchWeeklyAnalytics } from '@/services/nutritionApi';
@@ -28,6 +26,7 @@ import { WeeklyCompletenessCard } from './WeeklyCompletenessCard';
 import { AccessibleAnalyticsTable } from './AccessibleAnalyticsTable';
 import { DailyAnalyticsBreakdown } from './DailyAnalyticsBreakdown';
 import { SavedPlanProgressCard } from './SavedPlanProgressCard';
+import { PageHeader } from '@/components/common/PageHeader';
 import { PlanComparisonView } from './PlanComparisonView';
 import { FrequentFoodsCard } from './FrequentFoodsCard';
 import { CuisineInsightsCard } from './CuisineInsightsCard';
@@ -45,7 +44,9 @@ const COMMON_TIMEZONES = [
 export const NutritionAnalyticsView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'weekly' | 'daily' | 'insights' | 'ai-intelligence'>('weekly');
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
-  const [timezone, setTimezone] = useState<string>('Asia/Kolkata');
+  const hydrated = useHydrated();
+  const [selectedTimezone, setTimezone] = useState<string>();
+  const timezone = selectedTimezone ?? (hydrated ? Intl.DateTimeFormat().resolvedOptions().timeZone : null) ?? 'Asia/Kolkata';
   const [selectedDate, setSelectedDate] = useState<string>(() => {
     const today = new Date();
     const y = today.getFullYear();
@@ -60,15 +61,6 @@ export const NutritionAnalyticsView: React.FC = () => {
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Auto-detect browser timezone on mount
-  useEffect(() => {
-    try {
-      const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (userTz) {
-        setTimezone(userTz);
-      }
-    } catch {}
-  }, []);
 
   // Fetch analytics data
   const loadAnalytics = useCallback(async (isSilent = false) => {
@@ -93,96 +85,79 @@ export const NutritionAnalyticsView: React.FC = () => {
     }
   }, [selectedDate, timezone]);
 
-  useEffect(() => {
-    loadAnalytics();
-  }, [loadAnalytics]);
+  useEffect(() => scheduleRequest(() => {
+    if (hydrated) loadAnalytics();
+  }), [hydrated, loadAnalytics]);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300 pb-16">
+    <div className="space-y-6 animate-in fade-in duration-300">
       {/* 1. Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-5">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5">
-            <div className="rounded-xl p-2 bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 text-cyan-400 border border-cyan-500/30 shadow-xs">
-              <TrendingUp className="w-6 h-6" />
+      <PageHeader
+        title="Nutrition trends"
+        description="Explore daily intake, weekly averages, and progress toward your nutrition targets."
+        icon={<TrendingUp className="w-5 h-5" />}
+        actions={
+          <>
+            {/* Timezone Selector */}
+            <div className="min-h-[44px] flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs text-[var(--color-text-2)]">
+              <Globe className="w-3.5 h-3.5 text-[var(--color-text-accent)] shrink-0" />
+              <select
+                value={timezone}
+                onChange={(e) => setTimezone(e.target.value)}
+                className="bg-transparent text-xs text-[var(--color-text)] focus:outline-hidden cursor-pointer"
+                aria-label="Select Timezone for Calendar Boundaries"
+              >
+                {COMMON_TIMEZONES.includes(timezone) ? null : (
+                  <option value={timezone} className="bg-[var(--color-surface-2)]">
+                    {timezone} (Local)
+                  </option>
+                )}
+                {COMMON_TIMEZONES.map((tz) => (
+                  <option key={tz} value={tz} className="bg-[var(--color-surface-2)]">
+                    {tz}
+                  </option>
+                ))}
+              </select>
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-text)]">
-                  Nutrition Analytics &amp; Progress
-                </h1>
-                <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-semibold">
-                  Phase 5E
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-[var(--color-text-3)]">
-                Calorie intake trends, logged-day averages, category breakdown, and progress tracking
-              </p>
-            </div>
-          </div>
-        </div>
 
-        {/* Global Controls & Action Links */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Timezone Selector */}
-          <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs text-[var(--color-text-2)]">
-            <Globe className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <select
-              value={timezone}
-              onChange={(e) => setTimezone(e.target.value)}
-              className="bg-transparent font-mono focus:outline-hidden cursor-pointer"
-              aria-label="Select Timezone for Calendar Boundaries"
+            {/* Refresh Button */}
+            <button
+              type="button"
+              onClick={() => loadAnalytics(true)}
+              disabled={isRefreshing || isLoading}
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden disabled:opacity-50 inline-flex items-center justify-center"
+              title="Refresh analytics data"
+              aria-label="Refresh analytics data"
             >
-              {COMMON_TIMEZONES.includes(timezone) ? null : (
-                <option value={timezone} className="bg-[var(--color-surface-2)]">
-                  {timezone} (Local)
-                </option>
-              )}
-              {COMMON_TIMEZONES.map((tz) => (
-                <option key={tz} value={tz} className="bg-[var(--color-surface-2)]">
-                  {tz}
-                </option>
-              ))}
-            </select>
-          </div>
+              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[var(--color-text-accent)]' : ''}`} />
+            </button>
 
-          {/* Refresh Button */}
-          <button
-            type="button"
-            onClick={() => loadAnalytics(true)}
-            disabled={isRefreshing || isLoading}
-            className="p-2.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden disabled:opacity-50"
-            title="Refresh analytics data"
-            aria-label="Refresh analytics data"
-          >
-            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-cyan-400' : ''}`} />
-          </button>
+            {/* Link to Meal Logs */}
+            <Link
+              href="/meal-history"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-surface-1)] border border-[var(--color-line)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden whitespace-nowrap"
+            >
+              <History className="w-4 h-4 text-[var(--color-text-accent)]" />
+              <span>Meal History</span>
+            </Link>
 
-          {/* Link to Meal Logs */}
-          <Link
-            href="/meal-history"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-surface-1)] border border-[var(--color-line)] text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] transition-colors focus:outline-hidden"
-          >
-            <History className="w-4 h-4 text-cyan-400" />
-            <span>Meal History</span>
-          </Link>
-
-          {/* Link to Planner */}
-          <Link
-            href="/meal-planner"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[var(--color-accent)] to-indigo-600 hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all focus:outline-hidden"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>Meal Planner</span>
-          </Link>
-        </div>
-      </div>
+            {/* Link to Planner */}
+            <Link
+              href="/meal-planner"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all focus:outline-hidden whitespace-nowrap"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Meal Planner</span>
+            </Link>
+          </>
+        }
+      />
 
       {/* 2. Advisory Notice */}
-      <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] p-3.5 text-xs text-[var(--color-text-3)] flex items-start gap-2.5">
-        <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+      <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] p-3.5 text-xs sm:text-sm text-[var(--color-text-2)] flex items-start gap-2.5">
+        <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          <strong className="text-[var(--color-text-2)]">Nutrition Intelligence Notice:</strong> Consumed
+          <strong className="text-[var(--color-text)]">Nutrition Intelligence Notice:</strong> Consumed
           nutrition data is derived exclusively from your actual recorded meal logs. Planned meals from
           the smart planner are not counted as consumed. This system provides informational nutritional
           intelligence and does not provide clinical diagnosis or medical advice.
@@ -190,10 +165,11 @@ export const NutritionAnalyticsView: React.FC = () => {
       </div>
 
       {/* 3. View Switcher Tabs */}
-      <div className="flex items-center gap-2 border-b border-[var(--color-line)] pb-2">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch gap-2 border-b border-[var(--color-line)] pb-2">
         <button
           type="button"
           onClick={() => setActiveTab('weekly')}
+          aria-pressed={activeTab === 'weekly'}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors focus:outline-hidden cursor-pointer ${
             activeTab === 'weekly'
               ? 'bg-[var(--color-surface-2)] text-[var(--color-text)] border border-[var(--color-line-strong)] shadow-xs'
@@ -201,12 +177,13 @@ export const NutritionAnalyticsView: React.FC = () => {
           }`}
         >
           <BarChart3 className="w-4 h-4 text-cyan-400" />
-          <span>7-Day Trends &amp; Averages</span>
+          <span>Weekly trends</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('daily')}
+          aria-pressed={activeTab === 'daily'}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors focus:outline-hidden cursor-pointer ${
             activeTab === 'daily'
               ? 'bg-[var(--color-surface-2)] text-[var(--color-text)] border border-[var(--color-line-strong)] shadow-xs'
@@ -214,7 +191,7 @@ export const NutritionAnalyticsView: React.FC = () => {
           }`}
         >
           <CalendarDays className="w-4 h-4 text-amber-400" />
-          <span>Daily Breakdown ({selectedDate})</span>
+          <span>Daily breakdown</span>
         </button>
 
         <button
@@ -223,6 +200,7 @@ export const NutritionAnalyticsView: React.FC = () => {
             setActiveTab('insights');
             setSelectedPlanId(null);
           }}
+          aria-pressed={activeTab === 'insights'}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors focus:outline-hidden cursor-pointer ${
             activeTab === 'insights'
               ? 'bg-[var(--color-surface-2)] text-[var(--color-text)] border border-[var(--color-line-strong)] shadow-xs'
@@ -239,6 +217,7 @@ export const NutritionAnalyticsView: React.FC = () => {
             setActiveTab('ai-intelligence');
             setSelectedPlanId(null);
           }}
+          aria-pressed={activeTab === 'ai-intelligence'}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors focus:outline-hidden cursor-pointer ${
             activeTab === 'ai-intelligence'
               ? 'bg-[var(--color-surface-2)] text-[var(--color-text)] border border-[var(--color-line-strong)] shadow-xs'
@@ -246,7 +225,7 @@ export const NutritionAnalyticsView: React.FC = () => {
           }`}
         >
           <Sparkles className="w-4 h-4 text-purple-400" />
-          <span>AI Nutrition Intelligence</span>
+          <span>Nutrition insights</span>
         </button>
       </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { X, Scale, Utensils, FileText, AlertCircle, Loader2 } from 'lucide-react';
 import type { LoggedMealRecord, MealCategory, UpdateMealLogRequest } from '@/types/nutrition';
 import { validatePortionInput } from '@/services/nutritionApi';
@@ -12,26 +12,21 @@ interface EditMealLogModalProps {
   onSave: (logId: string, updates: UpdateMealLogRequest) => Promise<void>;
 }
 
-export const EditMealLogModal: React.FC<EditMealLogModalProps> = ({
+export const EditMealLogModal: React.FC<EditMealLogModalProps> = (props) =>
+  props.isOpen ? <EditMealLogModalContent key={props.log?.log_id} {...props} /> : null;
+
+const EditMealLogModalContent: React.FC<EditMealLogModalProps> = ({
   isOpen,
   log,
   onClose,
   onSave,
 }) => {
-  const [weight, setWeight] = useState<string>('');
-  const [category, setCategory] = useState<MealCategory>('breakfast');
-  const [notes, setNotes] = useState<string>('');
+  const [weight, setWeight] = useState<string>(String(log?.consumed_weight_g ?? ''));
+  const [category, setCategory] = useState<MealCategory>(log?.meal_category ?? 'breakfast');
+  const [notes, setNotes] = useState<string>(log?.notes ?? '');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (log) {
-      setWeight(String(log.consumed_weight_g));
-      setCategory(log.meal_category);
-      setNotes(log.notes || '');
-      setError(null);
-    }
-  }, [log]);
 
   if (!isOpen || !log) return null;
 
@@ -83,7 +78,7 @@ export const EditMealLogModal: React.FC<EditMealLogModalProps> = ({
     >
       <div className="w-full max-w-md rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface-1)] p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between border-b border-[var(--color-line)] pb-4">
-          <div className="space-y-0.5">
+          <div className="min-w-0 space-y-0.5">
             <h3 id="edit-meal-title" className="text-base font-bold text-[var(--color-text)]">
               Edit Consumed Meal
             </h3>
@@ -146,7 +141,7 @@ export const EditMealLogModal: React.FC<EditMealLogModalProps> = ({
               <Utensils className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               <span>Meal Category</span>
             </label>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {categories.map((c) => {
                 const active = category === c.id;
                 return (
@@ -204,7 +199,7 @@ export const EditMealLogModal: React.FC<EditMealLogModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] text-white hover:brightness-110 shadow-md transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] text-[var(--color-on-accent)] hover:brightness-110 shadow-md transition-all cursor-pointer disabled:opacity-50"
             >
               {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>Save Changes</span>

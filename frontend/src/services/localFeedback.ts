@@ -19,6 +19,27 @@ import type { CalorieInfo, PredictionItem } from '../types';
 export const FEEDBACK_SCHEMA_VERSION = 2;
 export const MAX_HISTORY_CAP = 1000;
 
+// Keep only small browser-local previews. The full file and EXIF metadata
+// never enter the history store or its exports.
+export async function makeHistoryThumbnail(file: File): Promise<string | null> {
+  try {
+    const image = await createImageBitmap(file);
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 64;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+      const side = Math.min(image.width, image.height);
+      ctx.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, 64, 64);
+      return canvas.toDataURL('image/jpeg', 0.66);
+    } finally {
+      image.close();
+    }
+  } catch {
+    return null;
+  }
+}
+
 export const HISTORY_STORAGE_KEY = 'foodvision_prediction_history_v2';
 
 export type FeedbackDecision = 'yes' | 'no' | 'not_sure';
@@ -207,7 +228,8 @@ export function migrateHistoryRecord(raw: unknown): LocalHistoryRecord {
     schema_version: FEEDBACK_SCHEMA_VERSION,
     id: String(item.id || `hist_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`),
     timestamp: typeof item.timestamp === 'number' ? item.timestamp : Date.now(),
-    preview_url: typeof item.preview_url === 'string' ? item.preview_url : null,
+    preview_url: typeof item.preview_url === 'string' && item.preview_url.startsWith('data:image/jpeg;base64,')
+      ? item.preview_url : null,
     predicted_class: String(item.predicted_class || 'unknown'),
     raw_class: String(item.raw_class || item.predicted_class || 'unknown'),
     confidence: conf,
@@ -266,7 +288,20 @@ export function saveLocalHistoryRecord(record: LocalHistoryRecord): SaveHistoryR
     const filtered = existing.filter((item) => item.id !== record.id);
     const updated = [record, ...filtered].slice(0, MAX_HISTORY_CAP);
 
-    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(updated));
+    // Reserve space for feedback. Evict old previews before dropping any records.
+    let remaining = 1_000_000;
+    for (const entry of updated) {
+      if (!entry.preview_url) continue;
+      if (entry.preview_url.length > remaining) entry.preview_url = null;
+      else remaining -= entry.preview_url.length;
+    }
+    try {
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(updated));
+    } catch (error) {
+      if (!(error instanceof DOMException) || !['QuotaExceededError', 'NS_ERROR_DOM_QUOTA_REACHED'].includes(error.name)) throw error;
+      for (const entry of updated) entry.preview_url = null;
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(updated));
+    }
     return {
       success: true,
       history: updated,

@@ -57,11 +57,11 @@ export const DiscoveryNavigation: React.FC<DiscoveryNavigationProps> = ({
   };
 
   return (
-    <div className="w-full border-b border-[var(--card-border)] pb-4">
+    <div className="w-full">
       <div
         role="tablist"
         aria-label="Discovery view navigation"
-        className="flex flex-wrap items-center gap-2 sm:gap-3 p-1.5 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--card-border)]"
+        className="grid grid-cols-3 gap-1 p-1.5 rounded-2xl bg-[var(--color-surface-1)] border border-[var(--card-border)]"
       >
         {tabs.map((tab, idx) => {
           const isActive = activeTab === tab.id;
@@ -78,7 +78,7 @@ export const DiscoveryNavigation: React.FC<DiscoveryNavigationProps> = ({
               tabIndex={isActive ? 0 : -1}
               onClick={() => onTabChange(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
-              className={`min-h-[44px] flex-1 min-w-[140px] flex items-center justify-center sm:justify-start gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+              className={`min-h-[44px] min-w-0 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2.5 px-1 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 isActive
                   ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 shadow-xs'
                   : 'text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] border border-transparent'
@@ -87,7 +87,7 @@ export const DiscoveryNavigation: React.FC<DiscoveryNavigationProps> = ({
               <span className={isActive ? 'text-[var(--accent-cyan)]' : 'text-[var(--color-text-3)]'}>
                 {tab.icon}
               </span>
-              <div className="text-left">
+              <div className="text-center sm:text-left">
                 <span className="block font-semibold">{tab.label}</span>
                 <span className="hidden md:block text-[10px] text-[var(--color-text-3)] font-normal">
                   {tab.description}

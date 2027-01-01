@@ -35,12 +35,12 @@ export const ZeroMatchCard: React.FC<ZeroMatchCardProps> = ({
             <h4 id="zero-match-title" className="text-sm font-semibold text-[var(--color-text)] tracking-tight">
               No Eligible Substitutions Found
             </h4>
-            <span className="badge-tag badge-amber font-mono text-[10px]">
-              STAGE 1 ELIGIBILITY CONSTRAINT
+            <span className="badge-tag badge-amber">
+              Dietary requirements
             </span>
           </div>
-          <p className="text-xs text-[var(--color-text-2)] leading-relaxed">
-            {summary || 'No alternatives in the reference database meet your active dietary restrictions and exclusions.'}
+          <p className="text-xs sm:text-sm text-[var(--color-text-2)] leading-relaxed">
+            {summary || 'No alternatives in the reference database meet your active dietary requirements and exclusions.'}
           </p>
         </div>
       </div>
@@ -48,32 +48,32 @@ export const ZeroMatchCard: React.FC<ZeroMatchCardProps> = ({
       {/* Rejection Breakdown Tally */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div className="p-3 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] text-center">
-          <span className="text-[10px] text-[var(--color-text-3)] font-mono block">DIETARY FILTERS</span>
-          <span className="text-lg font-bold font-mono text-amber-400">
+          <span className="text-xs text-[var(--color-text-3)] block">Dietary requirements</span>
+          <span className="text-lg font-bold text-amber-600 dark:text-amber-400">
             {rejection_breakdown.rejected_by_dietary_filter}
           </span>
-          <span className="text-[10px] text-[var(--color-text-3)] block">excluded</span>
+          <span className="text-xs text-[var(--color-text-3)] block">left out</span>
         </div>
         <div className="p-3 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] text-center">
-          <span className="text-[10px] text-[var(--color-text-3)] font-mono block">USER EXCLUSIONS</span>
-          <span className="text-lg font-bold font-mono text-[var(--color-text-2)]">
+          <span className="text-xs text-[var(--color-text-3)] block">Excluded foods</span>
+          <span className="text-lg font-bold text-[var(--color-text-2)]">
             {rejection_breakdown.rejected_by_user_exclusion}
           </span>
-          <span className="text-[10px] text-[var(--color-text-3)] block">excluded</span>
+          <span className="text-xs text-[var(--color-text-3)] block">left out</span>
         </div>
         <div className="p-3 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] text-center">
-          <span className="text-[10px] text-[var(--color-text-3)] font-mono block">SELF-SUBSTITUTION</span>
-          <span className="text-lg font-bold font-mono text-[var(--color-text-2)]">
+          <span className="text-xs text-[var(--color-text-3)] block">Same dish</span>
+          <span className="text-lg font-bold text-[var(--color-text-2)]">
             {rejection_breakdown.rejected_by_self_substitution}
           </span>
-          <span className="text-[10px] text-[var(--color-text-3)] block">base dish</span>
+          <span className="text-xs text-[var(--color-text-3)] block">base dish</span>
         </div>
         <div className="p-3 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] text-center">
-          <span className="text-[10px] text-[var(--color-text-3)] font-mono block">INCOMPLETE MACROS</span>
-          <span className="text-lg font-bold font-mono text-[var(--color-text-2)]">
+          <span className="text-xs text-[var(--color-text-3)] block">Incomplete data</span>
+          <span className="text-lg font-bold text-[var(--color-text-2)]">
             {rejection_breakdown.rejected_by_insufficient_macro_data}
           </span>
-          <span className="text-[10px] text-[var(--color-text-3)] block">unassayed</span>
+          <span className="text-xs text-[var(--color-text-3)] block">missing values</span>
         </div>
       </div>
 

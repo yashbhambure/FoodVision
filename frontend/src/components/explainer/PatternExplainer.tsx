@@ -1,5 +1,6 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Layers,
@@ -205,7 +206,7 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
   );
 
   // Automatically trigger lazy-loading when a tab becomes active if it is idle
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (!imageFile) return;
 
     if (activeTab === 'regions' && statusMap.regions === 'idle') {
@@ -217,7 +218,7 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
     }
     // Contrast is NOT automatically loaded on tab switch to avoid eager execution;
     // it executes only when the user selects an alternative dish or clicks Compare.
-  }, [activeTab, imageFile, statusMap, loadRegions, loadNeighbors, loadFeatures]);
+  }), [activeTab, imageFile, statusMap, loadRegions, loadNeighbors, loadFeatures]);
 
   // Tab definitions
   const tabs: { id: ExplainerTab; label: string; icon: React.ReactNode }[] = [
@@ -274,8 +275,8 @@ export const PatternExplainer: React.FC<PatternExplainerProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--color-line)] pb-4 mb-2">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="badge-tag badge-cyan">MODEL INTERNALS</span>
-            <span className="badge-tag badge-purple">PHASE F EXPLAINER</span>
+            <span className="badge-tag badge-cyan">Model Internals</span>
+            <span className="badge-tag badge-purple">Visual Explanation</span>
           </div>
           <h3 className="text-lg font-semibold text-[var(--color-text)] font-mono tracking-tight">
             Pattern Explainer & Attribution Insights

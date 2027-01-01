@@ -1,8 +1,12 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useState } from 'react';
+import { getUseTta } from '@/services/inferencePreferences';
+
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ImageScanner } from '@/components/upload/ImageScanner';
+import { ScanLine } from 'lucide-react';
+import { PageHeader } from '@/components/common/PageHeader';
 import { PredictionPanel } from '@/components/panels/PredictionPanel';
 import { RunTimingPanel } from '@/components/panels/RunTimingPanel';
 import { PatternExplainer } from '@/components/explainer/PatternExplainer';
@@ -12,9 +16,10 @@ import { SubstitutionDashboard } from '@/components/substitution/SubstitutionDas
 import { MultiFoodDetectionOverlay } from '@/components/predictions/MultiFoodDetectionOverlay';
 import { PortionIntelligenceCard } from '@/components/predictions/PortionIntelligenceCard';
 import { MultimodalAssistantCard } from '@/components/assistant/MultimodalAssistantCard';
-import { predictImage } from '@/services/api';
+import { getReferenceThumbnailUrl, predictImage } from '@/services/api';
 import type { PredictionResponse } from '@/types';
 import {
+  makeHistoryThumbnail,
   saveLocalHistoryRecord,
   type LocalHistoryRecord,
   FEEDBACK_SCHEMA_VERSION,
@@ -23,6 +28,9 @@ import {
 function AnalyzerContent() {
   const searchParams = useSearchParams();
   const sampleParam = searchParams.get('sample');
+  const referenceParam = searchParams.get('reference');
+  const analysisInFlight = useRef(false);
+  const referenceRequested = useRef<string | null>(null);
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedPreviewUrl, setSelectedPreviewUrl] = useState<string | null>(null);
@@ -33,7 +41,13 @@ function AnalyzerContent() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (selectedPreviewUrl) return () => URL.revokeObjectURL(selectedPreviewUrl);
+  }, [selectedPreviewUrl]);
+
   const handleImageSelected = useCallback(async (file: File) => {
+    if (analysisInFlight.current) return;
+    analysisInFlight.current = true;
     setSelectedFile(file);
     setSelectedFileName(file.name);
     setSelectedFileSize(`${(file.size / (1024 * 1024)).toFixed(2)} MB`);
@@ -42,9 +56,10 @@ function AnalyzerContent() {
     setSelectedPreviewUrl(preview);
     setIsAnalyzing(true);
     setAnalysisError(null);
+    setPrediction(null);
 
     try {
-      const result = await predictImage(file, false);
+      const result = await predictImage(file, getUseTta());
       setPrediction(result);
 
       // Save to browser-local history record (up to 1,000 items)
@@ -52,7 +67,7 @@ function AnalyzerContent() {
         schema_version: FEEDBACK_SCHEMA_VERSION,
         id: `hist_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
         timestamp: Date.now(),
-        preview_url: preview,
+        preview_url: await makeHistoryThumbnail(file),
         predicted_class: result.predicted_class,
         raw_class: result.raw_class,
         confidence: result.confidence,
@@ -76,9 +91,22 @@ function AnalyzerContent() {
       const msg = err instanceof Error ? err.message : 'Analysis failed. Please try again.';
       setAnalysisError(msg);
     } finally {
+      analysisInFlight.current = false;
       setIsAnalyzing(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!referenceParam || !/^\d+$/.test(referenceParam) || referenceRequested.current === referenceParam) return;
+    referenceRequested.current = referenceParam;
+    fetch(getReferenceThumbnailUrl(Number(referenceParam)))
+      .then((res) => {
+        if (!res.ok) throw new Error('Reference image unavailable');
+        return res.blob();
+      })
+      .then((blob) => handleImageSelected(new File([blob], `reference-${referenceParam}.webp`, { type: blob.type })))
+      .catch(() => setAnalysisError('Could not load the selected reference image. Please try another image.'));
+  }, [referenceParam, handleImageSelected]);
 
   // Handle sample query param if coming from Overview launcher
   useEffect(() => {
@@ -96,6 +124,11 @@ function AnalyzerContent() {
 
   return (
     <div className="space-y-8">
+      <PageHeader
+        title="Food photo analyzer"
+        description="Choose a photo to identify the dish, review prediction confidence, and explore its estimated nutrition."
+        icon={<ScanLine className="h-5 w-5" />}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
         {/* Left Column: Image Scanner (Upload, Camera, Presets) */}
         <div className="lg:col-span-6 flex flex-col h-full">

@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 import logging
 import os
 from pathlib import Path
+import re
 
 from typing import Any, Dict, List, Optional
 from fastapi import Body, FastAPI, File, Form, HTTPException, Request, UploadFile, status
@@ -952,6 +953,13 @@ async def add_examples_to_taught_dish(
         )
 
 
+@app.get("/api/dishes/export", response_model=ExportDishesResponse)
+async def export_dishes():
+    """Exports all custom dishes with active model checkpoint SHA-256 binding."""
+    export_data = dish_store.export_dishes(engine.checkpoint_sha256)
+    return ExportDishesResponse(**export_data)
+
+
 @app.get("/api/dishes/{dish_id}")
 async def get_taught_dish_details(dish_id: str):
     """Retrieves full dish record including structured recipe."""
@@ -1067,13 +1075,6 @@ async def delete_taught_dish(dish_id: str):
         dish_id=dish_id,
         message=f"Taught dish '{dish_id}' deleted successfully."
     )
-
-
-@app.get("/api/dishes/export", response_model=ExportDishesResponse)
-async def export_dishes():
-    """Exports all custom dishes with active model checkpoint SHA-256 binding."""
-    export_data = dish_store.export_dishes(engine.checkpoint_sha256)
-    return ExportDishesResponse(**export_data)
 
 
 @app.post("/api/dishes/import", response_model=ImportDishesResponse)
@@ -1238,10 +1239,27 @@ app.include_router(assistant_v3_router)
 app.include_router(nutrition_v3_router)
 
 
+class FrontendFiles(StaticFiles):
+    """Resolve Next static-export segment requests to the nested files on disk."""
+
+    def lookup_path(self, path: str):
+        result = super().lookup_path(path)
+        if result[1] is not None:
+            return result
+        # Next requests __next.nutrition.insights.__PAGE__.txt for the
+        # exported __next.nutrition/insights/__PAGE__.txt file.
+        file = Path(path)
+        match = re.fullmatch(r"__next\.([\w-]+(?:\.[\w-]+)+)\.txt", file.name)
+        if match:
+            nested = "__next." + match[1].replace(".", "/") + ".txt"
+            return super().lookup_path(str(file.parent / nested))
+        return result
+
+
 # Serve React production build if available
 FRONTEND_DIST = config.ROOT_DIR / "frontend" / "dist"
 if FRONTEND_DIST.is_dir():
-    app.mount("/", StaticFiles(directory=str(FRONTEND_DIST), html=True), name="static")
+    app.mount("/", FrontendFiles(directory=str(FRONTEND_DIST), html=True), name="static")
 
 
 if __name__ == "__main__":

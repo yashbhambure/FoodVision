@@ -1,5 +1,6 @@
 'use client';
 
+import { scheduleRequest } from '@/services/scheduleRequest';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { compareSubstitutions } from '@/services/api';
 import type {
@@ -83,14 +84,14 @@ export const NutritionalComparisonModal: React.FC<NutritionalComparisonModalProp
   );
 
   // Trigger comparison when modal opens or candidate changes
-  useEffect(() => {
+  useEffect(() => scheduleRequest(() => {
     if (isOpen && candidate) {
       executeCompare(servingSize, customWeightG);
     } else {
       setCompareData(null);
       setErrorMessage(null);
     }
-  }, [isOpen, candidate, executeCompare, servingSize, customWeightG]);
+  }), [isOpen, candidate, executeCompare, servingSize, customWeightG]);
 
   // Manage focus restoration, body scroll lock, focus trapping, and Escape key
   useEffect(() => {

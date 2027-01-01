@@ -151,7 +151,7 @@ export const ServingSelector: React.FC<ServingSelectorProps> = ({
           <button
             type="submit"
             disabled={isLoading}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs font-mono font-medium min-h-[44px] transition-all bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/40 hover:bg-[var(--accent-cyan)] hover:text-black cursor-pointer self-stretch sm:self-end disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-xs font-mono font-medium min-h-[44px] transition-all bg-[var(--accent-cyan-dim)] text-[var(--accent-cyan)] border border-[var(--accent-cyan)]/40 hover:bg-[var(--accent-cyan)] hover:text-[var(--color-on-accent)] cursor-pointer self-stretch sm:self-end disabled:opacity-50"
           >
             Apply Portion
           </button>

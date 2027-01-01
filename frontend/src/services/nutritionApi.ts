@@ -19,7 +19,6 @@ import {
   type DailyAnalyticsRequest,
   type DailyAnalyticsResponse,
   type DailyLogsResponse,
-  type DeleteAllUserDataRequest,
   type DeleteAllUserDataResponse,
   type DeleteLogResponse,
   type DeleteSavedPlanResponse,
@@ -74,6 +73,11 @@ export const MAX_PORTION_WEIGHT_G = 2000.0;
  */
 export function resolveNutritionAssetUrl(pathOrUrl?: string | null): string {
   if (!pathOrUrl) return '';
+  // Plans saved before the thumbnail fix may include the catalog's disk path.
+  pathOrUrl = pathOrUrl.replace(
+    /^\/api\/discovery\/assets\/thumbnails\/backend\/data\/discovery_assets\/thumbnails\//,
+    '/api/discovery/assets/thumbnails/',
+  );
   if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://') || pathOrUrl.startsWith('data:')) {
     return pathOrUrl;
   }

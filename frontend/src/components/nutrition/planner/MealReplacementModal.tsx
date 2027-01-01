@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Flame, Loader2, RefreshCw, X } from 'lucide-react';
+import { AlertCircle, Loader2, RefreshCw, X } from 'lucide-react';
 import type { MealPlanDishItem, MealPlanSlot } from '@/types/nutrition';
 import { replaceSlotItem } from '@/services/nutritionApi';
 import { RecommendationScoreBadge } from '../common/RecommendationScoreBadge';
@@ -15,7 +15,10 @@ interface MealReplacementModalProps {
   onDishReplaced: (slotId: string, newDish: MealPlanDishItem) => void;
 }
 
-export const MealReplacementModal: React.FC<MealReplacementModalProps> = ({
+export const MealReplacementModal: React.FC<MealReplacementModalProps> = (props) =>
+  props.isOpen ? <MealReplacementModalContent {...props} /> : null;
+
+const MealReplacementModalContent: React.FC<MealReplacementModalProps> = ({
   isOpen,
   onClose,
   slot,
@@ -25,11 +28,6 @@ export const MealReplacementModal: React.FC<MealReplacementModalProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (isOpen) {
-      setErrorMessage(null);
-    }
-  }, [isOpen]);
 
   // Escape key handler
   useEffect(() => {
@@ -165,7 +163,7 @@ export const MealReplacementModal: React.FC<MealReplacementModalProps> = ({
             type="button"
             disabled={submitting}
             onClick={handleExecuteReplacement}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all disabled:opacity-50 cursor-pointer"
           >
             {submitting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

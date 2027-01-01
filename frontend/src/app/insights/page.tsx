@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Calculator, Search } from 'lucide-react';
+import { Calculator, BarChart2, Search } from 'lucide-react';
+import { PageHeader } from '@/components/common/PageHeader';
 import { ConfusionMatrixSection } from '@/components/ConfusionMatrixSection';
 import { MetricCalculationsSection } from '@/components/insights/MetricCalculationsSection';
 import { fetchMetrics } from '@/services/api';
 import type { MetricsResponse } from '@/types';
+import styles from './insights.module.css';
 
 type SubNavTab =
   | 'performance'
@@ -69,47 +71,49 @@ export default function InsightsPage() {
     : 89.73;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-6 [overflow-wrap:anywhere]">
       {/* Header */}
-      <div className="app-panel p-5 sm:p-6 relative overflow-hidden">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="badge-tag badge-cyan">BENCHMARK DATA</span>
-              <span className="badge-tag badge-purple">EMPIRICAL EVALUATION</span>
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[var(--color-text)]">
-              Model Insights & Performance Analytics
-            </h1>
-            <p className="mt-1 text-xs text-[var(--color-text-2)] max-w-2xl font-mono">
-              Comprehensive measurements derived from the 25,250-image official Food-101 test benchmark. Every number represents measured data with source and sample size n loaded dynamically from /api/metrics.
-            </p>
+      <PageHeader
+        title="Model performance"
+        description="Explore model results from 25,250 images in the Food-101 test set."
+        icon={<BarChart2 className="w-5 h-5" />}
+        actions={
+          <span className="badge-tag badge-cyan">Benchmark Data</span>
+        }
+        footer={
+          <>
+          <label className="grid gap-1.5 text-sm font-medium sm:hidden">
+            Report section
+            <select className="min-h-11 w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] px-3"
+              value={activeTab} onChange={(e) => setActiveTab(e.target.value as SubNavTab)}>
+              {navTabs.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+            </select>
+          </label>
+          <div className="hidden gap-1 sm:grid sm:grid-cols-4 xl:flex" role="group" aria-label="Report section">
+            {navTabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                aria-pressed={activeTab === t.id}
+                className={`min-h-[44px] min-w-[44px] px-2 py-2 rounded-xl text-xs font-medium text-balance xl:flex-auto transition-colors cursor-pointer ${
+                  activeTab === t.id
+                    ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 shadow-sm'
+                    : 'text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] border border-transparent'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
           </div>
-        </div>
-
-        {/* Sub-navigation tabs (>= 44px touch targets) */}
-        <div className="mt-6 flex flex-wrap gap-2 border-t border-[var(--color-line)] pt-4">
-          {navTabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setActiveTab(t.id)}
-              className={`min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl text-xs font-mono font-medium transition-all ${
-                activeTab === t.id
-                  ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 shadow-sm'
-                  : 'text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)] border border-transparent'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      </div>
+          </>
+        }
+      />
 
       {/* SUBSECTION 1: PERFORMANCE & BENCHMARKS */}
       {activeTab === 'performance' && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="space-y-5 sm:space-y-6">
+          <div className={`${styles.stats} grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4`}>
             <div className="app-panel p-4 sm:p-5 text-center">
               <span className="text-xs font-mono text-[var(--color-text-3)] block uppercase">Top-1 Accuracy</span>
               <span className="text-2xl sm:text-3xl font-mono font-semibold text-[var(--accent-cyan)] block mt-1">
@@ -212,7 +216,7 @@ export default function InsightsPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-mono">
+            <table className="w-full min-w-[38rem] text-left text-xs font-mono tabular-nums [&_th]:pr-3 [&_td]:pr-3">
               <thead>
                 <tr className="border-b border-[var(--color-line)] text-[var(--color-text-3)]">
                   <th className="pb-2.5">EPOCH</th>
@@ -252,14 +256,14 @@ export default function InsightsPage() {
                 Precision, recall, and F1 score per category on the 250-image test set per dish.
               </p>
             </div>
-            <div className="relative">
+            <div className="relative sm:w-56 sm:shrink-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--color-text-3)]" />
               <input
                 type="text"
                 placeholder="Filter by dish name..."
                 value={classSearch}
                 onChange={(e) => setClassSearch(e.target.value)}
-                className="min-h-[44px] pl-9 pr-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text)] placeholder-[var(--color-text-3)] font-mono focus:outline-hidden focus:border-[var(--accent-cyan)]"
+                className="w-full min-h-[44px] pl-9 pr-3.5 py-2 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] text-xs text-[var(--color-text)] placeholder-[var(--color-text-3)] font-mono focus:outline-hidden focus:border-[var(--accent-cyan)]"
               />
             </div>
           </div>
@@ -292,15 +296,15 @@ export default function InsightsPage() {
                       key={c.class_name}
                       className="p-3.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-1)] text-xs font-mono space-y-1.5"
                     >
-                      <div className="flex justify-between items-center">
-                        <span className="font-semibold text-[var(--color-text)] truncate max-w-[150px]">
+                      <div className="flex justify-between items-center gap-2">
+                        <span className="font-semibold text-[var(--color-text)]">
                           {c.class_name.replace(/_/g, ' ')}
                         </span>
-                        <span className="text-[var(--color-text-accent)] font-semibold">
+                        <span className="shrink-0 text-[var(--color-text-accent)] font-semibold">
                           {(c.f1 > 1 ? c.f1 : c.f1 * 100).toFixed(1)}% F1
                         </span>
                       </div>
-                      <div className="flex justify-between text-xs text-[var(--color-text-3)]">
+                      <div className="flex flex-wrap gap-1 justify-between text-xs text-[var(--color-text-3)]">
                         <span>Prec: {(c.precision > 1 ? c.precision : c.precision * 100).toFixed(1)}%</span>
                         <span>Rec: {(c.recall > 1 ? c.recall : c.recall * 100).toFixed(1)}%</span>
                         <span>n={c.support || 250}</span>
@@ -331,10 +335,10 @@ export default function InsightsPage() {
               ConvNeXt-Tiny Architectural Specifications
             </h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-2.5">
               <span className="font-semibold text-[var(--color-text-accent)] block">Model Dimensions & Parameter Count</span>
-              <div className="space-y-1.5 text-[var(--color-text-2)]">
+              <div className={`${styles.specs} space-y-1.5 text-[var(--color-text-2)]`}>
                 <div className="flex justify-between">
                   <span>Total Parameters:</span>
                   <strong className="text-[var(--color-text)]">
@@ -362,7 +366,7 @@ export default function InsightsPage() {
 
             <div className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-1)] border border-[var(--color-line)] space-y-2.5">
               <span className="font-semibold text-[var(--accent-purple)] block">Stage Configuration</span>
-              <div className="space-y-1.5 text-[var(--color-text-2)]">
+              <div className={`${styles.specs} space-y-1.5 text-[var(--color-text-2)]`}>
                 <div className="flex justify-between"><span>Stem:</span><span>Patchify 4×4 conv, stride 4, LayerNorm [96 channels]</span></div>
                 <div className="flex justify-between"><span>Stage 1:</span><span>3 blocks [96 channels, 56×56]</span></div>
                 <div className="flex justify-between"><span>Stage 2:</span><span>3 blocks [192 channels, 28×28]</span></div>
@@ -378,7 +382,7 @@ export default function InsightsPage() {
       {activeTab === 'reliability' && (
         <div className="app-panel p-5 sm:p-6 space-y-6 font-mono text-xs">
           <div className="border-b border-[var(--color-line)] pb-3.5">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="badge-tag badge-cyan">EMPIRICAL ACCURACY</span>
               <span className="badge-tag badge-purple">
                 {relSummary?.bins_count ?? 43} BINS
@@ -392,7 +396,7 @@ export default function InsightsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          <div className={`${styles.stats} grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-center`}>
             <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)]">
               <span className="text-xs text-[var(--color-text-3)] block uppercase">Raw ECE</span>
               <span className="text-2xl font-semibold text-[var(--accent-cyan)] block mt-1">
@@ -451,7 +455,7 @@ export default function InsightsPage() {
       {activeTab === 'explanation-checks' && (
         <div className="app-panel p-5 sm:p-6 space-y-6 font-mono text-xs">
           <div className="border-b border-[var(--color-line)] pb-3.5">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="badge-tag badge-cyan">GRAD-CAM VALIDATION</span>
               <span className="badge-tag badge-purple">DELETION TESTS</span>
             </div>
@@ -464,7 +468,7 @@ export default function InsightsPage() {
           </div>
 
           {/* Key Metric Tiles */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+          <div className={`${styles.stats} grid grid-cols-1 md:grid-cols-3 gap-4 text-center`}>
             <div className="p-4 sm:p-5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)]">
               <span className="text-xs text-[var(--color-text-3)] block uppercase">
                 {expSummary?.chosen_layer ?? 'features[7]'} Deletion Change

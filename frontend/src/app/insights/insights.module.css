@@ -1,0 +1,27 @@
+/* Share label, value and caption rows even when a neighbouring label wraps. */
+.stats > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats > div > :first-child {
+  align-self: end;
+}
+
+@media (width < 40rem) {
+  .stats > div { padding: 0.75rem; }
+  .stats > div > :nth-child(2) { font-size: 1.25rem; }
+}
+
+.specs > div {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.specs > div > :last-child {
+  margin-inline-start: auto;
+  text-align: end;
+}

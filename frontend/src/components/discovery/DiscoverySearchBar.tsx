@@ -26,22 +26,18 @@ export const DiscoverySearchBar: React.FC<DiscoverySearchBarProps> = ({
   placeholder = 'Search 160 dishes by name, aliases, ingredients, or tags...',
   className = '',
 }) => {
-  const [suggestions, setSuggestions] = useState<SearchSuggestionItem[]>([]);
+  const [matches, setSuggestions] = useState<SearchSuggestionItem[]>([]);
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const [selectedIndex, setSelectedIndex] = useState<number>(-1);
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  // Load recent searches on mount / focus
-  useEffect(() => {
-    setRecentSearches(getRecentSearches());
-  }, [isFocused]);
+  const suggestions = value.trim().length >= 2 ? matches : [];
 
   // Fetch suggestions with debouncing
   useEffect(() => {
     if (!value || value.trim().length < 2) {
-      setSuggestions([]);
       return;
     }
 
@@ -49,7 +45,7 @@ export const DiscoverySearchBar: React.FC<DiscoverySearchBarProps> = ({
     const timer = setTimeout(() => {
       fetchSearchSuggestions(value.trim(), 8, controller.signal)
         .then((res) => setSuggestions(res.suggestions))
-        .catch(() => setSuggestions([]));
+        .catch(() => { if (!controller.signal.aborted) setSuggestions([]); });
     }, 200);
 
     return () => {
@@ -133,7 +129,7 @@ export const DiscoverySearchBar: React.FC<DiscoverySearchBarProps> = ({
             onChange(e.target.value);
             setSelectedIndex(-1);
           }}
-          onFocus={() => setIsFocused(true)}
+          onFocus={() => { setRecentSearches(getRecentSearches()); setIsFocused(true); }}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           aria-label="Search dishes across reference catalog"

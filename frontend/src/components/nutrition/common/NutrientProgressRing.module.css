@@ -1,0 +1,38 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  gap: .4rem;
+}
+.dial {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 8%, transparent), transparent 68%);
+  container-type: inline-size;
+}
+.dial > svg { width: 100%; height: 100%; display: block; }
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqi;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.face svg { width: 12cqi; height: 12cqi; }
+.face strong { color: var(--color-text); letter-spacing: -.055em; font-weight: 650; }
+.face span, .label { color: var(--color-text-2); font-weight: 550; line-height: 1.25; }
+.face span { max-width: 65%; font-size: clamp(.65rem, 7cqi, .8rem); text-wrap: balance; }
+.label { text-align: center; font-size: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .wrap { transition: color .35s; }
+  .arc { transition: stroke-dashoffset .65s cubic-bezier(.2,.8,.2,1); animation: draw .65s ease-out; }
+  .marker { transition: transform .65s cubic-bezier(.2,.8,.2,1); animation: sweep .65s ease-out; }
+  @keyframes draw { from { stroke-dashoffset: 100; } }
+  @keyframes sweep { from { transform: rotate(0deg); } }
+}

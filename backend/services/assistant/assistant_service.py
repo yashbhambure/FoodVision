@@ -99,6 +99,7 @@ class AssistantService:
         # 1. Build and enrich context
         enriched_context = AssistantContextBuilder.build_context(
             input_context=context,
+            message=message,
             image_bytes=image_bytes,
             include_user_context=include_user_context,
         )

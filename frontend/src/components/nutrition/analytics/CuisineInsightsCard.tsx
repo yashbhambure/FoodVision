@@ -4,11 +4,8 @@ import React, { useState, useEffect } from 'react';
 import {
   Compass,
   Sparkles,
-  PieChart,
   UserCheck,
-  Calendar,
   Layers,
-  HelpCircle,
   Info,
 } from 'lucide-react';
 import type { CuisineDistributionItem, CuisineInsightsResponse } from '@/types/nutrition';

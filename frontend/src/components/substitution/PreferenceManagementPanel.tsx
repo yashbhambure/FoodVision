@@ -38,19 +38,22 @@ interface PreferenceManagementPanelProps {
   activePreferences?: UserPreferences;
 }
 
-export const PreferenceManagementPanel: React.FC<PreferenceManagementPanelProps> = ({
+export const PreferenceManagementPanel: React.FC<PreferenceManagementPanelProps> = (props) =>
+  props.isOpen ? <PreferenceManagementPanelContent {...props} /> : null;
+
+const PreferenceManagementPanelContent: React.FC<PreferenceManagementPanelProps> = ({
   isOpen,
   onClose,
   onPreferencesUpdated,
   activePreferences,
 }) => {
   const [preferences, setPreferences] = useState<UserPreferences>(() =>
-    activePreferences ? { ...activePreferences } : { ...DEFAULT_USER_PREFERENCES }
+    activePreferences ? { ...activePreferences } : loadStoredPreferences()
   );
-  const [savedPreferences, setSavedPreferences] = useState<UserPreferences>(() =>
-    activePreferences ? { ...activePreferences } : { ...DEFAULT_USER_PREFERENCES }
+  const [savedPreferences, setSavedPreferences] = useState<UserPreferences>(preferences);
+  const [status, setStatus] = useState<PersistenceStatus>(() =>
+    isLocalStorageAvailable() ? 'idle' : 'storage_unavailable'
   );
-  const [status, setStatus] = useState<PersistenceStatus>('idle');
   const [isResetDialogOpen, setIsResetDialogOpen] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<'categories' | 'cuisines' | 'exclusions'>('categories');
   const [categoriesList, setCategoriesList] = useState<string[]>(SUPPORTED_CATEGORIES);
@@ -108,15 +111,6 @@ export const PreferenceManagementPanel: React.FC<PreferenceManagementPanelProps>
   // Initialize or re-sync preferences when modal opens
   useEffect(() => {
     if (!isOpen) return;
-
-    if (!isLocalStorageAvailable()) {
-      setStatus('storage_unavailable');
-    }
-
-    const stored = loadStoredPreferences();
-    setPreferences(stored);
-    setSavedPreferences(stored);
-    setStatus('idle');
 
     // Fetch live backend discovery taxonomy to confirm complete alignment
     let isMounted = true;

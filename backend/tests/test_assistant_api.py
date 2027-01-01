@@ -6,6 +6,7 @@ Tests provider status, Gemini/local resolution, conversation memory, and groundi
 """
 
 import unittest
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from backend.main import app
@@ -29,15 +30,16 @@ class TestAssistantAPI(unittest.TestCase):
         self.assertIn("external_configured", data)
         self.assertTrue(len(data["capabilities"]) > 0)
 
+    @patch.dict("os.environ", RECIPE_AI_API_KEY="test-only-key")
     def test_02_assistant_gemini_credentials_detection(self):
         """Verifies Gemini provider detects configured API key from RECIPE_AI_API_KEY / GEMINI_API_KEY."""
         gemini = GeminiAssistantProvider()
-        # Credentials exist in .env
         self.assertTrue(gemini.is_configured())
         self.assertEqual(gemini.name, "Google Gemini")
         self.assertTrue(gemini.is_external)
         self.assertIn("gemini", gemini.model_name.lower())
 
+    @patch.dict("os.environ", RECIPE_AI_API_KEY="test-only-key", FOODVISION_ASSISTANT_PROVIDER="auto")
     def test_03_assistant_provider_factory_resolution(self):
         """Verifies AssistantProviderFactory resolves Gemini provider when configured."""
         provider = AssistantProviderFactory.get_provider()

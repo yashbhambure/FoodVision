@@ -2,11 +2,8 @@
 
 import React, { useState } from 'react';
 import {
-  CalendarDays,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Filter,
   Flame,
   Loader2,
   Sliders,
@@ -84,10 +81,10 @@ export const PlannerConfigPanel: React.FC<PlannerConfigPanelProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
         <div>
           <h3 className="font-bold text-base text-[var(--color-text)]">
-            Meal Plan Parameters
+            Plan settings
           </h3>
-          <p className="text-xs text-[var(--color-text-3)] font-mono">
-            Deterministic multi-objective optimization based on caloric fitness &amp; variety
+          <p className="mt-1 text-sm text-[var(--color-text-2)]">
+            Choose how many meals to plan. Suggestions balance variety with your calorie target.
           </p>
         </div>
 
@@ -105,7 +102,7 @@ export const PlannerConfigPanel: React.FC<PlannerConfigPanelProps> = ({
       {/* 1. Planning Horizon Grid */}
       <div className="space-y-2">
         <label className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-3)] block font-mono">
-          Planning Horizon
+          Plan duration
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {horizonOptions.map((opt) => {
@@ -115,13 +112,14 @@ export const PlannerConfigPanel: React.FC<PlannerConfigPanelProps> = ({
                 type="button"
                 key={opt.key}
                 onClick={() => onPeriodChange(opt.key)}
+                aria-pressed={isSelected}
                 className={`p-3 rounded-xl border text-left transition-all ${isSelected
                     ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/15 text-[var(--color-text)] shadow-xs ring-1 ring-[var(--color-accent)]/30'
                     : 'border-[var(--color-line)] bg-[var(--color-surface-2)] text-[var(--color-text-3)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-3)]'
                   }`}
               >
                 <div className="font-bold text-xs sm:text-sm text-[var(--color-text)]">{opt.label}</div>
-                <div className="text-[11px] opacity-80 mt-0.5">{opt.desc}</div>
+                <div className="text-xs mt-1">{opt.desc}</div>
               </button>
             );
           })}
@@ -219,7 +217,7 @@ export const PlannerConfigPanel: React.FC<PlannerConfigPanelProps> = ({
           type="button"
           disabled={isGenerating}
           onClick={onGenerate}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[var(--color-accent)] via-indigo-600 to-cyan-500 hover:brightness-110 text-white shadow-lg shadow-[var(--color-accent)]/20 transition-all disabled:opacity-50 cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all disabled:opacity-50 cursor-pointer"
         >
           {isGenerating ? (
             <Loader2 className="w-4 h-4 animate-spin" />

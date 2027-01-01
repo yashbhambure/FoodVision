@@ -110,7 +110,7 @@ export const LoggedMealsList: React.FC<LoggedMealsListProps> = ({
         <button
           type="button"
           onClick={onOpenLogModal}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-white shadow-md shadow-[var(--color-accent)]/20 transition-all focus:outline-hidden cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--color-accent)] hover:brightness-110 text-[var(--color-on-accent)] shadow-sm transition-all focus:outline-hidden cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Log a Meal</span>

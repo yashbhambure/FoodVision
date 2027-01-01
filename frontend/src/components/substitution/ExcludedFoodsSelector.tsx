@@ -48,8 +48,8 @@ export const ExcludedFoodsSelector: React.FC<ExcludedFoodsSelectorProps> = ({
         )}
       </div>
 
-      <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-200/90 leading-relaxed">
-        <strong>Stage 1 Hard Filter:</strong> Any dish marked as excluded will be strictly disqualified during Stage 1 eligibility filtering. Excluded dishes will never appear as recommendations, regardless of culinary compatibility or wellness scores.
+      <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">
+        <strong>Always excluded:</strong> Any dish you exclude is left out of recommendations before scoring, regardless of meal fit or nutrition goals.
       </div>
 
       {/* Foods Grid */}

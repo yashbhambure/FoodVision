@@ -106,20 +106,20 @@ export const PreferenceSummary: React.FC<PreferenceSummaryProps> = ({
         </div>
 
         <div className="p-2.5 rounded-lg bg-[var(--color-surface-1)] border border-[var(--color-line)] flex items-center gap-2.5">
-          <ShieldAlert className="h-4 w-4 text-rose-400 shrink-0" />
+          <ShieldAlert className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" />
           <div>
-            <div className="text-[11px] font-mono text-[var(--color-text-3)]">Excluded Foods</div>
+            <div className="text-xs text-[var(--color-text-3)]">Excluded Foods</div>
             <div className="text-xs font-semibold text-[var(--color-text)]">
-              {excCount === 0 ? '0 excluded' : `${excCount} hard gate`}
+              {excCount === 0 ? '0 excluded' : `${excCount} excluded`}
             </div>
           </div>
         </div>
       </div>
 
-      <p className="text-[11px] font-mono text-[var(--color-text-3)] leading-relaxed">
+      <p className="text-xs text-[var(--color-text-2)] leading-relaxed">
         {totalActive > 0
-          ? 'Scoring impact: Active category & cuisine preferences contribute 15% weight to recommendation ranking (P score). Excluded foods are strictly disqualified in Stage 1 eligibility filtering regardless of score.'
-          : 'Scoring impact: No personal preference filters active. Candidate alternatives are evaluated using the standard neutral baseline score (P = 0.70 / 100).'
+          ? 'How this affects ranking: preferred categories and cuisines make up 15% of the match score. Excluded foods are always left out before scoring.'
+          : 'How this affects ranking: with no preferences set, every dish receives the neutral default preference score (70/100).'
         }
       </p>
     </div>

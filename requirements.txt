@@ -7,3 +7,6 @@ fastapi==0.143.1
 uvicorn==0.54.0
 pydantic==2.14.1
 python-multipart==0.0.32
+ultralytics==8.4.47
+python-dotenv>=1.2
+tzdata>=2025.2

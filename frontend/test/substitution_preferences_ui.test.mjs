@@ -45,7 +45,7 @@ const SUPPORTED_CUISINES = [
   'Western',
 ];
 
-const PREFERENCES_STORAGE_KEY = 'foodvision_substitution_preferences_v1';
+
 
 const DEFAULT_USER_PREFERENCES = Object.freeze({
   preferred_categories: [],

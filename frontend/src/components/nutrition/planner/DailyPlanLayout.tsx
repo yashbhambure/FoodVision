@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Calendar, CheckCircle2, Flame, TrendingDown, TrendingUp } from 'lucide-react';
+import { Calendar, CheckCircle2, TrendingUp } from 'lucide-react';
 import type { MealPlanDaySummary, MealPlanSlot } from '@/types/nutrition';
 import { MealSlotCard } from '../meal-cards/MealSlotCard';
 

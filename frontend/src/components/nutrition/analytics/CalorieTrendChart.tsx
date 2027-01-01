@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useHydrated } from '@/hooks/useHydrated';
+import React from 'react';
 import {
   ResponsiveContainer,
   BarChart,
@@ -35,11 +36,7 @@ export const CalorieTrendChart: React.FC<CalorieTrendChartProps> = ({
   dailyTargetKcal,
   className = '',
 }) => {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useHydrated();
 
   // Format data points
   const chartData: ChartDataPoint[] = dailyData.map((day) => {

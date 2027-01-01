@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Activity,
+  ScanLine,
   ArrowLeftRight,
   BarChart2,
   BookmarkCheck,
@@ -12,13 +12,13 @@ import {
   ChevronDown,
   Clock,
   Compass,
-  Cpu,
+  Settings2,
   HeartPulse,
   History,
   Menu,
   Moon,
   MoreHorizontal,
-  Sparkles,
+  LayoutDashboard,
   Sun,
   TrendingUp,
   Utensils,
@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import type { HealthResponse } from '@/types';
 import { fetchHealth } from '@/services/api';
+import { useInterfaceTheme } from '@/context/useTheme';
 
 interface NavbarProps {
   health?: HealthResponse | null;
@@ -49,22 +50,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleTheme,
   historyCount = 0,
 }) => {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '') || '/';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
 
   const [localHealth, setLocalHealth] = useState<HealthResponse | null>(null);
   const [localHealthy, setLocalHealthy] = useState<boolean | null>(null);
-  const [localTheme, setLocalTheme] = useState<'dark' | 'light'>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const stored = localStorage.getItem('foodvision_theme');
-        if (stored === 'light' || stored === 'dark') return stored;
-      } catch {}
-    }
-    return 'dark';
-  });
+  const { theme: localTheme, toggleTheme } = useInterfaceTheme();
 
   useEffect(() => {
     if (propHealth === undefined) {
@@ -106,11 +99,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, [moreMenuOpen]);
 
-  // Close menus on route change
-  useEffect(() => {
+  // Close transient menus before painting a different route.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setMobileMenuOpen(false);
     setMoreMenuOpen(false);
-  }, [pathname]);
+  }
 
   const activeTheme = propTheme || localTheme;
   const health = propHealth !== undefined ? propHealth : localHealth;
@@ -121,24 +116,13 @@ export const Navbar: React.FC<NavbarProps> = ({
       onToggleTheme();
       return;
     }
-    const next = activeTheme === 'dark' ? 'light' : 'dark';
-    setLocalTheme(next);
-    try {
-      localStorage.setItem('foodvision_theme', next);
-      if (next === 'light') {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.classList.add('light');
-      } else {
-        document.documentElement.classList.remove('light');
-        document.documentElement.classList.add('dark');
-      }
-    } catch {}
+    toggleTheme();
   };
 
   // Primary Navigation: Frequently used core destinations
   const primaryNavItems: NavItem[] = [
-    { href: '/', label: 'Overview', icon: <Sparkles className="w-4 h-4 shrink-0" /> },
-    { href: '/analyzer', label: 'Analyzer', icon: <Activity className="w-4 h-4 shrink-0" /> },
+    { href: '/', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4 shrink-0" /> },
+    { href: '/analyzer', label: 'Analyzer', icon: <ScanLine className="w-4 h-4 shrink-0" /> },
     { href: '/discovery', label: 'Discovery', icon: <Compass className="w-4 h-4 shrink-0" /> },
     { href: '/substitutions', label: 'Substitutions', icon: <ArrowLeftRight className="w-4 h-4 shrink-0" /> },
     { href: '/nutrition', label: 'Nutrition', icon: <HeartPulse className="w-4 h-4 shrink-0" /> },
@@ -153,68 +137,24 @@ export const Navbar: React.FC<NavbarProps> = ({
     { href: '/dishes', label: 'My Dishes', icon: <Utensils className="w-4 h-4 shrink-0" /> },
     { href: '/history', label: 'History', icon: <History className="w-4 h-4 shrink-0" />, count: historyCount },
     { href: '/insights', label: 'Insights', icon: <BarChart2 className="w-4 h-4 shrink-0" /> },
-    { href: '/settings', label: 'Settings', icon: <Cpu className="w-4 h-4 shrink-0" /> },
+    { href: '/settings', label: 'Settings', icon: <Settings2 className="w-4 h-4 shrink-0" /> },
   ];
 
-  // Complete list of all 13 destinations for mobile drawer and test contract compliance
-  const navItems = [...primaryNavItems, ...secondaryNavItems];
-
   // Check if current active page is inside secondary items
-  const isSecondaryActive = secondaryNavItems.some((item) => pathname === item.href);
+  const isSecondaryActive = secondaryNavItems.some((item) => pathname === item.href || pathname.startsWith(item.href + '/'));
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--card-border)] bg-[var(--color-bg)] shadow-md">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 sm:px-6 md:px-8 py-2.5">
-        {/* Brand & Live Status Pulse */}
-        <div className="flex items-center gap-3 shrink-0">
-          <Link
-            href="/"
-            className="flex items-center gap-3 min-h-[44px] min-w-[44px] py-1 rounded-xl focus:outline-hidden"
-          >
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full overflow-hidden p-[1.5px] bg-gradient-to-br from-[var(--accent-cyan)] via-[var(--accent-purple)] to-amber-400 shadow-[0_0_16px_rgba(34,211,238,0.35)] group">
-              <img
-                src="/foodvision-logo.png"
-                alt="FoodVision Emblem"
-                className="h-full w-full object-cover rounded-full transition-transform duration-300 group-hover:scale-110"
-              />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold tracking-wider text-sm sm:text-base text-[var(--color-text)]">
-                  FoodVision
-                </span>
-                <span className="rounded border border-[var(--accent-purple)]/30 bg-[var(--accent-purple-dim)] px-1.5 py-0.5 text-xs font-mono tracking-widest text-[var(--accent-purple)]">
-                  v2
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-[var(--color-text-3)] font-mono">
-                <span className="flex items-center gap-1.5">
-                  <span
-                    className={`inline-block h-2 w-2 rounded-full ${
-                      isBackendHealthy === true
-                        ? 'bg-emerald-400 shadow-[0_0_8px_#34D399]'
-                        : isBackendHealthy === false
-                        ? 'bg-rose-500 shadow-[0_0_8px_#F87171]'
-                        : 'bg-amber-400 animate-pulse'
-                    }`}
-                  />
-                  {isBackendHealthy === true
-                    ? `${health?.architecture || 'ConvNeXt-Tiny'} [${health?.device?.toUpperCase() || 'CPU'}]`
-                    : isBackendHealthy === false
-                    ? 'OFFLINE'
-                    : 'CONNECTING...'}
-                </span>
-                <span className="hidden xl:inline text-[var(--color-line-strong)]">|</span>
-                <span className="hidden xl:inline">101 CLASSES</span>
-              </div>
-            </div>
-          </Link>
-        </div>
+    <header className="sticky top-0 z-40 flex max-h-dvh w-full flex-col border-b border-[var(--card-border)] bg-[var(--color-bg)] shadow-[0_8px_24px_-20px_rgba(0,0,0,0.6)]">
+      <div className="site-container flex shrink-0 items-center justify-between gap-2 py-3">
+        <Link href="/" className="flex items-center gap-2.5 min-h-[44px] shrink-0">
+          <img src="/neural-leaf.png" alt="" width={44} height={44} className="size-9 rounded-full sm:size-11" />
+          <span className="text-lg sm:text-xl font-semibold tracking-[-.045em]">FoodVision</span>
+        </Link>
 
         {/* Desktop Adaptive Navigation with More Dropdown (All Targets >= 44px) */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-1 rounded-xl border border-[var(--card-border)] bg-[var(--color-surface-1)] p-1 shadow-xs"
+          className="hidden lg:flex items-center xl:gap-1 fv-nav"
         >
           {primaryNavItems.map((item) => {
             const isActive = pathname === item.href;
@@ -222,9 +162,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`min-h-[44px] min-w-[44px] flex items-center gap-1.5 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-mono font-medium transition-all ${
+                className={`min-h-[44px] min-w-[44px] flex items-center gap-1.5 rounded-lg px-2 xl:px-3 py-1.5 text-[13px] font-medium transition-colors ${
                   isActive
-                    ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 shadow-sm'
+                    ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)]'
                     : 'text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)]'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
@@ -241,9 +181,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               id="more-menu-button"
               type="button"
               onClick={() => setMoreMenuOpen(!moreMenuOpen)}
-              className={`min-h-[44px] min-w-[44px] flex items-center gap-1.5 rounded-lg px-2.5 xl:px-3 py-1.5 text-xs font-mono font-medium transition-all cursor-pointer ${
+              className={`min-h-[44px] min-w-[44px] flex items-center gap-1.5 rounded-lg px-2 xl:px-3 py-1.5 text-[13px] font-medium transition-colors cursor-pointer ${
                 isSecondaryActive
-                  ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 shadow-sm'
+                  ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)]'
                   : 'text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)]'
               }`}
               aria-expanded={moreMenuOpen}
@@ -275,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 role="menu"
                 aria-orientation="vertical"
                 aria-labelledby="more-menu-button"
-                className="absolute right-0 top-full mt-2 w-52 rounded-xl border border-[var(--card-border)] bg-[var(--color-surface-1)] shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
+                className="absolute right-0 top-full mt-2 w-56 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-[var(--card-border)] bg-[var(--color-surface-1)] shadow-xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
               >
                 <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-3)] font-semibold border-b border-[var(--card-border)] mb-1">
                   More Tools &amp; Logs
@@ -288,7 +228,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       href={item.href}
                       role="menuitem"
                       onClick={() => setMoreMenuOpen(false)}
-                      className={`min-h-[40px] flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-mono font-medium transition-all ${
+                      className={`min-h-[40px] flex items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 font-semibold'
                           : 'text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-2)]'
@@ -314,6 +254,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right Tools: Theme Toggle & Mobile Menu Trigger (>= 44px) */}
         <div className="flex items-center gap-2 shrink-0">
+          <Link href="/settings" className="hidden sm:inline-flex lg:max-xl:hidden min-h-11 mr-2 items-center gap-2 text-xs text-[var(--color-text-2)]"
+            title={health ? [health.architecture, health.device].filter(Boolean).join(' · ') : 'Model diagnostics'}>
+            <span className={`size-2 rounded-full ${isBackendHealthy == null ? 'bg-amber-400' : isBackendHealthy ? 'bg-emerald-400' : 'bg-rose-400'}`} />
+            {isBackendHealthy == null ? 'Connecting' : isBackendHealthy ? 'Model online' : 'Model offline'}
+          </Link>
           <button
             type="button"
             onClick={handleToggleTheme}
@@ -322,9 +267,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={`Switch to ${activeTheme === 'dark' ? 'light' : 'dark'} mode`}
           >
             {activeTheme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-400" />
+              <Sun className="h-4 w-4 text-[var(--color-text-2)]" />
             ) : (
-              <Moon className="h-4 w-4 text-indigo-400" />
+              <Moon className="h-4 w-4 text-[var(--color-text-2)]" />
             )}
           </button>
 
@@ -347,7 +292,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="lg:hidden border-t border-[var(--card-border)] bg-[var(--color-surface-1)] shadow-2xl px-4 py-3 space-y-3 max-h-[85vh] overflow-y-auto"
+          className="lg:hidden min-h-0 border-t border-[var(--card-border)] bg-[var(--color-surface-1)] shadow-2xl px-4 py-3 space-y-3 overflow-y-auto overscroll-contain"
         >
           <div>
             <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--color-text-3)] font-semibold">
@@ -361,9 +306,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-[44px] w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-mono font-medium transition-all ${
+                    className={`min-h-[44px] w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 shadow-sm'
+                        ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)]'
                         : 'text-[var(--color-text-2)] hover:bg-[var(--color-surface-2)]'
                     }`}
                     aria-current={isActive ? 'page' : undefined}
@@ -390,9 +335,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-[44px] w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-mono font-medium transition-all ${
+                    className={`min-h-[44px] w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)] border border-[var(--accent-cyan)]/40 shadow-sm'
+                        ? 'bg-[var(--accent-cyan-dim)] text-[var(--color-text-accent)]'
                         : 'text-[var(--color-text-2)] hover:bg-[var(--color-surface-2)]'
                     }`}
                     aria-current={isActive ? 'page' : undefined}

@@ -172,7 +172,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
                     <span
                       className={`absolute -top-6 left-0 px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider whitespace-nowrap shadow-md ${
                         isSelected
-                          ? 'bg-[var(--accent-cyan)] text-black'
+                          ? 'bg-[var(--accent-cyan)] text-[var(--color-on-accent)]'
                           : 'bg-black/80 text-white/90 border border-white/20'
                       }`}
                     >
@@ -335,7 +335,7 @@ export const RegionsSection: React.FC<RegionsSectionProps> = ({ data, previewUrl
             </div>
             <div className="h-3 w-full rounded-full bg-[var(--color-surface-2)] overflow-hidden p-0.5 border border-[var(--color-line)] flex">
               <div
-                className="h-full rounded-l-full bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-purple)] transition-all duration-500"
+                className="h-full rounded-l-full bg-[var(--color-accent)] transition-all duration-500"
                 style={{ width: `${Math.min(100, Math.max(5, ablated.new_confidence * 100))}%` }}
               />
               <div
